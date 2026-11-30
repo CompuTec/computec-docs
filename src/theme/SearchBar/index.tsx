@@ -1,319 +1,225 @@
-import React, {
-  useCallback,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+/**
+ * Search bar backed by Typesense (docusaurus-theme-search-typesense).
+ *
+ * Based on the theme's own SearchBar (docusaurus-theme-search-typesense 0.27.0,
+ * src/theme/SearchBar/index.tsx). Local differences:
+ * - search results get the product name in the section title ("CompuTec WMS > User Guide"),
+ * - the "See all results" link is built here, because the theme's useSearchPage hook is not exported,
+ * - no DocsPreferredVersionContextProvider wrapper: the Layout already provides it, and a nested
+ *   provider would keep its own (stale) preferred version for the contextual filters.
+ */
+import React, {useCallback, useMemo, useRef, useState, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import {DocSearchButton} from '@docsearch/react/button';
-import {useDocSearchKeyboardEvents} from '@docsearch/react/useDocSearchKeyboardEvents';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import {useHistory} from '@docusaurus/router';
-import {
-  isRegexpStringMatch,
-  useSearchLinkCreator,
-} from '@docusaurus/theme-common';
-import {
-  useAlgoliaContextualFacetFilters,
-  useSearchResultUrlProcessor,
-  useAlgoliaAskAi,
-  mergeFacetFilters,
-} from '@docusaurus/theme-search-algolia/client';
-import Translate from '@docusaurus/Translate';
+import {isRegexpStringMatch} from '@docusaurus/theme-common';
+import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import Translate from '@docusaurus/Translate';
 import translations from '@theme/SearchTranslations';
-import type {
-  InternalDocSearchHit,
-  DocSearchModal as DocSearchModalType,
-  DocSearchModalProps,
-  StoredDocSearchHit,
-  DocSearchTransformClient,
-  DocSearchHit,
-  DocSearchTranslations,
-  UseDocSearchKeyboardEventsProps,
-} from '@docsearch/react';
-
+// The package's .d.ts declares this hook as useTypesenseContextualFacetFilters,
+// but 0.27.0 exports it as useTypesenseContextualFilters (returns a filter_by string).
+// @ts-expect-error mismatched declaration in docusaurus-theme-search-typesense 0.27.0
+import {useTypesenseContextualFilters} from 'docusaurus-theme-search-typesense/client';
+import {DocSearchButton, useDocSearchKeyboardEvents} from 'typesense-docsearch-react';
+import type {DocSearchModal as DocSearchModalType, DocSearchModalProps} from 'typesense-docsearch-react';
 import type {AutocompleteState} from '@algolia/autocomplete-core';
-import type {FacetFilters} from 'algoliasearch/lite';
-import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
+import type {ThemeConfig} from 'docusaurus-theme-search-typesense';
 
-type DocSearchProps = Omit<
-  DocSearchModalProps,
-  'onClose' | 'initialScrollY'
-> & {
-  contextualSearch?: string;
-  externalUrlRegex?: string;
-  searchPagePath: boolean | string;
-  askAi?: Exclude<
-    (DocSearchModalProps & {askAi: unknown})['askAi'],
-    string | undefined
-  >;
+type TypesenseThemeConfig = ThemeConfig['typesense'];
+
+// The hit shape the modal renders: Typesense fields are flat ("hierarchy.lvl0").
+type SearchHit = {
+  url: string;
+  _highlightResult?: Record<string, {value?: string} | undefined>;
+  [key: string]: unknown;
 };
 
-// extend DocSearchProps for v4 features
-// TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
-interface DocSearchV4Props extends Omit<DocSearchProps, 'askAi'> {
-  indexName: string;
-  askAi?: ThemeConfigAlgolia['askAi'];
-  translations?: DocSearchTranslations;
-}
+const projectNames = {
+  processforce: {short: 'ProcessForce', full: 'CompuTec ProcessForce'},
+  pdc: {short: 'PDC', full: 'CompuTec PDC'},
+  wms: {short: 'WMS', full: 'CompuTec WMS'},
+  labels: {short: 'Labels', full: 'CompuTec Labels'},
+  appengine: {short: 'AppEngine', full: 'CompuTec AppEngine'},
+  premium: {short: 'Premium', full: 'CompuTec Premium'},
+  webup: {short: 'WebUp', full: 'CompuTec WebUp'},
+} as const;
 
 let DocSearchModal: typeof DocSearchModalType | null = null;
 
-function importDocSearchModalIfNeeded() {
+function importDocSearchModalIfNeeded(): Promise<void> {
   if (DocSearchModal) {
     return Promise.resolve();
   }
   return Promise.all([
-    import('@docsearch/react/modal'),
-    import('@docsearch/react/style'),
+    import('typesense-docsearch-react/modal'),
+    import('typesense-docsearch-react/style'),
     import('./styles.css'),
   ]).then(([{DocSearchModal: Modal}]) => {
     DocSearchModal = Modal;
   });
 }
 
-function useNavigator({
-  externalUrlRegex,
-}: Pick<DocSearchProps, 'externalUrlRegex'>) {
-  const history = useHistory();
-  const [navigator] = useState<DocSearchModalProps['navigator']>(() => {
-    return {
-      navigate(params) {
-        // Algolia results could contain URL's from other domains which cannot
-        // be served through history and should navigate with window.location
-        if (isRegexpStringMatch(externalUrlRegex, params.itemUrl)) {
-          window.location.href = params.itemUrl;
-        } else {
-          history.push(params.itemUrl);
-        }
-      },
-    };
-  });
-  return navigator;
+/**
+ * Prefixes the section title with the product name taken from the URL
+ * (/docs/<product>/...). Returns new objects, so running it again on the
+ * same hits never adds the prefix twice.
+ */
+function withProductTitle(item: SearchHit): SearchHit {
+  const product = item.url.match(/\/docs\/([^/]*)\//)?.[1] as keyof typeof projectNames | undefined;
+  const lvl0 = item._highlightResult?.['hierarchy.lvl0'];
+  if (!product || !(product in projectNames) || !lvl0?.value) {
+    return item;
+  }
+
+  const current = lvl0.value.replaceAll('<mark>', '').replaceAll('</mark>', '');
+  const {short, full} = projectNames[product];
+  const value = current === short ? full : `${full} > ${current}`;
+
+  return {
+    ...item,
+    _highlightResult: {...item._highlightResult, 'hierarchy.lvl0': {...lvl0, value}},
+  };
 }
 
-function useTransformSearchClient(): DocSearchModalProps['transformSearchClient'] {
-  const {
-    siteMetadata: {docusaurusVersion},
-  } = useDocusaurusContext();
-  return useCallback(
-    (searchClient: DocSearchTransformClient) => {
-      searchClient.addAlgoliaAgent('docusaurus', docusaurusVersion);
-      return searchClient;
-    },
-    [docusaurusVersion],
-  );
-}
-
-function useTransformItems(props: Pick<DocSearchProps, 'transformItems'>) {
-  const processSearchResultUrl = useSearchResultUrlProcessor();
-  const [transformItems] = useState<DocSearchModalProps['transformItems']>(
-    () => {
-      return (items: DocSearchHit[]) =>
-        props.transformItems
-          ? // Custom transformItems
-            props.transformItems(items)
-          : // Default transformItems
-            items.map((item) => {
-
-            const url = item.url;
-            // extract part after /docs/, ending with next /
-            const projectName = url.match(/\/docs\/([^\/]*)\//)?.[1] as keyof typeof projectNameMap | undefined;
-
-            const projectNameMapWithoutCompuTec = {
-              "processforce": "ProcessForce",
-              "pdc": "PDC",
-              "wms": "WMS",
-              "labels": "Labels",
-              "appengine": "AppEngine",
-              "premium": "Premium",
-              "webup": "WebUp"
-            } as const;
-
-            const projectNameMap = {
-              "processforce": "CompuTec ProcessForce",
-              "pdc": "CompuTec PDC",
-              "wms": "CompuTec WMS",
-              "labels": "CompuTec Labels",
-              "appengine": "CompuTec AppEngine",
-              "premium": "CompuTec Premium",
-              "webup": "CompuTec WebUp"
-            } as const;
-
-            if (projectName && projectName in projectNameMap) {
-              const projectDisplayName = projectNameMap[projectName];
-              const currentValue = item._highlightResult.hierarchy.lvl0.value.replaceAll("<mark>", "").replaceAll("</mark>", "");
-
-              if (projectNameMapWithoutCompuTec[projectName] === currentValue) {
-                item._highlightResult.hierarchy.lvl0.value = `${projectDisplayName}`;
-              } else {
-                item._highlightResult.hierarchy.lvl0.value = `${projectDisplayName} > ${currentValue}`;
-              }
-            }
-
-            return {
-              ...item,
-              url: processSearchResultUrl(item.url),
-            };
-          });
-    },
-  );
-  return transformItems;
-}
-
-function useResultsFooterComponent({
-  closeModal,
-}: {
-  closeModal: () => void;
-}): DocSearchProps['resultsFooterComponent'] {
-  return useMemo(
-    () =>
-      ({state}) =>
-        <ResultsFooter state={state} onClose={closeModal} />,
-    [closeModal],
-  );
-}
-
-function Hit({
-  hit,
-  children,
-}: {
-  hit: InternalDocSearchHit | StoredDocSearchHit;
-  children: ReactNode;
-}) {
+function Hit({hit, children}: {hit: {url: string}; children: ReactNode}) {
   return <Link to={hit.url}>{children}</Link>;
 }
 
-type ResultsFooterProps = {
-  state: AutocompleteState<InternalDocSearchHit>;
+function ResultsFooter({
+  state,
+  searchPagePath,
+  onClose,
+}: {
+  state: AutocompleteState<Record<string, unknown>>;
+  searchPagePath: string;
   onClose: () => void;
-};
-
-function ResultsFooter({state, onClose}: ResultsFooterProps) {
-  const createSearchLink = useSearchLinkCreator();
+}) {
+  const {withBaseUrl} = useBaseUrlUtils();
+  const to = withBaseUrl(`/${searchPagePath}?q=${encodeURIComponent(state.query)}`);
 
   return (
-    <Link to={createSearchLink(state.query)} onClick={onClose}>
-      <Translate
-        id="theme.SearchBar.seeAll"
-        values={{count: state.context.nbHits}}>
+    <Link to={to} onClick={onClose}>
+      <Translate id="theme.SearchBar.seeAll" values={{count: state.context.nbHits as number}}>
         {'See all {count} results'}
       </Translate>
     </Link>
   );
 }
 
-function useSearchParameters({
+function DocSearch({
   contextualSearch,
-  ...props
-}: DocSearchProps): DocSearchProps['searchParameters'] {
-  const contextualSearchFacetFilters = useAlgoliaContextualFacetFilters();
+  externalUrlRegex,
+  searchPagePath,
+  typesenseCollectionName,
+  typesenseServerConfig,
+  typesenseSearchParameters: configSearchParameters,
+}: TypesenseThemeConfig) {
+  const contextualFilters = useTypesenseContextualFilters() as string;
+  const configFilters = configSearchParameters?.filter_by ?? '';
+  const filterBy = contextualSearch
+    ? [contextualFilters, configFilters].filter(Boolean).join(' && ')
+    : configFilters;
 
-  const configFacetFilters: FacetFilters =
-    props.searchParameters?.facetFilters ?? [];
-
-  const facetFilters: FacetFilters = contextualSearch
-    ? // Merge contextual search filters with config filters
-      mergeFacetFilters(contextualSearchFacetFilters, configFacetFilters)
-    : // ... or use config facetFilters
-      configFacetFilters;
-
-  // We let users override default searchParameters if they want to
-  return {
-    ...props.searchParameters,
-    facetFilters,
-  };
-}
-
-function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
-  const navigator = useNavigator({externalUrlRegex});
-  const searchParameters = useSearchParameters({...props} as DocSearchProps);
-  const transformItems = useTransformItems(props);
-  const transformSearchClient = useTransformSearchClient();
-
-  const searchContainer = useRef<HTMLDivElement | null>(null);
-  const searchButtonRef = useRef<HTMLButtonElement | null>(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const [initialQuery, setInitialQuery] = useState<string | undefined>(
-    undefined,
+  const typesenseSearchParameters = useMemo(
+    () => ({filter_by: filterBy, ...configSearchParameters}),
+    [filterBy, configSearchParameters],
   );
 
-  const {isAskAiActive, currentPlaceholder, onAskAiToggle, extraAskAiProps} =
-    useAlgoliaAskAi(props);
+  const {withBaseUrl} = useBaseUrlUtils();
+  const history = useHistory();
+  const searchContainer = useRef<HTMLDivElement | null>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [initialQuery, setInitialQuery] = useState<string | undefined>(undefined);
 
-  const prepareSearchContainer = useCallback(() => {
-    if (!searchContainer.current) {
-      const divElement = document.createElement('div');
-      searchContainer.current = divElement;
-      document.body.insertBefore(divElement, document.body.firstChild);
-    }
+  const onOpen = useCallback(() => {
+    importDocSearchModalIfNeeded().then(() => {
+      searchContainer.current = document.createElement('div');
+      document.body.insertBefore(searchContainer.current, document.body.firstChild);
+      setIsOpen(true);
+    });
   }, []);
 
-  const openModal = useCallback(() => {
-    prepareSearchContainer();
-    importDocSearchModalIfNeeded().then(() => setIsOpen(true));
-  }, [prepareSearchContainer]);
-
-  const closeModal = useCallback(() => {
+  const onClose = useCallback(() => {
     setIsOpen(false);
+    searchContainer.current?.remove();
     searchButtonRef.current?.focus();
     setInitialQuery(undefined);
-    onAskAiToggle(false);
-  }, [onAskAiToggle]);
+  }, []);
 
-  const handleInput = useCallback(
+  const onInput = useCallback(
     (event: KeyboardEvent) => {
       if (event.key === 'f' && (event.metaKey || event.ctrlKey)) {
-        // ignore browser's ctrl+f
+        // Leave the browser's own Ctrl+F alone.
         return;
       }
-      // prevents duplicate key insertion in the modal input
+      // Prevents the key from being typed twice into the modal input.
       event.preventDefault();
       setInitialQuery(event.key);
-      openModal();
+      onOpen();
     },
-    [openModal],
+    [onOpen],
   );
 
-  const resultsFooterComponent = useResultsFooterComponent({closeModal});
+  const navigator = useRef({
+    navigate({itemUrl}: {itemUrl?: string}) {
+      // Results may point to another domain, which the router cannot serve.
+      if (isRegexpStringMatch(externalUrlRegex, itemUrl)) {
+        window.location.href = itemUrl!;
+      } else {
+        history.push(itemUrl!);
+      }
+    },
+  }).current;
 
-  useDocSearchKeyboardEvents({
-    isOpen,
-    onOpen: openModal,
-    onClose: closeModal,
-    onInput: handleInput,
-    searchButtonRef,
-    isAskAiActive: isAskAiActive ?? false,
-    onAskAiToggle: onAskAiToggle ?? (() => {}),
-  } satisfies UseDocSearchKeyboardEventsProps & {
-    // TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
-    isAskAiActive: boolean;
-    onAskAiToggle: (askAiToggle: boolean) => void;
-  } as UseDocSearchKeyboardEventsProps);
+  const transformItems = useRef((items: SearchHit[]) =>
+    items.map((item) => {
+      if (isRegexpStringMatch(externalUrlRegex, item.url)) {
+        return item;
+      }
+      // Absolute production URLs become relative, so they also work on other hosts.
+      const url = new URL(item.url);
+      return withProductTitle({
+        ...item,
+        url: withBaseUrl(`${url.pathname}${url.search}${url.hash}`),
+      });
+    }),
+  ).current;
+
+  const resultsFooterComponent = useMemo(
+    () =>
+      ({state}: {state: AutocompleteState<Record<string, unknown>>}) => (
+        <ResultsFooter state={state} searchPagePath={searchPagePath as string} onClose={onClose} />
+      ),
+    [searchPagePath, onClose],
+  );
+
+  useDocSearchKeyboardEvents({isOpen, onOpen, onClose, onInput, searchButtonRef});
+
+  const serverOrigin = typesenseServerConfig.nodes?.[0];
 
   return (
     <>
-      <Head>
-        {/* This hints the browser that the website will load data from Algolia,
-        and allows it to preconnect to the DocSearch cluster. It makes the first
-        query faster, especially on mobile. */}
-        <link
-          rel="preconnect"
-          href={`https://${props.appId}-dsn.algolia.net`}
-          crossOrigin="anonymous"
-        />
-      </Head>
+      {serverOrigin && 'host' in serverOrigin && (
+        <Head>
+          {/* Lets the browser open the connection to the search host early. */}
+          <link
+            rel="preconnect"
+            href={`${serverOrigin.protocol}://${serverOrigin.host}`}
+            crossOrigin="anonymous"
+          />
+        </Head>
+      )}
 
       <DocSearchButton
         onTouchStart={importDocSearchModalIfNeeded}
         onFocus={importDocSearchModalIfNeeded}
         onMouseOver={importDocSearchModalIfNeeded}
-        onClick={openModal}
+        onClick={onOpen}
         ref={searchButtonRef}
-        translations={props.translations?.button ?? translations.button}
+        translations={translations.button}
       />
 
       {isOpen &&
@@ -321,21 +227,21 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
         searchContainer.current &&
         createPortal(
           <DocSearchModal
-            onClose={closeModal}
+            onClose={onClose}
             initialScrollY={window.scrollY}
             initialQuery={initialQuery}
-            navigator={navigator}
-            transformItems={transformItems}
-            hitComponent={Hit}
-            transformSearchClient={transformSearchClient}
-            {...(props.searchPagePath && {
-              resultsFooterComponent,
+            navigator={navigator as DocSearchModalProps['navigator']}
+            transformItems={transformItems as unknown as DocSearchModalProps['transformItems']}
+            hitComponent={Hit as DocSearchModalProps['hitComponent']}
+            {...(searchPagePath && {
+              resultsFooterComponent:
+                resultsFooterComponent as unknown as DocSearchModalProps['resultsFooterComponent'],
             })}
-            placeholder={currentPlaceholder}
-            {...(props as any)}
-            translations={props.translations?.modal ?? translations.modal}
-            searchParameters={searchParameters}
-            {...extraAskAiProps}
+            typesenseCollectionName={typesenseCollectionName}
+            typesenseServerConfig={typesenseServerConfig}
+            typesenseSearchParameters={typesenseSearchParameters}
+            placeholder={translations.placeholder}
+            translations={translations.modal as DocSearchModalProps['translations']}
           />,
           searchContainer.current,
         )}
@@ -345,7 +251,10 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
 
 export default function SearchBar(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
-  return (
-    <DocSearch {...(siteConfig.themeConfig.algolia as DocSearchV4Props)} />
-  );
+  const config = (siteConfig.themeConfig as Partial<ThemeConfig>).typesense;
+  if (!config) {
+    // Search disabled for this build (e.g. no search key available).
+    return null;
+  }
+  return <DocSearch {...config} />;
 }

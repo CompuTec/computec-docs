@@ -6,6 +6,6 @@ export default async function createMultiProductionConfigAsync(): Promise<Config
   return createBaseConfigAsync({
     production: true,
     enableI18n: true,
-    enableAlgolia: true,
+    enableSearch: true,
   });
 }

@@ -4,6 +4,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type { NavbarItem } from "@docusaurus/theme-common";
 import type * as Preset from "@docusaurus/preset-classic";
+import type { ThemeConfig as TypesenseThemeConfig } from "docusaurus-theme-search-typesense";
 
 import docsFactory from "../docs"
 import { getDocsPlugins } from "./plugins";
@@ -18,7 +19,7 @@ const availableLanguages = ["en", "pl"];
 interface ConfigOptions {
   production?: boolean;
   enableI18n?: boolean;
-  enableAlgolia?: boolean;
+  enableSearch?: boolean;
 }
 
 const localeDropdown: NavbarItem = {
@@ -26,12 +27,29 @@ const localeDropdown: NavbarItem = {
   position: "right",
 };
 
-const algoliaConfig: Preset.ThemeConfig["algolia"] = {
-  appId: process.env.ALGOLIA_PROJECT_ID,
-  apiKey: process.env.ALGOLIA_PUBLIC_API_TOKEN,
-  indexName: process.env.ALGOLIA_INDEX_NAME,
-  contextualSearch: true,
-};
+// Search runs against the in-cluster Typesense behind search.learn.computec.one.
+// The key is the public, scoped search-only key (repository variable TYPESENSE_SEARCH_API_KEY);
+// it ends up in the JS bundle by design. Without it the build has no search box.
+// The gateway allows CORS only for https://learn.computec.one, so search works on production only.
+const typesenseConfig: Partial<TypesenseThemeConfig["typesense"]> | undefined =
+  process.env.TYPESENSE_SEARCH_API_KEY
+    ? {
+        // The live alias; the scoped key covers the alias, not the concrete collections.
+        typesenseCollectionName: "learn-computec-docs",
+        typesenseServerConfig: {
+          nodes: [
+            { host: "search.learn.computec.one", port: 443, protocol: "https" },
+          ],
+          apiKey: process.env.TYPESENSE_SEARCH_API_KEY,
+          // In the browser typesense-js sends the key as ?x-typesense-api-key= by default,
+          // which puts it into the gateway access log. Send it as a header instead
+          // (the gateway's CORS preflight allows x-typesense-api-key, cached for an hour).
+          sendApiKeyAsQueryParam: false,
+        },
+        // Facets present in the index: docusaurus_tag, version, language.
+        contextualSearch: true,
+      }
+    : undefined;
 
 export default async function createBaseConfigAsync(
   options: ConfigOptions = {}
@@ -43,6 +61,7 @@ export default async function createBaseConfigAsync(
     getDocsVersionDropdownNavbarItems(docs);
   const docsFooterItems = getDocsFooterItems(docs);
   const footerItems = getFooterItems(docsFooterItems)
+  const typesense = options.enableSearch ? typesenseConfig : undefined;
 
   return {
     title: "CompuTec Learn",
@@ -76,6 +95,8 @@ export default async function createBaseConfigAsync(
     clientModules: ["./src/modules/gtag.ts"],
 
     plugins: [...docsPlugins, path.resolve(__dirname, "../plugins/zoom/index.ts")],
+
+    themes: typesense ? ["docusaurus-theme-search-typesense"] : [],
 
     presets: [
       [
@@ -153,7 +174,7 @@ export default async function createBaseConfigAsync(
         darkTheme: prismThemes.dracula,
         additionalLanguages: ["regex", "batch", "sql", "powershell", "csharp"],
       },
-      algolia: options.enableAlgolia && algoliaConfig,
+      ...(typesense && { typesense }),
     } satisfies Preset.ThemeConfig,
   };
 }
