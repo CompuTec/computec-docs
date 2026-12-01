@@ -6,6 +6,42 @@ sidebar_position: 4
 
 Below are the release notes for CompuTec WMS Plugin, highlighting new features, improvements, and bug fixes in this release.
 
+## CompuTec WMS Plugin 3.2611.1
+
+**Release Date: 30 November 2026**
+
+**Requirements**: CompuTec AppEngine 3.2611.6 or later
+
+| Issue Type | Component | Release Note |
+| --- | --- | --- |
+| Added | Stock Transfer | A counter in the upper-right corner shows how many **Storage Units (SUs)** you've scanned for **Stock Transfer**. |
+| Added | WMS Client | Administrators can enable a workflow option that returns operators to the source document list after posting. For example, after posting a transfer from a **Transfer Request**, operators return to the request list and can select the next document. |
+| Added | Android Scanners | The Android client supports **Newland NLS-MT67** scanners. See the [Android scanner settings](https://learn.computec.one/docs/wms/administrator-guide/installation/wms-client/computec-wms-android-version/#scanner-settings) for configuration guidance. |
+| Added | Storage Units | You can edit Storage Unit user-defined fields (UDFs), such as `Attributes1` to `Attributes10` and `U_BPPackageNo`, in the **Storage Units** app in CompuTec AppEngine. |
+| Improved | Posting Feedback | After you post any transaction, CompuTec WMS shows a green message when posting succeeds and a red message when it fails. To use the new messages, go to **Options > Options** and select **Show new posting result messages**. In **SU Quick Transfer**, the success message closes automatically after a few seconds. |
+| Improved | Stock Transfer | When you post a transfer, CompuTec WMS saves only the lines you picked to SAP Business One, which makes posting faster. |
+| Improved | Stock Transfer | UDFs that you set to **Show in Main** also appear on the main screen of Stock Transfer for items managed by serial numbers. |
+| Improved | Delivery from Sales Order | When the same item appears on multiple Sales Order lines, CompuTec WMS distributes the Storage Unit quantity across the matching lines to avoid overfilling the first line. |
+| Improved | Scanning and Pick and Pack | Scanning devices respond faster because CompuTec WMS compresses traffic between the client and server. CompuTec WMS also processes items more efficiently in **Pick and Pack**. |
+| Improved | Stock Counting | CompuTec WMS retrieves the counted quantity for the current line without loading the full document. You can also enter quantities for serial-managed items with blank serial numbers. |
+| Improved | Production / Pick Receipt | Quantities appear in **Picked / Remaining / Total** order so you can see how much is left to pick. |
+| Improved | Goods Receipt PO | If a new Storage Unit has no warehouse assigned, selecting **Forward** opens warehouse selection. |
+| Improved | Document Drafts | Creating drafts from base documents is faster in **Delivery**, **Goods Receipt PO**, **Return from Sales**, and **Return from Purchasing**. |
+| Fixed | Catch Weight | When you deliver in stock units, CompuTec WMS now delivers catch-weight items like other batch-managed items with a unit of measure. This fixes the quantity that WMS wrote for these items. WMS no longer writes a package register entry for them. |
+| Improved | WMS Client | The temporary manual barcode entry option has been removed from the main screen. |
+| Improved | Client Deployment | The server package now uses different folder names for the client builds: Windows 10 client builds are in the `DesktopBuilds` folder, and older desktop builds are in the `LegacyBuilds` folder. |
+| Fixed | Stock Transfer | The UDF drop-down lists on **Remarks** work again, and **Print** appears when **Display Print** button is enabled. Quickly tapping a **Storage Unit** twice in the transfer list no longer slows the client or disrupts the bottom bar. |
+| Fixed | Delivery from Pick List | CompuTec WMS creates one delivery per ship-to address when a Pick List covers Sales Orders with different addresses. Deliveries from separate Pick Lists also save correctly when their Storage Units use the same allocated batch, resolving SAP error `-5002`. |
+| Fixed | Delivery from Pick List | When negative inventory is enabled, you can reduce a delivery quantity without triggering an insufficient-stock error. |
+| Fixed | Stock Counting | A **Stock Counting Request** continues to list items when one of them is already counted in another open count. A screen label was also corrected. |
+| Fixed | WMS Client | The client retries when it cannot establish a secure TLS connection to the server, so occasional `SSL connection could not be established` errors no longer stop the connection. |
+| Fixed | WMS Client | CompuTec WMS saves the entered quantity before it opens **Business Objects** or prints a document. |
+| | WMS Client | The Windows client keeps Polish characters in scanned barcodes. |
+| Fixed | Barcode Decoder | **Barcode Decoder Selection Rules** displays all rules when you open the screen. |
+| Fixed | Security | CompuTec WMS now validates SQL queries that you configure in **Custom Query Manager**, such as queries for barcode decoding and label printing, and accepts only read-only queries. Ordinary terminal users can no longer use the barcode decoder query test. |
+| Fixed | ProcessForce MRP Compatibility | The CompuTec WMS plugin package excludes outdated CompuTec ProcessForce DLLs that could cause a `TypeLoadException` when CompuTec WMS loaded before ProcessForce. |
+| Fixed | WMS Server | The server releases SAP DI API objects after use during inventory counting, resolving a memory leak. |
+
 ## CompuTec WMS Plugin 3.2610.1
 
 **Release Date: 22 October 2026**
