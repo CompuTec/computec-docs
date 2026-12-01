@@ -252,8 +252,8 @@ function DocSearch({
 export default function SearchBar(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   const config = (siteConfig.themeConfig as Partial<ThemeConfig>).typesense;
-  if (!config) {
-    // Search disabled for this build (e.g. no search key available).
+  if (!config?.typesenseServerConfig) {
+    // Search off for this build (no search key): config/docusaurus.base.ts leaves out the server.
     return null;
   }
   return <DocSearch {...config} />;

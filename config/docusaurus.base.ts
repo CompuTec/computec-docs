@@ -31,25 +31,38 @@ const localeDropdown: NavbarItem = {
 // The key is the public, scoped search-only key (repository variable TYPESENSE_SEARCH_API_KEY);
 // it ends up in the JS bundle by design. Without it the build has no search box.
 // The gateway allows CORS only for https://learn.computec.one, so search works on production only.
-const typesenseConfig: Partial<TypesenseThemeConfig["typesense"]> | undefined =
-  process.env.TYPESENSE_SEARCH_API_KEY
-    ? {
-        // The live alias; the scoped key covers the alias, not the concrete collections.
-        typesenseCollectionName: "learn-computec-docs",
-        typesenseServerConfig: {
-          nodes: [
-            { host: "search.learn.computec.one", port: 443, protocol: "https" },
-          ],
-          apiKey: process.env.TYPESENSE_SEARCH_API_KEY,
-          // In the browser typesense-js sends the key as ?x-typesense-api-key= by default,
-          // which puts it into the gateway access log. Send it as a header instead
-          // (the gateway's CORS preflight allows x-typesense-api-key, cached for an hour).
-          sendApiKeyAsQueryParam: false,
-        },
-        // Facets present in the index: docusaurus_tag, version, language.
-        contextualSearch: true,
-      }
-    : undefined;
+//
+// The theme itself is loaded in every build: the swizzled src/theme/SearchBar imports
+// @theme/SearchTranslations, which exists only while the theme is loaded. With search off
+// (local start:dev, PR previews) the config has no server: the SearchBar renders nothing, and
+// searchPagePath: false leaves out the /search page, opensearch.xml and its <head> link.
+function getTypesenseConfig(
+  enableSearch = false
+): Partial<TypesenseThemeConfig["typesense"]> {
+  // The live alias; the scoped key covers the alias, not the concrete collections.
+  const typesenseCollectionName = "learn-computec-docs";
+  const apiKey = process.env.TYPESENSE_SEARCH_API_KEY;
+
+  if (!enableSearch || !apiKey) {
+    return { typesenseCollectionName, searchPagePath: false };
+  }
+
+  return {
+    typesenseCollectionName,
+    typesenseServerConfig: {
+      nodes: [
+        { host: "search.learn.computec.one", port: 443, protocol: "https" },
+      ],
+      apiKey,
+      // In the browser typesense-js sends the key as ?x-typesense-api-key= by default,
+      // which puts it into the gateway access log. Send it as a header instead
+      // (the gateway's CORS preflight allows x-typesense-api-key, cached for an hour).
+      sendApiKeyAsQueryParam: false,
+    },
+    // Facets present in the index: docusaurus_tag, version, language.
+    contextualSearch: true,
+  };
+}
 
 export default async function createBaseConfigAsync(
   options: ConfigOptions = {}
@@ -61,7 +74,7 @@ export default async function createBaseConfigAsync(
     getDocsVersionDropdownNavbarItems(docs);
   const docsFooterItems = getDocsFooterItems(docs);
   const footerItems = getFooterItems(docsFooterItems)
-  const typesense = options.enableSearch ? typesenseConfig : undefined;
+  const typesense = getTypesenseConfig(options.enableSearch);
 
   return {
     title: "CompuTec Learn",
@@ -96,7 +109,7 @@ export default async function createBaseConfigAsync(
 
     plugins: [...docsPlugins, path.resolve(__dirname, "../plugins/zoom/index.ts")],
 
-    themes: typesense ? ["docusaurus-theme-search-typesense"] : [],
+    themes: ["docusaurus-theme-search-typesense"],
 
     presets: [
       [
@@ -174,7 +187,7 @@ export default async function createBaseConfigAsync(
         darkTheme: prismThemes.dracula,
         additionalLanguages: ["regex", "batch", "sql", "powershell", "csharp"],
       },
-      ...(typesense && { typesense }),
+      typesense,
     } satisfies Preset.ThemeConfig,
   };
 }
