@@ -54,52 +54,6 @@ import Releases93 from "../releases-93.json";
 
 :::
 
-### For 10.0
-
-These versions require CompuTec License Server in 5.10.1.1 version.
-
-<table>
-  <tr>
-    <th>Version</th>
-    <th>Download</th>
-    <th>Database / ProcessForce API related version</th>
-    <th>Release date</th>
-  </tr>
-  {Releases10.map((data) => (
-    <tr>
-      <td>{data.build}</td>
-      <td><a href={data.installer_url}>Installer</a><br /><a href={data.plugin_url}>AppEngine Plugin</a></td>
-      <td>{data.related_version}</td>
-      <td>{data.release_date}</td>
-    </tr>
-  ))}
-</table>
-
-\* - until next CompuTec PDC release
-
-### For 9.3
-
-<table>
-  <tr>
-    <th>Version</th>
-    <th>Download</th>
-    <th>Database / ProcessForce API related version</th>
-    <th>Release date</th>
-  </tr>
-  {Releases93.map((data) => (
-    <tr>
-      <td>{data.build}</td>
-      <td><a href={data.installer_url}>Installer</a><br /><a href={data.plugin_url}>AppEngine Plugin</a></td>
-      <td>{data.related_version}</td>
-      <td>{data.release_date}</td>
-    </tr>
-  ))}
-</table>
-
-\* - until next CompuTec PDC release
-
 ## CompuTec Gateway Manager
 
 To download the latest version of CompuTec Gateway Manager, click [this link](/docs/labels/releases/download/#computec-gateway-manager).
-
----
