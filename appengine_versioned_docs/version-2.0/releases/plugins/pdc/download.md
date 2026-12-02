@@ -2,31 +2,25 @@
 sidebar_position: 2
 ---
 
-import Releases from "../../../pdc-releases.json";
-
 # Download
 
 :::caution
     In order to use this plugin, you have to install the CompuTec ProcessForce plugin first.
 :::
 
-<table>
-  <tr>
-    <th>Version</th>
-    <th>Build</th>
-    <th>Release Date</th>
-    <th>Package</th>
-    <th>Minimal AppEngine Version</th>
-    <th>Minimal related ProcessForce version</th>
-  </tr>
-  {Releases.map((data) => (
-    <tr>
-      <td>{data.version}</td>
-      <td>{data.build}</td>
-      <td>{data.release_date}</td>
-      {data.download_url ? <td><a href={data.download_url}>Download</a></td> : <td>-</td>}
-      <td>{data.minimal_ae_version}</td>
-      <td>{data.requirements[0]}</td>
-    </tr>
-  ))}
-</table>
+:::danger[important]
+  Starting with **CompuTec PDC version 3.10.6.1** (for CompuTec ProcessForce 10.0 Release 6 (R6)) and version **3.93.15.1** (for CompuTec ProcessForce 9.3 PL14 Release 2 (R2)), CompuTec PDC is delivered **exclusively as a CompuTec AppEngine plugin**.  
+
+  Depending on the **CompuTec AppEngine** version you are using, refer to the following documentation:
+  
+- **CompuTec AppEngine 2.0**
+  
+  - Download links for the **CompuTec PDC 3.0 Plugin** are available in [here](/docs/pdc/3.0/releases/download).  
+  - Release notes for the **CompuTec PDC 3.0 Plugin (AppEngine 2.0)** are available [here](/docs/pdc/3.0/releases/release-notess).  
+
+- **CompuTec AppEngine 3.0**
+  
+  - If you want to use the **CompuTec PDC 4.0 Plugin**, click [this link](/docs/appengine/plugins-user-guide/install-plugin).
+  - Release notes for the **CompuTec PDC 4.0 Plugin (AppEngine 3.0)** are available [here](/docs/pdc/releases/pdc).
+
+:::
