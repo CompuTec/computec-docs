@@ -44,8 +44,8 @@ import Releases93 from "../releases-93.json";
   
 - **CompuTec AppEngine 2.0**
   
-  - Download links for the **CompuTec PDC 3.0 Plugin** are available in [here](/docs/appengine/2.0/releases/plugins/pdc/download).  
-  - Release notes for the **CompuTec PDC 3.0 Plugin (AppEngine 2.0)** are available [here](/docs/appengine/2.0/releases/plugins/pdc/release-notes).  
+  - Download links for the **CompuTec PDC 3.0 Plugin** are available in [here](/pdc_versioned_docs/version-3.0/releases/download).  
+  - Release notes for the **CompuTec PDC 3.0 Plugin (AppEngine 2.0)** are available [here](/pdc_versioned_docs/version-3.0/releases/release-notes).  
 
 - **CompuTec AppEngine 3.0**
   
