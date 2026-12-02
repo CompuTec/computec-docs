@@ -6,7 +6,7 @@ toc_max_heading_level: 2
 # CompuTec PDC 3.0 Release Notes
 
 :::info
-    Installer is ready to download from [here](/pdc_versioned_docs/version-3.0/releases/download).
+    Installer is ready to download from [here](/docs/pdc/3.0/releases/download).
 :::
 
 ## CompuTec PDC 3.10.28.3
