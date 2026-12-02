@@ -14,7 +14,7 @@ Click [here](https://youtu.be/tEq31we9jdo) to check the introduction video on Co
 
 To start working with CompuTec PDC you must:
 
-- [download](./releases/download.md) the CompuTec PDC installation file and install it according to the instructions. Be sure to fulfill the requirements
+- Install CompuTec PDC according to the instructions. Be sure to fulfill the requirements
 - obtain a license file from CompuTec support and install it via CompuTec License Server. You can check how to do this here
 - run the application by clicking its icon on a program list or a shortcut and set it up.
 - log in using CompuTec ProcessForce employee username and password (defined in SAP Business One with CompuTec ProcessForce: Human Resources > Employee Master Data)
@@ -68,5 +68,3 @@ You can start and stop to record a specific time by clicking a specific icon on 
 A user with special privileges can have an insight into planned, booked, or currently performing work on every resource and can assign specific a specific employee to a task. To find out more, click [here](./user-guide/management-board.md).
 
 ![Management Board](./media/index/management-board.webp)
-
----
