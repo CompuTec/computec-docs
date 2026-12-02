@@ -34,7 +34,7 @@ Starting with **CompuTec PDC version 3.10.6.1** (for CompuTec ProcessForce 10.0 
 
 Depending on the **CompuTec AppEngine** version you are using, refer to the following documentation:
   
-- **CompuTec AppEngine 2.0** — Download the **CompuTec PDC 3.0 Plugin** [from this page](#for-computec-appengine-20) and see the [PDC 3.0 release notes](/docs/pdc/3.0/releases/release-notes).
+- **CompuTec AppEngine 2.0** — Download the **CompuTec PDC 3.0 Plugin** [from this page](#for-computec-appengine-20) and see the [PDC 3.0 release notes](/pdc_versioned_docs/version-3.0/releases/release-notes).
 - **CompuTec AppEngine 3.0** — Use the **CompuTec PDC 4.0 Plugin**. See [Install a plugin](/docs/appengine/plugins-user-guide/install-plugin) and the [PDC 4.0 release notes](/docs/pdc/releases/pdc).
 
 You can find a guide on how to install the latest CompuTec PDC 4.0 plugin on CompuTec AppEngine 3.0 [here](/docs/pdc/administrator-guide/installation/first-installation).
