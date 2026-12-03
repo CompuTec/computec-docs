@@ -16,7 +16,7 @@ This guide provides a detailed, step-by-step process for installing the CompuTec
     Be sure to fulfill the requirements described in [this guide](/docs/pdc/administrator-guide/installation/requirements) before starting the installation process.
 :::
 
-1. **Download the Installation File**: begin by downloading the CompuTec PDC [installation file](/docs/docs/pdc/3.0/releases/download). Once downloaded, run the file to begin the installation process.
+1. **Download the Installation File**: begin by downloading the CompuTec PDC [installation file](/docs/pdc/3.0/releases/download). Once downloaded, run the file to begin the installation process.
 2. **Start the Installation**: in the window that appears, click the "Next" button after reading the message about the installation preparations.
 
     ![PDC nstallation](./media/first-installation/pdc-instalation.webp)
