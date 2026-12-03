@@ -6,6 +6,28 @@ sidebar_position: 12
 
 Below are the release notes for CompuTec Material Requirements Planning (MRP) Plugin, highlighting new features, improvements, and bug fixes in this release.
 
+## CompuTec MRP 3.2612.1
+
+**Release Date: 3 December 2026**
+
+**Requirements**:
+
+- CompuTec AppEngine 3.2611.2 or later
+- CompuTec PPF 3.2504.1 or later
+- CompuTec ProcessForce 3.2612.1 or later
+
+| Issue Type | Component | Release Note |
+| --- | --- | --- |
+| Improved | Order Recommendations | You can now see when a recommendation is ready to save or create. **Save recommendation** becomes available after you edit a recommendation, and **Create** becomes available when you select one or more recommendations. |
+| Improved | CTP Analysis | You can open **CTP Analysis** directly from eligible **Sales Order** lines, even on orders with many lines. In both the SAP Business One desktop client and Web Client, the option appears when a CTP scenario covers the item and uses a different line as its demand line. |
+| Fixed | MRP 2.5 Results | You can now review results for only the item revisions selected in your scenario. MRP also accounts for Manufacturing Orders already linked to Sales Orders, preventing duplicate production recommendations for those orders. |
+| Fixed | MRP 2.5 Results | Turning off **Display Future Recommendations Summary** now hides future supply in the results grid. This hides both the **Future** column and the future supply cells. |
+| Fixed | Pegging Information | You can now trace supply and demand at the level you select in the results. The **Pegging Information** dialog shows the corresponding fields and columns, with each value under the correct heading. |
+| Fixed | Results Grid and Gantt Chart | The **results grid** and **Gantt chart** now update as you scroll. You can browse both views after running a scenario. |
+| Fixed | Scenario Documents | You can now clear the document selection after saving a scenario with excluded documents. Select **Clear all documents** on the **Documents** tab. |
+| Fixed | Order Recommendations | You can now consolidate similar order recommendations into fewer documents to process. Consolidation merges the corresponding documents. |
+| Fixed | Scenario Forecasts and Dates | You can now change **Consume Forecast** and save a scenario with a valid end date. If you remove a forecast and then select **Cancel**, MRP restores it. |
+
 ## CompuTec MRP 3.2611.3
 
 **Release Date: 13 November 2026**
