@@ -12,14 +12,28 @@ Here you can find the release notes for **CompuTec ProcessForce Plugin**, highli
 
 **Requirements**: CompuTec AppEngine 3.2610.3 or later
 
+:::warning[Action required when upgrading from a version earlier than 3.2608.2]
+
+Starting with **CompuTec ProcessForce 3.2608.2**, **Batch Templates** use database sequences to generate batch numbers. **Before upgrading**, update any scheduled SQL jobs or integrations that reset **Batch Template** counters.
+
+- **Scheduled SQL jobs**: The `U_Counter` and `U_SuppCounter` columns were removed from `@CT_PF_OBTM`. Jobs that reference them will fail after the upgrade. Use the command for the counter you want to reset:
+  - **Batch counter**: `ALTER SEQUENCE CT_PF_BTMC_<DocEntry> RESTART WITH <value>`
+  - **Supplier counter**: `ALTER SEQUENCE CT_PF_BTMS_<DocEntry> RESTART WITH <value>`
+- **Integrations**: Use `UpdateCounterSequence` in place of `IBatchTemplate.U_Counter` and `UpdateSuppCounterSequence` in place of `IBatchTemplate.U_SuppCounter`.
+
+Use the same version of the **CompuTec ProcessForce AppEngine** plugin and the **CompuTec ProcessForce API**.
+
+:::
+
 | Issue Type | Component | Release Note |
 | --- | --- | --- |
 | Added | Quality Control for Pick Orders | **You can now create QC Tests automatically for Pick Orders based on Manufacturing Orders.** For example, you can test a semi-finished item before it’s consumed in production. Select **Pick Order** as the transaction in the Test Protocol. From a Pick Order line, you can also create a QC Test or pool, or open an existing one. |
 | Added | Receipt Backflush | **You can now calculate backflush quantities from the finished product quantity you receive.** Use the **Receipt Backflush** issue type to calculate goods issues, co-product and scrap receipts, and time bookings for each receipt. The calculation uses the current Manufacturing Order setup and formulas independently of previous transactions. |
-| Added | Manufacturing Order / Sales Order Selector | You can show extra Sales Order header fields when linking orders to a Manufacturing Order. Configure the fields in **General Settings**, then use **Form Settings** to show the ones you need, such as **Customer Ref. No.** and Sales Order user-defined fields (UDFs). |
-| Added | Item Details | You can view images and identify the associated group on the **Classifications**, **Properties**, **Phrases**, **Groups**, and **Texts** tabs. Each tab now has an **Image** column and read-only **Group Code** and **Group Name** columns. |
+| Added | Manufacturing Order / Sales Order Selector | Select **Whole Sales Orders (SAP list**) in **Manufacturing Order Sales Order** linking mode in **General Settings** to choose Sales Orders from the standard SAP list. In that list, use **Form Settings** to show any **Sales Order** field, such as **Customer Ref. No.** or user-defined fields (UDFs). This helps you find the right Sales Order faster. |
+| Added | Item Details | You can see pictures and groups on the **Safety Data Sheet** tabs: **Classifications**, **Properties**, **Phrases**, **Groups**, and **Texts**. Each tab has an **Image** column, so you can recognize an entry at a glance. Each tab also has read-only **Group Code** and **Group Name** columns, so you can see which group an entry belongs to. |
 | Added | BOM Synchronization | **You can trace a synchronized SAP Production Tree back to its ProcessForce BOM.** The tree stores the ProcessForce item code, revision, and BOM code in UDFs. The new **BOM Synchronization Results** form shows failed attempts, how many times synchronization was retried, and whether further attempts are blocked. |
-| Improved | Manufacturing Order Priority | You can assign priorities from 1 to 30 to sequence production more precisely. The same range is available on the Manufacturing Order form, in **General Settings**, and in the Gantt/Resource Planner. |
+| Improved | Batch Number Generation | **Applies from version 3.2608.2:** **Batch Templates** now use database sequences for their batch and supplier counters, so parallel postings can generate numbers independently. Existing counter values migrate automatically. If a posting fails after taking a number, that number is skipped. To change the next number, select **Reset counter** on the **Batch Template** form. This change applies only to **Batch Templates**. For the steps you must take, see the **Action required** note at the top of these release notes. |
+| Improved | Manufacturing Order Priority | You decide how many priority levels your production needs. Set the highest priority in **General Settings** (**Maximum priority for production**, from `1` to `99`; `10` if you leave it empty). The priority lists on the **Manufacturing Order**, **Business Partner**, **Scheduling Board**, and **Gantt Chart** then offer values up to that number. Use more levels when you need to sequence many orders precisely. |
 | Improved | QC Test Setup | Enter an item code on a new QC Test to fill in its Test Protocol automatically when there’s one valid match. If several protocols apply, you can choose one from the list. |
 | Improved | Quality Control Test Print Layout | You can compare each measurement with its expected value on the default printout. It shows how many results passed in each group, makes failed results stand out in monochrome, and identifies the test, item, and batch in the footer. The updated layout is available on SAP HANA and Microsoft SQL Server, including for existing companies after upgrade. |
 | Improved | NCMR Print Layout | You can see the NCMR and QC Test numbers, the NCMR status and lifecycle dates, and the item and revision on the default printout. Empty sections show placeholders. The updated layout is available on SAP HANA and Microsoft SQL Server, including for existing companies after upgrade. |
@@ -31,19 +45,19 @@ Here you can find the release notes for **CompuTec ProcessForce Plugin**, highli
 | Fixed | MRP 2.5 Recommendation Dates | **Order Interval** groups recommendations correctly when the scenario considers holidays. MRP also applies internal lead time correctly when calculating production recommendation dates. |
 | Fixed | MRP 2.5 Forecasts | You can run MRP with the **Consume Forecast** setting configured for the scenario. New and copied scenarios keep their forecast settings, and the relationship map shows the forecast quantity for the date you select. |
 | Fixed | MRP 2.5 Results | When you plan for specific item revisions, the item total includes only the revisions selected for the scenario. |
-| Fixed | Shortage Report | You can see available stock from batches without an assigned revision in the **Shortage Report**. This prevents items from showing as short when stock is available in those batches. |
-| Fixed | Production Receipts | **You can post production receipts without the intermittent Time Booking Journal Entry numbering-series error.** This applies to automatic receipts and Pick Receipts posted through the CompuTec AppEngine API. Batches created through API-posted Pick Receipts also get their default batch and QC statuses from **Item Details**, **Item Group**, or **General Settings**, as they do in the add-on. |
+| Fixed | Shortage Report | The **Shortage Report** no longer shows false shortages. It now counts available stock from batches and serial numbers that have no assigned revision. Items are not shown as short when that stock is available. |
+| Fixed | Production Receipts | **You can post production receipts without the intermittent Time Booking Journal Entry numbering-series error.** This applies to automatic receipts and **Pick Receipts** posted through the **CompuTec AppEngine API**. Batches created through API-posted **Pick Receipts** also get their default batch and QC statuses from **Item Details**, **Item Group**, or **General Settings**, as they do in the plugin. |
 | Fixed | Manufacturing Order Scheduling | You can schedule several Manufacturing Orders together without a frozen resource line on a finished operation blocking the resource for other orders. CompuTec ProcessForce also prompts you to reschedule released orders when needed and requires a schedule before you can post production receipt time bookings. |
 | Fixed | Manufacturing Order Recommended Dates | You can sync the **Recommended End Date** with a changed **Required Date** while keeping the **Recommended Start Date**. |
 | Fixed | Employee Time Recording | When you close a machine task with team work synchronization, labor and employee time entries show the correct end times and durations. |
 | Fixed | Manufacturing Order Operations | You can use **Add Row** on the **Operations** tab to add an operation to a Manufacturing Order. |
-| Fixed | BOM and Manufacturing Order Sequences | CompuTec ProcessForce flags duplicate sequence numbers when you leave the field. This prevents formula sequence placeholders from being rewritten on the wrong line. |
-| Fixed | Linking Sales Orders to Manufacturing Orders | You can link only the Sales Order lines you need, even when the same item appears on several lines. Enter a Sales Order number to select that order directly, or use Ctrl+click or Shift+click to select multiple orders. |
+| Fixed | BOM and Manufacturing Order Sequences | **You no longer break formulas by accident when you reuse a sequence number.** If another line already uses the number you enter, CompuTec ProcessForce shows a message and restores the line's previous number. Formulas that refer to sequence numbers stay on the correct line. If formulas were already rewritten before the upgrade, you must correct them manually. |
+| Fixed | Linking Sales Orders to Manufacturing Orders | You can link only the Sales Order lines you need, even when the same item appears on several lines. Enter a **Sales Order number** to select that order directly, or use **Ctrl+click** or **Shift+click** to select multiple orders. |
 | Fixed | Data Selectors | A selector that uses one record lets you select only one row, so you can see exactly which record will be used. |
-| Fixed | QC Tests and Complaints | **You can create a Complaint from a QC Test even when the test has no revision code.** The complaint number then appears in **Complaint No.** on the test. When you create a QC Test from a Complaint, the form opens in **Add** mode so you can save it, and it shows the property, resource, and item names. The workflow carries over the applicable references, transactions, and batches. |
+| Fixed | QC Tests and Complaints | **You can move between QC Tests and Complaints more easily.** You can now create a **Complaint from a QC Test** even when the test has no revision code. When you add a Complaint from a QC Test, its number appears in **Complaint No.** on the test, so you can see which Complaint belongs to which test. When you create a QC Test from a Complaint, the form opens in **Add** mode and shows the property, resource, and item names. You can save the test right away. The **Supplier Score Card** form also opens in **Add** mode. |
 | Fixed | QC Test Properties | You can open **Business Partner Relations** from the **Properties** and **Item Properties** tabs. Property rows also keep their status colors when you insert a row between them. |
-| Fixed | Item Details Classifications | Changing a line flag or a **Valid From** or **Valid To** date refreshes the line’s **Update Date**. |
-| Fixed | Routing API and OData | You can set a routing’s **Active** status through the CompuTec ProcessForce API and OData, including from PFI. |
+| Fixed | Item Details | Changing a line flag or a **Valid From** or **Valid To** date on the **Classifications**, **Groups**, **Phrases**, or **Texts** tab refreshes the line's **Update Date**. |
+| Fixed | Routing API and OData | You can activate or deactivate a routing from your integrations. Set the routing's **Active** status through the **CompuTec ProcessForce API** and **OData**, including from **PFI**. New routings are active by default, so you don't need to activate them first. |
 | Fixed | Meter Reading API and OData | You can retrieve an individual Meter Reading through the CompuTec AppEngine API or OData even when it contains inheritance lines. |
 | Fixed | Batch Cost Comparison | You can open **Display Costed BOM** from **Compare Batch Cost**. The view also loads faster. |
 | Fixed | MOR Transactions on SAP HANA | You can query `CT_PF_MOR_Transactions` and run the **MOR Transactions** analytics report without the `invalid number` error. |
@@ -63,7 +77,7 @@ Here you can find the release notes for **CompuTec ProcessForce Plugin**, highli
 | Added | Cost Roll-Up / Cost Rollover | Cost Roll-Up and Cost Rollover can now be executed through the AppEngine API. Settings are validated before execution, and clear error messages explain why an operation cannot be started. |
 | Added | Manufacturing Orders | The Manufacturing Order form now includes an **Add and View** option, allowing users to open the newly created Manufacturing Order immediately instead of opening a new empty form. |
 | Added | MRP 2.5 | MRP calculations now take tolerance days into account. |
-| Improved | Manufacturing Orders – Sales Order Linking | **Whole Sales Orders is now the default mode for linking Sales Orders to Manufacturing Orders**, including after an upgrade if no mode was previously configured. Users who prefer to link individual Sales Order lines must select **Sales Order Lines** in **General Settings**. The line selection window displays allocated and remaining quantities and uses the remaining quantity by default. The **Hide fully allocated Sales Order lines** option is available only in the line-based mode. When linking whole Sales Orders, linked quantities are no longer limited by the Manufacturing Order quantity. A warning is displayed when the total linked quantity exceeds the planned Manufacturing Order quantity. |
+| Improved | Manufacturing Orders – Sales Order Linking | You can pick Sales Orders from the standard SAP list when you link them to a Manufacturing Order. In **General Settings**, select **Whole Sales Orders (SAP list)** in **Manufacturing Order Sales Order** linking mode. In the list, use **Form Settings** to show any **Sales Order** field, such as **Customer Ref. No.** or your own user-defined fields (UDFs). This helps you find the right Sales Order faster. |
 | Improved | Manufacturing Orders – Performance | **Saving large Manufacturing Orders is now significantly faster**, especially when changing header information such as **Remarks**. Unchanged lines in the linked Production Order are no longer recreated, reducing unnecessary inventory and change log entries. Manufacturing Order saves have also been optimized on both Microsoft SQL Server and SAP HANA to prevent performance degradation as user login history grows. |
 | Improved | Forecasts – MRP 2.5 | **Saving large forecasts is now significantly faster**, as only modified rows are saved. Existing forecast data is migrated automatically during the upgrade, with improved migration performance and progress information. Individual forecast row changes are no longer recorded in the change log. |
 | Improved | Production Order Synchronization | Creating SAP Business One Production Orders from Manufacturing Orders now works even when the corresponding SAP Bill of Materials contains inactive items. |
@@ -317,10 +331,23 @@ Here you can find the release notes for **CompuTec ProcessForce Plugin**, highli
 
 **Release Date: 4 August 2026**
 
+:::warning[Action required when upgrading from a version earlier than 3.2608.2]
+
+Starting with **CompuTec ProcessForce 3.2608.2**, **Batch Templates** use database sequences to generate batch numbers. **Before upgrading**, update any scheduled SQL jobs or integrations that reset Batch Template counters.
+
+- **Scheduled SQL jobs**: The `U_Counter` and `U_SuppCounter` columns were removed from `@CT_PF_OBTM`. Jobs that reference them will fail after the upgrade. Use the command for the counter you want to reset:
+  - Batch counter: `ALTER SEQUENCE CT_PF_BTMC_<DocEntry> RESTART WITH <value>`
+  - Supplier counter: `ALTER SEQUENCE CT_PF_BTMS_<DocEntry> RESTART WITH <value>`
+- **Integrations**: Use `UpdateCounterSequence` in place of `IBatchTemplate.U_Counter` and `UpdateSuppCounterSequence` in place of `IBatchTemplate.U_SuppCounter`.
+
+Use the same version of the **CompuTec ProcessForce AppEngine** plugin and the **CompuTec ProcessForce API**.
+
+:::
+
 | Issue Type | Component | Release Note |
 | --- | --- | --- |
 | Added | Pick Receipt | Added a new **General Settings** option that always displays the **Batch Generation** window during **Pick Receipt** for batch-managed items, even when a batch number has already been generated automatically. |
-| Improved | Batch Management | Improved batch number generation to support concurrent processing more efficiently, reducing delays when multiple users generate batch numbers at the same time. |
+| Improved | Batch Number Generation | Posting documents that create batches is now faster, because parallel postings no longer wait for each other. Batch numbers now come from a database sequence for each **Batch Template**. Before, they came from the **Counter** and **Supplier Counter** fields in the template. Existing counters are migrated automatically during the upgrade. Numbering continues without gaps or duplicates. If a posting fails, its batch number is not reused. Gaps in batch numbering are expected. To change the next number, use **Reset counter** on the **Batch Template** form. **Serial Templates** are not affected. For the steps you must take, see the **Action required** note at the top of these release notes. |
 | Fixed | Time Booking | Fixed an issue where **Time Booking** could calculate incorrect resource costs after editing the start and end dates. Resource costs are now always recalculated based on the recorded duration. |
 | Fixed | Scheduling | Fixed automatic selection of child operations on the **Scheduling Board**. Selecting or clearing a parent operation now correctly updates all related child operations. |
 | Fixed | Manufacturing Order | Fixed the warehouse assigned when creating a **Manufacturing Order** from a **Sales Order**. The warehouse is now determined according to the **Manufacturing Order warehouse source (from Sales Order)** setting. |
