@@ -235,7 +235,7 @@ Jeśli używasz CompuTec KSeF wyłącznie do faktur wychodzących, nie musisz w�
 
 Po skonfigurowaniu wymaganych zadań przetwarzania w tle:
 
-- Jeśli używasz CompuTec KSeF do pobierania i przetwarzania dokumentów przychodzących, skonfiguruj kategorie dokumentów przychodzących. Zobacz [**Konfiguracja kategorii dokumentów przychodzących CompuTec KSeF**](/docs/ksef/administrator-guide/configuration/config-doc-cat).
+- Jeśli używasz CompuTec KSeF do pobierania i przetwarzania dokumentów przychodzących, skonfiguruj kategorie dokumentów przychodzących. Zobacz [**Konfiguracja kategorii dokumentów przychodzących CompuTec KSeF**](administrator-guide\configuration\config-doc-cat).
 - Skonfiguruj wymagane autoryzacje SAP Business One dla użytkowników CompuTec KSeF. Zobacz **Konfiguracja autoryzacji SAP Business One dla CompuTec KSeF**.
 
 :::info[note]

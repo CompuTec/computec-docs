@@ -105,12 +105,12 @@ Wybrane operacje, takie jak wysyłka gotowej faktury, można również uruchomi�
 
 ### Przewodnik administratora
 
-Aby zainstalować aplikację, skorzystaj z [**Przewodnika instalacji CompuTec KSeF**](/docs/ksef/administrator-guide/installation/instalacja).
+Aby zainstalować aplikację, skorzystaj z [**Przewodnika instalacji CompuTec KSeF**](administrator-guide/installation/plugin-installation)
 
-Aby przygotować integrację, przejdź do [**Konfiguracji CompuTec KSeF**](/i18n/pl/docusaurus-plugin-content-docs-ksef/current/administrator-guide/configuration/konfiguracja).
+Aby przygotować integrację, przejdź do [**Konfiguracji CompuTec KSeF**](administrator-guide/configuration/configuration).
 
 ### Przewodnik użytkownika
 
 W **Przewodniku użytkownika** znajdziesz instrukcje wysyłania faktur, pracy z fakturami przychodzącymi, sprawdzania wyników wysyłki, weryfikowania faktur za pomocą kodów QR oraz rozwiązywania problemów z przetwarzaniem.
 
-Jeśli chcesz wysłać fakturę sprzedaży, przejdź do instrukcji [**Wysyłanie faktur wychodzących do KSeF**](/i18n/pl/docusaurus-plugin-content-docs-ksef/current/user-guide/outgoing-invoices/send-outgoing-inv).
+Jeśli chcesz wysłać fakturę sprzedaży, przejdź do instrukcji [**Wysyłanie faktur wychodzących do KSeF**](user-guide/outgoing-invoices/send-outgoing-inv).

@@ -103,10 +103,10 @@ Po pomyślnej instalacji i aktywacji aplikacji **CompuTec KSeF**:
 
 Po zainstalowaniu i aktywowaniu CompuTec KSeF skonfiguruj go dla wybranej firmy SAP Business One.
 
-Zobacz [**Konfiguracja CompuTec KSeF**](/docs/ksef/administrator-guide/configuration/), aby poznać pełny proces konfiguracji, w tym certyfikaty, CompuTec KSeF Core, przetwarzanie w tle, kategorie dokumentów przychodzących (jeśli są wymagane) oraz autoryzacje SAP Business One.
+Zobacz [**Konfiguracja CompuTec KSeF**](../configuration/configuration.md), aby poznać pełny proces konfiguracji, w tym certyfikaty, CompuTec KSeF Core, przetwarzanie w tle, kategorie dokumentów przychodzących (jeśli są wymagane) oraz autoryzacje SAP Business One.
 
 :::info[Note]
 
-Informacje o nowych funkcjach, ulepszeniach, poprawkach i innych zmianach w **CompuTec KSeF** znajdziesz w [Informacjach o wydaniu CompuTec KSeF](/docs/ksef/releases/release-notes).
+Informacje o nowych funkcjach, ulepszeniach, poprawkach i innych zmianach w **CompuTec KSeF** znajdziesz w [Informacjach o wydaniu CompuTec KSeF](../../releases/release-notes).
 
 :::

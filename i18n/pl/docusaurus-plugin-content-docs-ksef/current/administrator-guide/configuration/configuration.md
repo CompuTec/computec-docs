@@ -40,7 +40,7 @@ Zaimportuj wymagane certyfikaty do Windows Certificate Store, nadaj kontu używa
 Odciski certyfikatów wykorzystasz podczas konfiguracji uwierzytelniania i przetwarzania offline we aplikacji CompuTec KSeF Core.
 
 :::note[info]
-Zobacz [**Konfiguracja certyfikatów KSeF dla CompuTec KSeF**](/docs/ksef/administrator-guide/configuration/config-certs).
+Zobacz [**Konfiguracja certyfikatów KSeF dla CompuTec KSeF**](administrator-guide/configuration/config-certs).
 :::
 
 ## Konfiguracja CompuTec KSeF Core
@@ -56,7 +56,7 @@ Skonfiguruj aplikację CompuTec.KSeF.Core, aby określić:
 - Pobieranie dokumentów przychodzących, jeśli jest wymagane.
 
 :::note[info]
-Zobacz [**Konfiguracja CompuTec KSeF Core**](/docs/ksef/administrator-guide/configuration/config-core).
+Zobacz [**Konfiguracja CompuTec KSeF Core**](administrator-guide/configuration/config-core).
 :::
 
 ## Konfiguracja przetwarzania w tle CompuTec KSeF
@@ -72,7 +72,7 @@ W zależności od konfiguracji zadania te mogą:
 - Monitorować przetwarzanie dokumentów przychodzących.
 
 :::note[info]
-Zobacz [**Konfiguracja przetwarzania w tle CompuTec KSeF**](/docs/ksef/administrator-guide/configuration/background-processing).
+Zobacz [**Konfiguracja przetwarzania w tle CompuTec KSeF**](administrator-guide/configuration/background-processing).
 :::
 
 ## Konfiguracja kategorii dokumentów przychodzących
@@ -82,7 +82,7 @@ Wykonaj tę konfigurację, jeśli używasz CompuTec KSeF do pobierania i przetwa
 Kategorie dokumentów przychodzących określają, w jaki sposób dokumenty są pobierane, dopasowywane i konwertowane na wersje robocze (wersje robocze) w SAP Business One.
 
 :::note[info]
-Zobacz [**Konfiguracja kategorii dokumentów przychodzących CompuTec KSeF**](/docs/ksef/administrator-guide/configuration/config-doc-cat).
+Zobacz [**Konfiguracja kategorii dokumentów przychodzących CompuTec KSeF**](administrator-guide/configuration/config-doc-cat).
 :::
 
 ### Uwaga
@@ -96,7 +96,7 @@ Przypisz wymagane autoryzacje KSeF zgodnie z zakresem obowiązków każdego uży
 Na przykład użytkownicy mogą mieć dostęp do faktur wychodzących, faktur przychodzących lub konfiguracji administracyjnej.
 
 :::note[info]
-Zobacz [**Konfiguracja autoryzacji SAP Business One dla CompuTec KSeF**](/docs/ksef/administrator-guide/configuration/config-sap-auth).
+Zobacz [**Konfiguracja autoryzacji SAP Business One dla CompuTec KSeF**](administrator-guide/configuration/config-sap-auth).
 :::
 
 ## Rezultat
