@@ -36,7 +36,7 @@ Zanim zaczniesz wysyłać faktury wychodzące, upewnij się, że:
 
 - **CompuTec AppEngine** jest zainstalowany i skonfigurowany. [Dowiedz się więcej](/docs/appengine/administrators-guide/configuration-and-administration/installation)
 - Aplikacja CompuTec KSeF jest zainstalowana. [Dowiedz się więcej](/pl/docs/ksef/administrator-guide/installation/plugin-installation)
-- CompuTec KSeF jest skonfigurowany dla Twojej firmy. [Dowiedz się więcej](/pl/docs/docs/ksef/administrator-guide/configuration)
+- CompuTec KSeF jest skonfigurowany dla Twojej firmy. [Dowiedz się więcej](/pl/docs/ksef/administrator-guide/configuration)
 - Masz dostęp do **Faktury wychodzące** w CompuTec KSeF. [Dowiedz się więcej](/pl/docs/ksef/administrator-guide/configuration/config-sap-auth)
 - Utworzono obsługiwany dokument wychodzący w SAP Business One.
 
