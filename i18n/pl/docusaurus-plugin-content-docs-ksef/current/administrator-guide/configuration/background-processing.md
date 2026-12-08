@@ -194,7 +194,7 @@ Włącz dla firmy każde wymagane zadanie typu **Zdarzeniowe** i **Planowane**:
 
 4. Kliknij **Tak**, aby potwierdzić.
 
-:::info[Note]  
+:::info[Warto wiedzieć]  
 Nie musisz restartować CompuTec AppEngine po zmianie ustawień przetwarzania w tle. Zmiany we włączonych zadaniach i harmonogramach wchodzą w życie bez restartu usługi.
 :::
 
@@ -202,7 +202,7 @@ Nie musisz restartować CompuTec AppEngine po zmianie ustawień przetwarzania w 
 
 Zadania czasowe używają **wyrażeń cron Quartz**.
 
-Pole **Wrażenie Cron** wyświetla harmonogram w czytelnej formie.
+Pole **Wyrażenie Cron** wyświetla harmonogram w czytelnej formie.
 
 Aby zmienić harmonogram:
 
@@ -210,15 +210,15 @@ Aby zmienić harmonogram:
 
     ![alt text](media/backgr-process/backgr-ksef6.png)
 
-2. Kliknij **Wrażenie Cron**.
+2. Kliknij na istniejące wyrażenie Cron.
 
     ![alt text](media/backgr-process/backgr-ksef7.png)
 
-3. Wprowadź wymagane wyrażenie cron Quartz.
+3. W oknie **Ustaw wyrażenie Cron**, wprowadź wybrane wyrażenie Cron.
 
     ![alt text](media/backgr-process/backgr-ksef8.png)
 
-4. Opcjonalnie wprowadź **Cron Description**.
+4. Opcjonalnie wprowadź **Opis wyrażenia**.
 5. Kliknij **OK**.
 
 ## Rezultat
@@ -238,6 +238,8 @@ Po skonfigurowaniu wymaganych zadań przetwarzania w tle:
 - Jeśli używasz CompuTec KSeF do pobierania i przetwarzania dokumentów przychodzących, skonfiguruj kategorie dokumentów przychodzących. Zobacz [**Konfiguracja kategorii dokumentów przychodzących CompuTec KSeF**](/pl/docs/ksef/administrator-guide/configuration/config-doc-cat).
 - Skonfiguruj wymagane autoryzacje SAP Business One dla użytkowników CompuTec KSeF. Zobacz **Konfiguracja autoryzacji SAP Business One dla CompuTec KSeF**.
 
-:::info[note]
+:::info[Warto wiedzieć]
+
 Jeśli używasz CompuTec KSeF wyłącznie do wysyłania faktur wychodzących, możesz pominąć kategorie dokumentów przychodzących i przejść do autoryzacji SAP Business One.
+
 :::

@@ -19,9 +19,10 @@ Zanim skonfigurujesz certyfikaty:
 - Upewnij się, że masz uprawnienia administratora na maszynie z systemem Windows, na której zainstalujesz certyfikaty.
 - Ustal, na jakim koncie działa CompuTec AppEngine.
 
-:::info[Note]
+:::info[Warto wiedzieć]
 
 W przykładach konfiguracji w tym przewodniku używamy **Windows Certificate Store**.
+
 :::
 
 ## Import certyfikatu KSeF
@@ -48,7 +49,7 @@ Aby zaimportować certyfikat, wykonaj następujące kroki:
 
     ![alt text](media/cert-config/ksef-config-5.png)
 
-   :::info[note]
+   :::info[Warto wiedzieć]
    Jeśli Twój certyfikat nie jest wyświetlany, zmień filtr typu pliku na **All Files**.
 
    ![alt text](media/cert-config/ksef-config-6.png)
@@ -102,7 +103,7 @@ Aby ustawić uprawnienia, wykonaj następujące kroki:
 
 6. Powtórz te kroki dla każdego certyfikatu KSeF.
 
-    :::warning[Important]
+    :::warning[ważne]
 
     Upewnij się, że nadajesz uprawnienia kontu, na którym działa CompuTec AppEngine.
 

@@ -14,7 +14,7 @@ Konfiguracja składa się z trzech kroków:
 2. **Instalacja aplikacji CompuTec KSeF dla firmy** – Przypisuje aplikację do wybranej firmy SAP Business One i wprowadza wymagane zmiany w bazie danych.
 3. **Aktywacja aplikacji CompuTec KSeF w instancji CompuTec AppEngine** – Przypisuje aplikację do instancji i udostępnia funkcje KSeF w czasie działania.
 
-:::info[Note]
+:::info[Warto wiedzieć]
 W jednej instancji **CompuTec AppEngine** może być jednocześnie aktywna tylko jedna wersja **aplikacji CompuTec KSeF**.
 :::
 
@@ -79,7 +79,7 @@ Aby zainstalować i aktywować **CompuTec KSeF**, wykonaj następujące kroki:
 
 12. Gotowe! Aplikacja jest teraz zainstalowana i gotowa do użycia.
 
-:::info[Note]
+:::info[Warto wiedzieć]
 
 Nie musisz ręcznie zarządzać zależnościami aplikacji **CompuTec KSeF**. Podczas instalacji **CompuTec AppEngine** automatycznie:
 
@@ -105,7 +105,7 @@ Po zainstalowaniu i aktywowaniu CompuTec KSeF skonfiguruj go dla wybranej firmy 
 
 Zobacz [**Konfiguracja CompuTec KSeF**](../configuration/configuration.md), aby poznać pełny proces konfiguracji, w tym certyfikaty, CompuTec KSeF Core, przetwarzanie w tle, kategorie dokumentów przychodzących (jeśli są wymagane) oraz autoryzacje SAP Business One.
 
-:::info[Note]
+:::info[Warto wiedzieć]
 
 Informacje o nowych funkcjach, ulepszeniach, poprawkach i innych zmianach w **CompuTec KSeF** znajdziesz w [Informacjach o wydaniu CompuTec KSeF](../../releases/release-notes).
 
