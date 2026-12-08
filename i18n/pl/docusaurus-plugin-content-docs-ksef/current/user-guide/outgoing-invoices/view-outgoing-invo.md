@@ -51,7 +51,7 @@ Góra strony zapewnia szybki przegląd faktury i jej bieżącego stanu przetwarz
 
 Możesz zobaczyć:
 
-- **Status integracji** – Pokazuje bieżący etap przetwarzania w KSeF. Na przykład **Sukces** oznacza, że KSeF pomyślnie przetworzył fakturę. [Dowiedz się więcej](/docs/ksef/user-guide/outgoing-invoices/send-outgoing-inv#about-integration-status)
+- **Status integracji** – Pokazuje bieżący etap przetwarzania w KSeF. Na przykład **Sukces** oznacza, że KSeF pomyślnie przetworzył fakturę. [Dowiedz się więcej](/pl/docs/ksef/user-guide/outgoing-invoices/send-outgoing-inv#about-integration-status)
 - **Status generowania XML** – Pokazuje, czy CompuTec KSeF pomyślnie wygenerował i zwalidował dokument XML.
 - **Tryb offline** – Pokazuje, czy do faktury ma zastosowanie przetwarzanie offline.
 
@@ -248,5 +248,5 @@ W zależności od wyniku dla faktury:
 - Jeśli faktura nie została przetworzona pomyślnie, użyj **Opis błędu**, **Przeanalizowana faktura**, **Historia sesji** oraz, w razie potrzeby, **Dokument XML**, aby zbadać problem.
 
 :::note[info]
-Więcej informacji o wysyłaniu i monitorowaniu faktur wychodzących znajdziesz w artykule [**Wysyłanie faktur wychodzących do KSeF**](/docs/ksef/user-guide/outgoing-invoices/send-outgoing-inv).
+Więcej informacji o wysyłaniu i monitorowaniu faktur wychodzących znajdziesz w artykule [**Wysyłanie faktur wychodzących do KSeF**](/pl/docs/ksef/user-guide/outgoing-invoices/send-outgoing-inv).
 :::

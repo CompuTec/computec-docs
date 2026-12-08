@@ -359,4 +359,4 @@ Po skonfigurowaniu CompuTec KSeF Core skonfiguruj zadania przetwarzania w tle Co
 
 Zadania przetwarzania w tle mogą automatycznie generować i wysyłać pliki XML faktur wychodzących oraz, w razie potrzeby, pobierać i przetwarzać dokumenty przychodzące.
 
-Zobacz [**Konfiguracja przetwarzania w tle CompuTec KSeF**](administrator-guide/configuration/background-processing).
+Zobacz [**Konfiguracja przetwarzania w tle CompuTec KSeF**](/pl/docs/ksef/administrator-guide/configuration/background-processing).

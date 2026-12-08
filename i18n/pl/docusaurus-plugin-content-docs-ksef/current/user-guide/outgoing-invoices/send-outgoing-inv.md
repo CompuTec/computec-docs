@@ -35,9 +35,9 @@ Proces możesz monitorować z poziomu dokumentu **SAP Business One** lub z listy
 Zanim zaczniesz wysyłać faktury wychodzące, upewnij się, że:
 
 - **CompuTec AppEngine** jest zainstalowany i skonfigurowany. [Dowiedz się więcej](/docs/appengine/administrators-guide/configuration-and-administration/installation)
-- Aplikacja CompuTec KSeF jest zainstalowana. [Dowiedz się więcej](/docs/ksef/administrator-guide/installation/plugin-installation)
-- CompuTec KSeF jest skonfigurowany dla Twojej firmy. [Dowiedz się więcej](/docs/ksef/administrator-guide/configuration)
-- Masz dostęp do **Faktury wychodzące** w CompuTec KSeF. [Dowiedz się więcej](/docs/ksef/administrator-guide/configuration/config-sap-auth)
+- Aplikacja CompuTec KSeF jest zainstalowana. [Dowiedz się więcej](/pl/docs/ksef/administrator-guide/installation/plugin-installation)
+- CompuTec KSeF jest skonfigurowany dla Twojej firmy. [Dowiedz się więcej](/pl/docs/docs/ksef/administrator-guide/configuration)
+- Masz dostęp do **Faktury wychodzące** w CompuTec KSeF. [Dowiedz się więcej](/pl/docs/ksef/administrator-guide/configuration/config-sap-auth)
 - Utworzono obsługiwany dokument wychodzący w SAP Business One.
 
 CompuTec KSeF obsługuje dokumenty wychodzące, takie jak faktury sprzedaży (A/R invoices), korekty i faktury zaliczkowe sprzedaży (A/R down payment invoices).
@@ -68,12 +68,12 @@ Jeśli skonfigurowano automatyczne wysyłanie, nie musisz wysyłać każdej fakt
 
 1. Utwórz wymagany dokument wychodzący w **SAP Business One**.
 2. **CompuTec KSeF** generuje i waliduje **plik XML**.
-3. Skonfigurowane **zadanie przetwarzania w tle** wysyła faktury gotowe dla KSeF zgodnie ze swoim harmonogramem. [Dowiedz się więcej](/docs/ksef/administrator-guide/configuration/background-processing)
+3. Skonfigurowane **zadanie przetwarzania w tle** wysyła faktury gotowe dla KSeF zgodnie ze swoim harmonogramem. [Dowiedz się więcej](/pl/docs/ksef/administrator-guide/configuration/background-processing)
 4. **CompuTec KSeF** aktualizuje fakturę w miarę przechodzenia przez kolejne etapy przetwarzania w KSeF.
 
 :::info[note]
 
-Harmonogram automatycznego wysyłania konfiguruje w CompuTec AppEngine administrator lub konsultant. Częstotliwość wysyłania zależy od konfiguracji w Twojej firmie. [Dowiedz się więcej](/docs/ksef/administrator-guide/configuration/background-processing#change-the-schedule-of-a-time-based-job)
+Harmonogram automatycznego wysyłania konfiguruje w CompuTec AppEngine administrator lub konsultant. Częstotliwość wysyłania zależy od konfiguracji w Twojej firmie. [Dowiedz się więcej](/pl/docs/ksef/administrator-guide/configuration/background-processing#change-the-schedule-of-a-time-based-job)
 
 :::
 
@@ -218,4 +218,4 @@ Jeśli faktura istnieje w SAP Business One, ale nie pojawia się od razu w **Fak
 
 ## Następne kroki
 
-Po pomyślnym przetworzeniu faktury przez KSeF możesz w CompuTec KSeF sprawdzić jej informacje KSeF, dane faktury, kod QR, daty przetwarzania i historię sesji. [Dowiedz się więcej](/docs/ksef/user-guide/outgoing-invoices/view-outgoing-invo).
+Po pomyślnym przetworzeniu faktury przez KSeF możesz w CompuTec KSeF sprawdzić jej informacje KSeF, dane faktury, kod QR, daty przetwarzania i historię sesji. [Dowiedz się więcej](/pl/docs/ksef/user-guide/outgoing-invoices/view-outgoing-invo).

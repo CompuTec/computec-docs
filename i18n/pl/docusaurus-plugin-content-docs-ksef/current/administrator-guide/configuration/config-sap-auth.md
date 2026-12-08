@@ -87,6 +87,6 @@ W zależności od procesu w Twojej firmie użytkownicy mogą teraz:
 - Wysyłać faktury wychodzące do KSeF.
 - Pobierać i przetwarzać dokumenty przychodzące z KSeF, jeśli skonfigurowano przetwarzanie dokumentów przychodzących.
 
-Informacje o wysyłaniu faktur sprzedaży znajdziesz w [**Wysyłanie faktur wychodzących do KSeF**](administrator-guide/configuration/send-outgoing-inv).
+Informacje o wysyłaniu faktur sprzedaży znajdziesz w [**Wysyłanie faktur wychodzących do KSeF**](/pl/docs/ksef/user-guide/outgoing-invoices/send-outgoing-inv).
 
 Jeśli Twoja firma korzysta z przetwarzania dokumentów przychodzących, zapoznaj się z dokumentacją CompuTec KSeF dotyczącą pracy z fakturami przychodzącymi.

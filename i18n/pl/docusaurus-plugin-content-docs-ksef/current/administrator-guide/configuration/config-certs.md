@@ -154,4 +154,4 @@ Po skonfigurowaniu certyfikatów skonfiguruj aplikację **CompuTec KSeF Core**.
 
 Podczas konfiguracji użyj skopiowanych odcisków certyfikatów, aby skonfigurować uwierzytelnianie certyfikatem oraz, w razie potrzeby, przetwarzanie offline.
 
-Zobacz [**Konfiguracja CompuTec KSeF Core**](administrator-guide/configuration/config-core).
+Zobacz [**Konfiguracja CompuTec KSeF Core**](/pl/docs/ksef/administrator-guide/configuration/config-core).

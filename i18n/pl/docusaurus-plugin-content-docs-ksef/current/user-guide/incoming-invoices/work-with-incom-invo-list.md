@@ -14,8 +14,8 @@ Zanim zaczniesz pracować z fakturami przychodzącymi, upewnij się, że:
 
 - [CompuTec KSeF jest skonfigurowany](/docs/ksef/administrator-guide/configuration) do pobierania dokumentów przychodzących.
 - Wymagana kategoria dokumentów przychodzących jest aktywna.
-- Wymagane [zadania przetwarzania w tle](/docs/ksef/administrator-guide/configuration/background-processing) dla dokumentów przychodzących są włączone.
-- Masz wymagane [autoryzacje SAP Business One](/docs/ksef/administrator-guide/configuration/config-sap-auth) dla przychodzących faktur KSeF.
+- Wymagane [zadania przetwarzania w tle](/pl/docs/ksef/administrator-guide/configuration/background-processing) dla dokumentów przychodzących są włączone.
+- Masz wymagane [autoryzacje SAP Business One](/pl/docs/ksef/administrator-guide/configuration/config-sap-auth) dla przychodzących faktur KSeF.
 
 :::info[note]
 

@@ -107,7 +107,7 @@ Wybrane operacje, takie jak wysyłka gotowej faktury, można również uruchomi�
 
 Aby zainstalować aplikację, skorzystaj z [**Przewodnika instalacji CompuTec KSeF**](administrator-guide/installation/plugin-installation)
 
-Aby przygotować integrację, przejdź do [**Konfiguracji CompuTec KSeF**](administrator-guide/configuration/configuration).
+Aby przygotować integrację, przejdź do [**Konfiguracji CompuTec KSeF**](/pl/docs/ksef/administrator-guide/configuration/).
 
 ### Przewodnik użytkownika
 

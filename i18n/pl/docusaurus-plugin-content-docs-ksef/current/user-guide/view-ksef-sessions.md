@@ -261,7 +261,7 @@ Aby ponownie przetworzyć sesję, wykonaj następujące kroki:
 
 :::info[notes]
 
-**CompuTec KSeF** może również **automatycznie** odzyskiwać przerwane sesje, gdy skonfigurowano odpowiednie zadania przetwarzania w tle. Możliwe, że nie będziesz musiał ręcznie ponownie przetwarzać sesji. [Dowiedz się więcej](/docs/ksef/administrator-guide/configuration/background-processing)
+**CompuTec KSeF** może również **automatycznie** odzyskiwać przerwane sesje, gdy skonfigurowano odpowiednie zadania przetwarzania w tle. Możliwe, że nie będziesz musiał ręcznie ponownie przetwarzać sesji. [Dowiedz się więcej](/pl/docs/ksef/administrator-guide/configuration/background-processing)
 
 Jeśli sesja ma status `Błąd uwierzytelniania`, skontaktuj się z administratorem, jeśli nie zarządzasz konfiguracją KSeF. Aby sesja mogła zostać pomyślnie przetworzona, może być konieczne sprawdzenie ustawień uwierzytelniania lub certyfikatów.
 

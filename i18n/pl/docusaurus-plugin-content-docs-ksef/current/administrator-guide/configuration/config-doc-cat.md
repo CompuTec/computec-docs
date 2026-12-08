@@ -315,4 +315,4 @@ Po skonfigurowaniu kategorii dokumentów przychodzących skonfiguruj wymagane au
 
 Przypisz dostęp zgodnie z zakresem obowiązków każdego użytkownika, takim jak praca z fakturami przychodzącymi, fakturami wychodzącymi lub konfiguracją administracyjną.
 
-Zobacz [**Konfiguracja autoryzacji SAP Business One dla CompuTec KSeF**](administrator-guide/configuration/config-sap-auth).
+Zobacz [**Konfiguracja autoryzacji SAP Business One dla CompuTec KSeF**](/pl/docs/ksef/administrator-guide/configuration/config-sap-auth).
