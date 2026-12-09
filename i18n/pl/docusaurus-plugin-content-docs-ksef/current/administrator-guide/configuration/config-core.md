@@ -25,9 +25,9 @@ Aby skonfigurować aplikację CompuTec KSeF Core w CompuTec AppEngine, wykonaj n
 2. Przejdź do **Pluginy** > **Pobrane**.
 3. Znajdź **CompuTec.KSeF.Core** i kliknij **ikonę koła zębatego** obok niej.
 
-    ![alt text](media/core-config/ksefcore1.png)
+    ![Panel administracyjny CompuTec AppEngine — lista pobranych wtyczek z zaznaczoną ikoną ustawień wiersza CompuTec.KSeF.Core.](media/core-config/ksefcore1.png)
 
-    :::info[note]
+    :::info[Warto wiedzieć]
 
     Jeśli **CompuTec.KSeF.Core** nie jest wyświetlana na liście **Pobrane**, upewnij się, że w filtrach wybrano **Business Logic**.
 
@@ -35,7 +35,7 @@ Aby skonfigurować aplikację CompuTec KSeF Core w CompuTec AppEngine, wykonaj n
 
 4. Wybierz firmę, którą chcesz skonfigurować, i kliknij **Ustawienia dodatkowe**.
 
-    ![alt text](media/core-config/ksefcore2.png)
+    ![Okno wyboru firmy i przycisku Ustawienia dodatkowe dla wtyczki CompuTec.KSeF.Core.](media/core-config/ksefcore2.png)
 
 5. W sekcji **CtkSefConfiguration** mozesz skonfigurować ogólne ustawienia CompuTec KSeF.
 
@@ -43,7 +43,7 @@ Aby skonfigurować aplikację CompuTec KSeF Core w CompuTec AppEngine, wykonaj n
 
 Tutaj możesz skonfigurować środowisko KSeF i metodę uwierzytelniania, określić sposób generowania i wysyłania plików XML faktur oraz wskazać, gdzie przechowywane są wygenerowane pliki.
 
-    ![alt text](media/core-config/ksefcore3.png)
+    ![Sekcja CtkSefConfiguration z ustawieniami ogólnymi środowiska, uwierzytelniania i generowania XML.](media/core-config/ksefcore3.png)
 
 Skonfiguruj następujące ustawienia:
 
@@ -55,7 +55,7 @@ Wybierz środowisko KSeF:
 - **Demo** – Użyj tego środowiska do testowania konfiguracji. Wymaga uwierzytelnienia i działa jako piaskownica (sandbox). Zalecamy jego używanie podczas testowania konfiguracji KSeF.
 - **Test** – Używaj tego otwartego środowiska testowego tylko wtedy, gdy jest to właściwe. Ma ograniczone restrykcje dostępu. Nie zalecamy używania w nim rzeczywistych danych firmy ani faktur, ponieważ może to doprowadzić do ujawnienia poufnych informacji.
 
-:::warning[Important]
+:::warning[Ważne]
 Nie używaj środowiska **Test** z rzeczywistymi danymi firmy ani faktur. Do testowania konfiguracji i procesów KSeF użyj środowiska **Demo**.
 :::
 
@@ -124,7 +124,7 @@ Skonfiguruj następujące ustawienia, aby określić, które dokumenty SAP Busin
 - **DocumentGeneratorCorr** – Określa dane faktury korygującej, w tym korekty odnoszące się do wielu faktur podstawowych.
 - **DocumentsToSendViewName** – Określa, które dokumenty mają być wysyłane do KSeF.
 
-:::warning[Important]  
+:::warning[ważne]  
 Procedury generowania XML możesz dostosować w **SAP HANA Studio** lub **Microsoft SQL Server Management Studio**, w zależności od używanej bazy danych.
 
 Jeśli musisz dostosować procedurę standardową, utwórz własną wersję i nadaj jej unikalną nazwę, na przykład dodając nazwę firmy jako sufiks. Nową nazwę procedury wprowadź w odpowiednim ustawieniu.
@@ -189,7 +189,7 @@ Wprowadź lokalizację, w której CompuTec KSeF ma przechowywać wygenerowane ob
 
 Kody QR można następnie wykorzystać na wydrukach faktur.
 
-:::warning[Important]
+:::warning[ważne]
 W środowisku firmowym używaj współdzielonych lokalizacji sieciowych, do których dostęp mają zarówno CompuTec AppEngine, jak i użytkownicy pracujący z KSeF.
 
 Upewnij się, że konto, na którym działa CompuTec AppEngine, ma wymagane uprawnienia do tych lokalizacji.
@@ -221,7 +221,7 @@ Jeśli używasz uwierzytelniania certyfikatem, musisz również skonfigurować c
 
 1. Otwórz kartę **Authentication**.
 
-    ![alt text](media/core-config/ksefcore4.png)
+    ![Karta Authentication z ustawieniami dostawcy certyfikatu, odciskiem, lokalizacją magazynu i nazwą magazynu.](media/core-config/ksefcore4.png)
 
 2. Skonfiguruj następujące ustawienia:
 
@@ -261,7 +261,7 @@ Skonfiguruj certyfikat offline, jeśli Twoja firma planuje korzystać z przetwar
 
 1. Otwórz kartę **OfflineAuthorization**.
 
-    ![alt text](media/core-config/ksefcore5.png)
+    ![Karta OfflineAuthorization z ustawieniami dostawcy certyfikatu, odcisku i magazynu certyfikatów offline.](media/core-config/ksefcore5.png)
 
 2. Skonfiguruj **CertificateProviderName:** Wybierz, w jaki sposób dostarczany jest certyfikat offline: **File**, **Base64** lub **WindowsCertStore**.
 
@@ -288,10 +288,12 @@ Skonfiguruj certyfikat offline, jeśli Twoja firma planuje korzystać z przetwar
 
 Na karcie **IncomingSettings** skonfiguruj, w jaki sposób CompuTec KSeF pobiera dokumenty przychodzące z KSeF.
 
-![alt text](media/core-config/ksefcore6.png)
+![Karta IncomingSettings z ustawieniami zapisywania pobranych XML i opóźnienia zadań pobierania dokumentów.](media/core-config/ksefcore6.png)
 
-:::info[Note]
-Wykonaj tę sekcję, jeśli używasz CompuTec KSeF do **pobierania dokumentów przychodzących**.
+:::info[Warto wiedzieć]
+
+Skonfiguruj tę sekcję, jeśli używasz CompuTec KSeF do **pobierania dokumentów przychodzących**.
+
 :::
 
 Skonfiguruj następujące ustawienia:
@@ -301,7 +303,9 @@ Skonfiguruj następujące ustawienia:
 Wybierz, czy CompuTec KSeF ma zapisywać na dysku pliki XML pobrane z KSeF.
 
 :::note[info]
+
 Wartość domyślna to **Nie**.
+
 :::
 
 ### IncomingXmlDocumentPath
@@ -313,14 +317,16 @@ Jeśli w **SaveIncomingXmlDocument** wybrano **Tak**, wprowadź lokalizację, w 
 Wprowadź opóźnienie (w sekundach) między żądaniami pobrania dokumentów przychodzących.
 
 :::note[info]
+
 Zalecamy wartość: `4`.
+
 :::
 
 ## Konfiguracja filtrów dokumentów przychodzących
 
 Na karcie **IncomingFilters** określ, które kategorie dokumentów KSeF ma pobierać CompuTec KSeF.
 
-![alt text](media/core-config/ksefcore7.png)
+![Karta IncomingFilters z kategorią PURCHASE_SERVICE oraz ustawieniami Enabled i CategoryCode.](media/core-config/ksefcore7.png)
 
 Główną kategorią przychodzących faktur zakupu jest `PURCHASE_SERVICE`. Obejmuje ona faktury zakupu wystawione na Twoją firmę, w których Twoja firma jest odbiorcą faktury.
 
@@ -333,8 +339,10 @@ Aby włączyć tę kategorię:
 
 Możesz skonfigurować inne kategorie, jeśli Twój scenariusz wymaga pobierania dokumentów, w których Twoja firma pełni inną rolę.
 
-:::info[Note]
+:::info[Warto wiedzieć]
+
 Jeśli nie używasz CompuTec KSeF do pobierania faktur przychodzących, nie włączaj żadnej kategorii przychodzącej. Na przykład jeśli faktury zakupu są importowane przez oddzielny system obiegu dokumentów, pozostaw kategorię nieskonfigurowaną lub ustaw **Enabled** na **No**.
+
 :::
 
 ## Zapisywanie konfiguracji

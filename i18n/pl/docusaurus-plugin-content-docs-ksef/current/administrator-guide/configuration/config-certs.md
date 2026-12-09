@@ -31,50 +31,50 @@ Aby zaimportować certyfikat, wykonaj następujące kroki:
 
 1. Otwórz **Manage computer certificates** jako administrator.
 
-    ![alt text](media/ksef-config-1.png)
+    ![Wyniki wyszukiwania w systemie Windows z zaznaczoną opcją Manage computer certificates.](media/ksef-config-1.png)
 
 2. Wybierz magazyn certyfikatów, w którym chcesz zainstalować certyfikat. W naszym przykładzie wybieramy **Personal**.
 
-    ![alt text](media/cert-config/ksef-config-2.png)
+    ![Okno certyfikatów komputera z wybranym magazynem Personal.](media/cert-config/ksef-config-2.png)
 
 3. Kliknij prawym przyciskiem myszy wewnątrz wybranego magazynu i wybierz **All Tasks** > **Import...**.
 
-    ![alt text](media/cert-config/ksef-config-3.png)
+    ![Menu kontekstowe magazynu certyfikatów z opcją All Tasks i Import.](media/cert-config/ksef-config-3.png)
 
 4. W **Certificate Import Wizard** kliknij **Next**.
 
-    ![alt text](media/cert-config/ksef-config-4.png)
+    ![Ekran powitalny kreatora importu certyfikatu z przyciskiem Next.](media/cert-config/ksef-config-4.png)
 
 5. Kliknij **Browse...** i wybierz plik certyfikatu, który chcesz zaimportować.
 
-    ![alt text](media/cert-config/ksef-config-5.png)
+    ![Kreator importu certyfikatu z przyciskiem Browse do wyboru pliku.](media/cert-config/ksef-config-5.png)
 
    :::info[Warto wiedzieć]
    Jeśli Twój certyfikat nie jest wyświetlany, zmień filtr typu pliku na **All Files**.
 
-   ![alt text](media/cert-config/ksef-config-6.png)
+    ![Okno wyboru pliku certyfikatu z filtrem typu pliku ustawionym na All Files.](media/cert-config/ksef-config-6.png)
 
    :::
 
 6. Kliknij **Next**.
 
-    ![alt text](media/cert-config/ksef-config-7.png)
+    ![Kreator importu z wybranym plikiem certyfikatu i przyciskiem Next.](media/cert-config/ksef-config-7.png)
 
 7. Wprowadź hasło do klucza prywatnego certyfikatu.
 
 8. Zaznacz **Mark this key as exportable** i upewnij się, że opcja **Include all extended properties** jest zaznaczona.
 
-    ![alt text](media/cert-config/ksef-config-8.png)
+    ![Ustawienia importu certyfikatu z polem hasła i zaznaczoną opcją eksportowania klucza.](media/cert-config/ksef-config-8.png)
 
 9. Kliknij **Next**.
 
 10. Upewnij się, że wybrano właściwy magazyn certyfikatów (w naszym przykładzie jest to `Personal`) i kliknij **Next**.
 
-    ![alt text](media/cert-config/ksef-config-9.png)
+    ![Wybór magazynu docelowego Personal w kreatorze importu certyfikatu.](media/cert-config/ksef-config-9.png)
 
 11. Sprawdź ustawienia importu i kliknij **Finish**.
 
-    ![alt text](media/cert-config/ksef-config-10.png)
+    ![Podsumowanie ustawień importu certyfikatu przed jego zakończeniem.](media/cert-config/ksef-config-10.png)
 
 12. Powtórz te kroki dla każdego certyfikatu KSeF, który chcesz zaimportować.
 
@@ -86,20 +86,20 @@ Aby ustawić uprawnienia, wykonaj następujące kroki:
 
 1. W **Manage computer certificates** kliknij certyfikat prawym przyciskiem myszy i wybierz **All Tasks** > **Manage Private Keys...**.
 
-    ![alt text](media/cert-config/ksef-config-12.png)
+    ![Menu certyfikatu z opcją All Tasks i poleceniem Manage Private Keys.](media/cert-config/ksef-config-12.png)
 
 2. Kliknij **Add...**.
 
-    ![alt text](media/cert-config/ksef-config-13.png)
+    ![Okno uprawnień klucza prywatnego z przyciskiem Add.](media/cert-config/ksef-config-13.png)
 
 3. Wprowadź użytkownika, komputer, konto usługi lub grupę, które wymagają dostępu do certyfikatu, i kliknij **OK**.
 
-    ![alt text](media/cert-config/ksef-config-14.png)
+    ![Okno wyboru użytkownika lub grupy, którym zostanie przyznany dostęp do klucza prywatnego.](media/cert-config/ksef-config-14.png)
 
 4. Upewnij się, że przyznano wymagane uprawnienia.
 5. Kliknij **Apply**, a następnie **OK**.
 
-    ![alt text](media/cert-config/ksef-config-15.png)
+    ![Okno uprawnień klucza prywatnego z ustawionymi uprawnieniami i przyciskami Apply oraz OK.](media/cert-config/ksef-config-15.png)
 
 6. Powtórz te kroki dla każdego certyfikatu KSeF.
 
@@ -118,19 +118,19 @@ Aby skopiować odcisk, wykonaj następujące kroki:
 1. Kliknij dwukrotnie certyfikat, aby go otworzyć.
 2. Przejdź na kartę **Details**.
 
-    ![alt text](media/cert-config/ksef-config-16.png)
+    ![Okno właściwości certyfikatu z otwartą kartą Details.](media/cert-config/ksef-config-16.png)
 
 3. Znajdź i zaznacz **Thumbprint**.
 
-    ![alt text](media/cert-config/ksef-config-17.png)
+    ![Szczegóły certyfikatu z zaznaczoną właściwością Thumbprint.](media/cert-config/ksef-config-17.png)
 
 4. Zaznacz wartość odcisku i naciśnij **Ctrl+C**, aby ją skopiować.
 
-    ![alt text](media/cert-config/ksef-config-18.png)
+    ![Wartość odcisku certyfikatu zaznaczona w oknie szczegółów.](media/cert-config/ksef-config-18.png)
 
 5. Zamień wszystkie litery w odcisku na wielkie. Możesz na przykład wkleić wartość do Microsoft Excel i użyć funkcji `=UPPER()`.
 
-    ![alt text](media/cert-config/ksef-config-19.png)
+    ![Arkusz Microsoft Excel z odciskiem certyfikatu zapisanym wielkimi literami.](media/cert-config/ksef-config-19.png)
 
 6. Zapisz odcisk zapisany wielkimi literami. Wprowadzisz go w polu **CertificateThumbprint** podczas konfiguracji aplikacji.
 7. Powtórz te kroki dla każdego certyfikatu.

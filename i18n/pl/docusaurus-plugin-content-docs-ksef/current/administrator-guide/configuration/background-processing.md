@@ -20,17 +20,17 @@ Zanim skonfigurujesz przetwarzanie w tle:
 
 1. W **Panelu Administracyjnym CompuTec AppEngine** przejdź do **Przetwarzania w tle** > **Konfiguracja**.
 
-    ![alt text](media/backgr-process/backgr-ksef1.png)
+    ![Panel administracyjny CompuTec AppEngine z otwartą sekcją Przetwarzanie w tle i pozycją Konfiguracja](media/backgr-process/backgr-ksef1.png)
 
 2. W polu **Kod wtyczki** wpisz `ksef`.
 3. Obok pola, z listy rozwijanej wybierz formułę **Zawierajacy**.
 4. Kliknij **Start**.
 
-    ![alt text](media/backgr-process/backgr-ksef2.png)
+    ![Formularz wyszukiwania z wpisanym kodem wtyczki ksef i przyciskiem Start](media/backgr-process/backgr-ksef2.png)
 
 Lista wyświetla zadania przetwarzania w tle związane z KSeF.
 
-![alt text](media/backgr-process/backgr-ksef3.png)
+![Lista zadań przetwarzania w tle powiązanych z KSeF](media/backgr-process/backgr-ksef3.png)
 
 ## Typy wyzwalaczy przetwarzania w tle
 
@@ -184,13 +184,13 @@ Włącz dla firmy każde wymagane zadanie typu **Zdarzeniowe** i **Planowane**:
 
 1. Kliknij nazwę zadania.
 
-    ![alt text](media/backgr-process/backgr-ksef4.png)
+    ![Szczegóły wybranego zadania przetwarzania w tle](media/backgr-process/backgr-ksef4.png)
 
 2. W **Przypisania** znajdź firmę.
 
 3. Włącz **Włączony** dla firmy.
 
-    ![alt text](media/backgr-process/backgr-ksef5.png)
+    ![Ustawienie Włączony dla firmy w sekcji Przypisania](media/backgr-process/backgr-ksef5.png)
 
 4. Kliknij **Tak**, aby potwierdzić.
 
@@ -208,15 +208,15 @@ Aby zmienić harmonogram:
 
 1. W **Przypisania** kliknij strzałkę obok firmy.
 
-    ![alt text](media/backgr-process/backgr-ksef6.png)
+    ![Sekcja Przypisania z włączonym zadaniem dla firmy OEC Computers Poland i harmonogramem co 30 minut; strzałka wskazuje przycisk rozwijania wiersza](media/backgr-process/backgr-ksef6.png)
 
 2. Kliknij na istniejące wyrażenie Cron.
 
-    ![alt text](media/backgr-process/backgr-ksef7.png)
+    ![Wyrażenie Cron przypisane do firmy w tabeli Przypisania](media/backgr-process/backgr-ksef7.png)
 
 3. W oknie **Ustaw wyrażenie Cron**, wprowadź wybrane wyrażenie Cron.
 
-    ![alt text](media/backgr-process/backgr-ksef8.png)
+    ![Okno Ustaw wyrażenie Cron z polem wyrażenia i opcjonalnym opisem](media/backgr-process/backgr-ksef8.png)
 
 4. Opcjonalnie wprowadź **Opis wyrażenia**.
 5. Kliknij **OK**.

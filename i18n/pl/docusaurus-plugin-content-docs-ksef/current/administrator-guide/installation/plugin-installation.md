@@ -33,15 +33,15 @@ Aby zainstalować i aktywować **CompuTec KSeF**, wykonaj następujące kroki:
 
 1. Zaloguj się do **Panelu Administracyjnego CompuTec AppEngine**.
 
-    ![alt text](media/install1.png)
+    ![Panel administracyjny CompuTec AppEngine po zalogowaniu.](media/install1.png)
 
 2. Przejdź do **Pluginy** > **Sklep**.
 
-    ![alt text](media/install2.png)
+    ![Strona Pluginy w Panelu Administracyjnym CompuTec AppEngine z otwartą kartą Sklep. Widoczne są karty Pobrane, Wydania i Sklep oraz filtry typów wtyczek i pole wyszukiwania.](media/install2.png)
 
 3. Znajdź aplikację **CompuTec.KSeF** i kliknij **Pobierz...** obok nazwy aplikacji na liście, aby zainstalować najnowszą wersję aplikacji wraz ze wszystkimi potrzebnymi komponentami.
 
-    ![alt text](media/install3.png)
+    ![Lista aplikacji w sklepie CompuTec AppEngine z aplikacją CompuTec.KSeF i opcją pobrania.](media/install3.png)
 
     :::note[info]
     (opcjonalnie) Aby zainstalować inną wersję aplikacji:
@@ -53,25 +53,25 @@ Aby zainstalować i aktywować **CompuTec KSeF**, wykonaj następujące kroki:
 
 4. Kliknij **Pobierz i Zainstaluj**.
 
-    ![alt text](media/install4.png)
+    ![Okno pobierania i instalacji aplikacji CompuTec.KSeF.](media/install4.png)
 
 5. Wybierz firmę, dla której chcesz zainstalować aplikację i klikinij **Accept**.
 
-    ![alt text](media/install5.png)
+    ![Okno wyboru firmy SAP Business One, dla której ma zostać zainstalowana aplikacja.](media/install5.png)
 
 6. Wybierz **AppEngine** do instalacji i kliknij **Accept**.
 
-    ![alt text](media/install6.png)
+    ![Okno wyboru instancji CompuTec AppEngine do instalacji aplikacji.](media/install6.png)
 
 7. Sprawdź szczegóły instalacji i kliknij **Instaluj**.
 
-    ![alt text](media/install7.png)
+    ![Podsumowanie szczegółów instalacji aplikacji CompuTec.KSeF.](media/install7.png)
 
 8. Kliknij **OK**, aby potwierdzić instalację aplikacji.
 
 9. Możesz teraz śledzić postęp instalacji. Po zakończeniu instalacji kliknij **Zamknij**.
 
-    ![alt text](media/install8.png)
+    ![Okno postępu instalacji aplikacji CompuTec.KSeF po jej zakończeniu.](media/install8.png)
 
 10. Kliknij **Tak**, aby zrestartować **CompuTec AppEngine**.
 
