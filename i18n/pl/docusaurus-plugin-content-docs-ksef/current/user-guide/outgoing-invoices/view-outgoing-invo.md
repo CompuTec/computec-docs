@@ -24,15 +24,25 @@ Informacje dostępne na stronie zależą od bieżącego statusu przetwarzania fa
 
 1. Zaloguj się do **CompuTec AppEngine Launchpad**.
 
+    ![alt text](media/view-outgoing-invo/login1.png)
+
 2. Wybierz firmę.
+
+    ![alt text](media/view-outgoing-invo/login2.png)
 
 3. Otwórz **CompuTec KSeF**.
 
 4. Wybierz **Faktury wychodzące**.
 
+    ![alt text](media/view-outgoing-invo/out-send1.png)
+
 5. Wybierz fakturę, którą chcesz sprawdzić.
 
+    ![alt text](media/view-outgoing-invo/view-out-in1.png)
+
 6. Otwiera się strona **Szczegóły faktury wychodzącej KSeF**.
+
+    ![alt text](media/view-outgoing-invo/view-out-in2.png)
 
 :::note[info]
 Szczegóły **CompuTec KSeF** dla faktury wychodzącej możesz również otworzyć bezpośrednio z powiązanego dokumentu **SAP Business One**.
@@ -41,13 +51,19 @@ Szczegóły **CompuTec KSeF** dla faktury wychodzącej możesz również otworzy
 2. Kliknij prawym przyciskiem myszy w dowolnym miejscu dokumentu.
 3. Wybierz **Komunikacja KSeF**.
 
+    ![SAP Business One sales invoice with the context menu open and Komunikacja KSeF selected; the invoice shows customer, document number, status, posting date, and KSeF user-defined fields including KSEF - Numer, KSEF - dokument wych., KSEF - dokument przych., KSEF - Błąd, KSEF - Status, KSEF - Plik XML, and KSEF - QR kod](media/view-outgoing-invo/ksef-out1.png)
+
 4. Otwiera się strona **Szczegóły faktury wychodzącej KSeF** dla wybranego dokumentu SAP Business One.
+
+    ![CompuTec KSeF Output Invoice Details screen in the General tab. The central invoice panel shows Integration Status Otwarty, XML Generation Status Sukces, and Offline Mode Nie, with buttons Generuj Kody Offline, Wyślij do KSeF, Odśwież, and Wstecz. The SAP Business One UDF panel on the right lists KSEF - Numer, KSEF - dokument wych., KSEF - dokument przych., KSEF - Błąd, KSEF - Status, KSEF - Plik XML, and KSEF - QR kod.](media/view-outgoing-invo/ksef-out2.png)
 
 :::
 
 ## Sprawdzenie statusu faktury
 
 Góra strony zapewnia szybki przegląd faktury i jej bieżącego stanu przetwarzania.
+
+![alt text](media/view-outgoing-invo/view-out-in3.png)
 
 Możesz zobaczyć:
 
@@ -71,6 +87,8 @@ Pomyślnie wygenerowany dokument XML nie oznacza, że faktura została już zaak
 ## Ogólne
 
 Karta **Ogólne** zawiera główne informacje o przetwarzaniu faktury i jej danych w KSeF.
+
+![alt text](media/view-outgoing-invo/view-out-in4.png)
 
 ### Informacje podstawowe
 

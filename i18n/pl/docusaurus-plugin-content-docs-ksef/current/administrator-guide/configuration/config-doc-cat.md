@@ -22,22 +22,38 @@ Zanim skonfigurujesz kategorie dokumentów przychodzących:
 
 1. W SAP Business One przejdź do **Moduły** > **Zakup** > **Ksef - dokumenty przychodzące**.
 
-2. Otwórz **Kategorie**.
+    ![alt text](media/doc-categ-config/doc-cat1.png)
 
-3. Kliknij kategorię, którą chcesz skonfigurować.
+2. Zaloguj sie do **Launchpada CompuTec KSeF**.
 
-4. Kliknij **Edytuj**.
+    ![alt text](media/doc-categ-config/doc-cat2.png)
+
+3. Otwórz **Kategorie**.
+
+    ![alt text](media/doc-categ-config/doc-cat3.png)
+
+4. Kliknij kategorię, którą chcesz skonfigurować.
+
+    ![alt text](media/doc-categ-config/doc-cat4.png)
+
+5. Kliknij **Edytuj**.
+
+    ![alt text](media/doc-categ-config/doc-cat5.png)
 
 ## Konfiguracja informacji podstawowych
 
 Użyj **Informacje podstawowe**, aby określić ogólne ustawienia przetwarzania dla kategorii.
+
+![alt text](media/doc-categ-config/doc-cat6.png)
 
 ### Kod
 
 Wyświetla unikalny kod kategorii.
 
 :::note[info]
+
 Przykład: `PURCHASE_SERVICE`.
+
 :::
 
 ### Opis
@@ -53,7 +69,9 @@ Wybierz **Tak**, aby włączyć kategorię.
 Wybierz typ kontrahenta (Business Partner) SAP Business One używany dla dokumentów w tej kategorii.
 
 :::note[info]
+
 Dla faktur zakupu wybierz **Dostawca**.
+
 :::
 
 ### Autom. tworzenie kontrahenta
@@ -61,7 +79,9 @@ Dla faktur zakupu wybierz **Dostawca**.
 Wybierz, czy CompuTec KSeF ma automatycznie tworzyć kontrahenta, gdy nie może dopasować przychodzącego dokumentu KSeF do istniejącego kontrahenta.
 
 :::note[info]
+
 Zalecamy **Nie**, aby użytkownicy mogli sprawdzić nowych kontrahentów przed ich utworzeniem.
+
 :::
 
 ### Domyślny kod banku
@@ -73,7 +93,9 @@ Wprowadź domyślny kod banku używany podczas przetwarzania dokumentów w tej k
 Wybierz domyślny typ dokumentu SAP Business One.
 
 :::note[info]
+
 Dla `PURCHASE_SERVICE` wybierz **Faktura**.
+
 :::
 
 ### Domyślny podtyp dokumentu
@@ -81,7 +103,9 @@ Dla `PURCHASE_SERVICE` wybierz **Faktura**.
 Wybierz domyślny podtyp dokumentu.
 
 :::note[info]
+
 Dla `PURCHASE_SERVICE` wybierz **Usługa**.
+
 :::
 
 ### Wymagaj wszystkich wierszy
@@ -89,7 +113,9 @@ Dla `PURCHASE_SERVICE` wybierz **Usługa**.
 Wybierz, czy wszystkie wiersze przychodzącego dokumentu KSeF muszą zostać pomyślnie dopasowane, zanim CompuTec KSeF będzie mógł przetworzyć dokument.
 
 :::note[info]
+
 Wartość domyślna to **Nie**.
+
 :::
 
 ### Zezwalaj na częściową wersję roboczą
@@ -97,7 +123,9 @@ Wartość domyślna to **Nie**.
 Wybierz, czy CompuTec KSeF może utworzyć wersję roboczą, gdy można przetworzyć tylko część przychodzącego dokumentu.
 
 :::note[info]
+
 Użyj **Nie**, gdy dokument SAP Business One ma odzwierciedlać kompletną fakturę KSeF.
+
 :::
 
 ### Ręczne tworzenie wersji roboczej
@@ -110,6 +138,8 @@ Zapobiega to automatycznemu tworzeniu wersji roboczej przez CompuTec KSeF, zanim
 
 Użyj **Filtr pobierania dokumentów przychodzących**, aby określić, które dokumenty CompuTec KSeF pobiera z KSeF i w jaki sposób ustala zakres pobierania.
 
+![alt text](media/doc-categ-config/doc-cat7.png)
+
 ### Użyj HWM (przyrostowo)
 
 Wybierz **Tak**, aby używać pobierania przyrostowego.
@@ -117,7 +147,9 @@ Wybierz **Tak**, aby używać pobierania przyrostowego.
 CompuTec KSeF śledzi ostatni przetworzony punkt i pobiera dokumenty, które nie zostały jeszcze pobrane.
 
 :::note[info]
+
 Zalecamy to ustawienie przy regularnym przetwarzaniu KSeF.
+
 :::
 
 ### Typ daty
@@ -125,7 +157,9 @@ Zalecamy to ustawienie przy regularnym przetwarzaniu KSeF.
 Wybierz datę KSeF, której CompuTec KSeF ma używać do filtrowania dokumentów.
 
 :::note[info]
+
 Przy regularnym przetwarzaniu zalecamy **Trwałe przechowywanie**.
+
 :::
 
 ### Data od
@@ -133,9 +167,11 @@ Przy regularnym przetwarzaniu zalecamy **Trwałe przechowywanie**.
 Wprowadź początek okresu pobierania.
 
 :::note[info]
+
 Użyj tego pola na przykład wtedy, gdy starsze dokumenty KSeF zostały już przetworzone ręcznie i nie powinny być pobierane ponownie.
 
 Jeśli pozostawisz to pole puste, domyślnie używana jest bieżąca data.
+
 :::
 
 ### Data do
@@ -143,7 +179,9 @@ Jeśli pozostawisz to pole puste, domyślnie używana jest bieżąca data.
 Wprowadź koniec okresu pobierania.
 
 :::note[info]
+
 Przy bieżącym przetwarzaniu pozostaw to pole puste.
+
 :::
 
 ### Kryteria filtrowania
@@ -152,24 +190,30 @@ Użyj **Kryteria filtrowania**, aby dodatkowo ograniczyć, które dokumenty KSeF
 
 Dostępne kryteria obejmują:
 
-- Subject Type.
-- Form Type.
-- Seller NIP.
-- Identyfikację nabywcy (Buyer).
-- Self Invoicing.
-- Invoice Types.
+- Subject Type
+- Form Type
+- Seller NIP
+- Identyfikację nabywcy (Buyer)
+- Self Invoicing
+- Invoice Types
 
 :::note[info]
+
 W przypadku faktur zakupu, w których Twoja firma jest nabywcą, ustaw **Typ podmiotu** na **Podmiot 2 (nabywca)**.
+
 :::
 
-:::info[note]
+:::info[Warto wiedzieć]
+
 Stosuj dodatkowe kryteria filtrowania tylko wtedy, gdy musisz ograniczyć, które dokumenty KSeF są pobierane. W przeciwnym razie zachowaj wartości domyślne.
+
 :::
 
 ## Konfiguracja ustawień przetwarzania
 
 Użyj **Ustawienia przetwarzania**, aby określić, w jaki sposób CompuTec KSeF grupuje, dopasowuje i konwertuje pobrane dokumenty na wersje robocze SAP Business One.
+
+![alt text](media/doc-categ-config/doc-cat8.png)
 
 ### Przetwarzaj według CardCode
 
@@ -215,6 +259,8 @@ Nie modyfikuj procedur standardowych bezpośrednio. Aktualizacje aplikacji mogą
 
 Użyj **Reguły ustalania CardCode**, aby określić, w jaki sposób CompuTec KSeF dopasowuje przychodzący dokument do istniejącego kontrahenta SAP Business One.
 
+![alt text](media/doc-categ-config/doc-cat9.png)
+
 Możesz włączyć dopasowywanie na podstawie:
 
 - **NIP** – Dopasowuje NIP dostawcy do pola SAP Business One skonfigurowanego w **Pole NIP**. W przykładzie używane jest `LicTradNum`.
@@ -231,65 +277,86 @@ W przykładowej konfiguracji włączone jest dopasowywanie po **NIP** i **Nazwa*
 
 ## Konfiguracja ustalania typu dokumentu
 
-Użyj **Reguły ustalania typu dokumentu**, aby określić, jakiego typu i podtypu dokumentu SAP Business One CompuTec KSeF ma użyć dla dokumentu przychodzącego.
+Użyj **Reguły Określania Typu Dokumentu**, aby określić, jakiego typu i podtypu dokumentu SAP Business One CompuTec KSeF ma użyć dla dokumentu przychodzącego.
+
+![alt text](media/doc-categ-config/doc-cat10.png)
 
 Reguła może zawierać:
 
-- Pole źródłowe (Source field).
-- Operator.
-- Wartość (Value).
-- Wynikowy typ dokumentu.
-- Wynikowy podtyp dokumentu.
-- Opcjonalną procedurę niestandardową.
-- Kolejność oceny.
+- Kolejność
+- Pole źródłowe
+- Operator
+- Wartość
+- Wynikowy typ dokumentu
+- Wynikowy podtyp dokumentu
+- Opcjonalną procedurę niestandardową
+- Komentarz
+- Czy reguła jest aktywna
 
 CompuTec KSeF ocenia reguły zgodnie z ich kolejnością (**Kolejność**).
 
 Włącz tylko te reguły, które są wymagane w Twoim scenariuszu przetwarzania dokumentów.
 
-## Konfiguracja ustalania kodu towaru
+## Konfiguracja określania kodu artykułu
 
-Użyj **Reguły ustalania kodu towaru**, aby określić, w jaki sposób CompuTec KSeF dopasowuje wiersze faktury przychodzącej do kodów towarów SAP Business One.
+Użyj **Reguły Określania Kodu Artykułu**, aby określić, w jaki sposób CompuTec KSeF dopasowuje wiersze faktury przychodzącej do kodów towarów SAP Business One.
 
-Możesz użyć różnych metod dopasowywania, takich jak EAN, i w razie potrzeby skonfigurować zapasowy kod towaru (fallback item code).
+![alt text](media/doc-categ-config/doc-cat11.png)
 
-:::info[note]
+Możesz użyć różnych metod dopasowywania, takich jak EAN, i w razie potrzeby skonfigurować zapasowy kod towaru.
+
+:::info[Warto wiedzieć]
+
 Skonfiguruj reguły ustalania dokumentów i towarów zgodnie z danymi SAP Business One i procesem biznesowym Twojej firmy.
+
 :::
 
 ## Konfiguracja dopasowywania dokumentów bazowych
 
-Użyj **Konfiguracja dokumentów bazowych**, aby określić, w jaki sposób CompuTec KSeF dopasowuje faktury przychodzące do istniejących dokumentów bazowych SAP Business One.
+Użyj **Konfiguracja Dokumentu Bazowego**, aby określić, w jaki sposób CompuTec KSeF dopasowuje faktury przychodzące do istniejących dokumentów bazowych SAP Business One.
+
+![alt text](media/doc-categ-config/doc-cat12.png)
 
 Dla każdej reguły możesz określić:
 
-- Typ dokumentu docelowego.
-- Typ dokumentu bazowego.
-- Metodę dopasowania.
-- Dozwolony zakres dat.
-- Wymagania dotyczące ilości.
-- Priorytet.
-- Czy reguła jest aktywna.
+- Typ dokumentu docelowego
+- Typ dokumentu bazowego
+- Metodę dopasowania
+- Dozwolony zakres dat
+- Wymagania dotyczące ilości
+- Priorytet
+- Komentarz
+- Czy reguła jest aktywna
 
 :::note[info]
-Na przykład **Match By: Document Number** nakazuje CompuTec KSeF użycie numeru dokumentu podczas wyszukiwania odpowiadającego dokumentu bazowego.
+
+Na przykład **Dopasuj Po: Document Number** nakazuje CompuTec KSeF użycie numeru dokumentu podczas wyszukiwania odpowiadającego dokumentu bazowego.
+
 :::
 
 ## Konfiguracja mapowań pól
 
-Użyj **Mapowania pól**, gdy CompuTec KSeF ma przenieść dane z przychodzącego dokumentu KSeF do określonych pól SAP Business One.
+Użyj **Mapowania Pól**, gdy CompuTec KSeF ma przenieść dane z przychodzącego dokumentu KSeF do określonych pól SAP Business One.
+
+![alt text](media/doc-categ-config/doc-cat13.png)
 
 Mapowanie może określać:
 
-- Źródło.
-- Tabelę docelową.
-- Pole docelowe.
-- Transformację.
-- Wartość domyślną.
-- Warunek.
+- Typ źródła
+- Ścieżkę źródła
+- Tabelę docelową
+- Typ pola docelowego
+- Pole docelowe
+- Transformację
+- Wartość domyślną
+- Warunek
+- Komentarz
+- Czy reguła jest aktywna
 
-:::info[note]
+:::info[Warto wiedzieć]
+
 Reguły dokumentów bazowych i mapowania pól zależą od wdrożenia. Dodawaj je lub zmieniaj tylko wtedy, gdy wymaga tego Twój scenariusz przetwarzania dokumentów.
+
 :::
 
 ## Zapisywanie kategorii
@@ -297,17 +364,21 @@ Reguły dokumentów bazowych i mapowania pól zależą od wdrożenia. Dodawaj je
 1. Sprawdź ustawienia kategorii.
 2. Kliknij **Zapisz**.
 
+    ![alt text](media/doc-categ-config/doc-cat14.png)
+
 ## Rezultat
 
 Kategoria dokumentów przychodzących jest skonfigurowana.
 
 CompuTec KSeF może używać ustawień kategorii do pobierania i przetwarzania dokumentów przychodzących, w tym do dopasowywania kontrahentów, tworzenia wersji roboczych, ustalania dokumentów i towarów oraz dopasowywania dokumentów bazowych.
 
-## Dodatkowe informacje
+:::info[Warto wiedzieć]
 
 Używaj konfiguracji domyślnej, o ile spełnia ona Twoje wymagania biznesowe.
 
 Wprowadzaj niestandardowe procedury SQL, logikę dopasowywania lub mapowania pól tylko wtedy, gdy wymaga tego Twoje wdrożenie.
+
+:::
 
 ## Następne kroki
 

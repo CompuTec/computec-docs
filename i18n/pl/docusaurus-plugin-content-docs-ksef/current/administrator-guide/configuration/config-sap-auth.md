@@ -20,25 +20,31 @@ Zanim skonfigurujesz autoryzacje:
 
 Aby otworzyć autoryzacje KSeF, wykonaj następujące kroki:
 
-1. W **SAP Business One** przejdź do **Administration** > **System Initialization** > **Authorizations** > **General Authorizations**.
+1. W **SAP Business One** przejdź do **Administracja** > **Inicjalizacja systemu** > **Uprawnienia** > **Ogólne uprawnienia**.
 
-2. Wyszukaj KSeF.
+    ![alt text](media/config-sap-auth/ksef-auth1.png)
+
+2. Wyszukaj `ksef`.
+
+    ![alt text](media/config-sap-auth/ksef-auth2.png)
 
 SAP Business One wyświetla autoryzacje związane z KSeF.
 
 ## Przypisanie autoryzacji analitycznej CompuTec KSeF
 
-Przejdź do: **User Authorization** > **CompuTec AppEngine** > **Analytics** > **CompuTec.KSeF.**
+Przejdź do: **Uprawnienia użytkownika** > **CompuTec AppEngine** > **Analytics** > **CompuTec.KSeF**.
 
 Przyznaj tę autoryzację użytkownikom, którzy potrzebują dostępu do analityki KSeF i funkcji KSeF dla dokumentów przychodzących.
 
 :::note[info]
+
 Użytkownicy przetwarzający przychodzące dokumenty KSeF wymagają tej autoryzacji.
+
 :::
 
 ## Przypisanie autoryzacji aplikacji CompuTec KSeF
 
-Przejdź do: **User Authorization** > **CompuTec AppEngine** > **Plugins** > **CompuTec.KSeF**
+Przejdź do: **Uprawnienia użytkownika** > **CompuTec AppEngine** > **Plugins** > **CompuTec.KSeF**.
 
 Przyznaj tę autoryzację użytkownikom pracującym z CompuTec KSeF.
 
@@ -47,7 +53,9 @@ Przyznaj tę autoryzację użytkownikom pracującym z CompuTec KSeF.
 Przyznaj **KSeF Output Invoice** użytkownikom, którzy potrzebują dostępu do wychodzących faktur KSeF.
 
 :::note[info]
+
 Na przykład przypisz tę autoryzację użytkownikom odpowiedzialnym za wystawianie i wysyłanie faktur sprzedaży do KSeF.
+
 :::
 
 ## Przypisanie autoryzacji do faktur przychodzących
@@ -55,7 +63,9 @@ Na przykład przypisz tę autoryzację użytkownikom odpowiedzialnym za wystawia
 Przyznaj **KSeF Input Invoice** użytkownikom, którzy potrzebują dostępu do przychodzących faktur KSeF.
 
 :::note[info]
+
 Na przykład przypisz tę autoryzację użytkownikom działu księgowości, którzy przetwarzają faktury otrzymane przez KSeF.
+
 :::
 
 ## Przypisanie autoryzacji do administrowania kategoriami
@@ -65,9 +75,11 @@ Przyznaj **KSeF Category** administratorom, którzy zarządzają konfiguracją k
 Użytkownicy końcowi zazwyczaj nie wymagają tej autoryzacji.
 
 :::info[note]
+
 Przypisuj autoryzacje KSeF zgodnie z zakresem obowiązków każdego użytkownika. Użytkownik pracujący wyłącznie z fakturami wychodzącymi nie potrzebuje dostępu do przetwarzania faktur przychodzących.
 
 Ogranicz **KSeF Category** do administratorów, którzy muszą zarządzać konfiguracją.
+
 :::
 
 ## Rezultat

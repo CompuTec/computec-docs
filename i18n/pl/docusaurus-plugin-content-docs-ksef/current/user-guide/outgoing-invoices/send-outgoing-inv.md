@@ -48,13 +48,21 @@ Aby otworzyć faktury wychodzące, wykonaj następujące kroki:
 
 1. Zaloguj się do **CompuTec AppEngine Launchpad**.
 
+   ![alt text](media/send-outgoing-invo/login1.png)
+
 2. Wybierz firmę.
 
 3. Otwórz **CompuTec KSeF**.
 
-4. Wybierz **Faktury wychodzące**.
+   ![alt text](media/send-outgoing-invo/login2.png)
 
-5. Lista **Faktury wychodzące** wyświetla faktury wychodzące i ich bieżący status przetwarzania w KSeF.
+4. Wybierz **Faktury Wyjściowe**.
+
+   ![alt text](media/send-outgoing-invo/out-send1.png)
+
+5. Lista **KSeF Faktury Wyjściowe** wyświetla faktury wychodzące i ich bieżący status przetwarzania w KSeF.
+
+   ![alt text](media/send-outgoing-invo/out-send2.png)
 
 :::info[note]
 
@@ -85,16 +93,24 @@ Użyj ręcznego wysyłania, gdy chcesz wysłać pojedynczą fakturę bez oczekiw
 
 2. Kliknij fakturę, aby otworzyć jej szczegóły.
 
+   ![alt text](media/send-outgoing-invo/out-send3.png)
+
 3. Upewnij się, że:
 
    - **Status integracji** ma wartość **Otwarty**.
    - **Status generowania XML** ma wartość **Sukces**.
 
+   ![alt text](media/send-outgoing-invo/out-send4.png)
+
 4. Kliknij **Wyślij do KSeF**.
+
+   ![alt text](media/send-outgoing-invo/out-send5.png)
 
 5. CompuTec KSeF rozpoczyna proces wysyłania.
 
 6. Gdy CompuTec KSeF zakończy wysyłanie faktury, w **Status integracji** zobaczysz **Sukces**.
+
+   ![alt text](media/send-outgoing-invo/out-send6.png)
 
 7. Możesz teraz wrócić do **Faktury wychodzące**.
 8. Kliknij **Odśwież**, aby wyświetlić najnowsze informacje.
@@ -107,15 +123,21 @@ Aby wysłać fakturę z SAP Business One, wykonaj następujące kroki:
 
 1. Otwórz lub utwórz fakturę wychodzącą w **SAP Business One**.
 
+   ![Outgoing invoice opened in SAP Business One.](media/send-outgoing-invo/ksef-invoice-send1.png)
+
    :::info[note]
 
    Upewnij się, że po prawej stronie wyświetlany jest panel pól definiowanych przez użytkownika (UDF). Jeśli panel nie jest widoczny, wybierz **Widok** > **Pola definiowane przez użytkownika**.
+
+   ![SAP Business One View menu with the UDF Fields option selected.](media/send-outgoing-invo/ksef-invoice-send2.png)
 
    :::
 
 2. Sprawdź status KSeF w panelu pól UDF.
 
     Dla dokumentu, który podlega standardowo skonfigurowanemu zachowaniu wysyłania, status początkowy to **NO – Domyślne**.
+
+    ![SAP Business One invoice UDF Fields panel showing the default KSeF status NO - Domyślne.](media/send-outgoing-invo/ksef-invoice-send4.png)
 
    Podczas przetwarzania w KSeF w **SAP Business One** mogą pojawiać się następujące statusy:
 
@@ -129,7 +151,9 @@ Aby wysłać fakturę z SAP Business One, wykonaj następujące kroki:
 
 3. Dodaj dokument w SAP Business One.
 
-   :::info[note]
+   ![SAP Business One Add mode for the outgoing invoice.](media/send-outgoing-invo/ksef-invoice-send5.png)
+
+   :::info[Warto wiedzieć]
 
    Generowanie XML działa asynchronicznie po zapisaniu dokumentu SAP Business One. Dlatego odpowiedni rekord może nie pojawić się od razu w **Faktury wychodzące**, a status KSeF w SAP Business One może zostać zaktualizowany po krótkiej chwili.
 
@@ -137,25 +161,39 @@ Aby wysłać fakturę z SAP Business One, wykonaj następujące kroki:
 
    :::
 
-4. Odświeżaj dokument, aż status zmieni się na **XO – XML wygenerowane**.
+4. Odświeżaj dokument, aż status zmieni się na **XML wygenerowane**.
+
+   ![SAP Business One invoice UDF Fields panel showing XO - XML wygenerowane.](media/send-outgoing-invo/ksef-invoice-send6.png)
 
 5. Faktura jest teraz gotowa do wysłania do KSeF.
 
+   ![SAP Business One invoice ready to be sent to KSeF.](media/send-outgoing-invo/ksef-invoice-send7.png)
+
 6. Kliknij prawym przyciskiem myszy w dowolnym miejscu faktury i wybierz **Komunikacja KSeF**.
 
+   ![SAP Business One invoice context menu with KSeF Communication selected.](media/send-outgoing-invo/ksef-invoice-send8.png)
+
 7. Wybierz **Wyślij do KSeF**.
+
+   ![KSeF Communication menu with Send to KSeF selected.](media/send-outgoing-invo/ksef-invoice-send9.png)
 
 8. Poczekaj na zakończenie procesu wysyłania.
 
 9. Gdy **Status integracji** pokazuje **Sukces**, zamknij okno.
 
+   ![KSeF Communication window showing Success in Integration Status.](media/send-outgoing-invo/ksef-invoice-send10a.png)
+
 10. Odśwież dokument SAP Business One i sprawdź jego status KSeF.
 
     Po pomyślnym zakończeniu operacji powinien być widoczny status **SO - Przesłane do KSeF**.
 
+    ![SAP Business One invoice UDF Fields panel showing SO - Przesłane do KSeF.](media/send-outgoing-invo/ksef-invoice-send11.png)
+
 ## Informacje o statusie integracji {#about-integration-status}
 
 Pole **Status integracji** w CompuTec KSeF pozwala monitorować postęp faktury podczas przetwarzania w KSeF.
+
+![alt text](media/send-outgoing-invo/out-send7.png)
 
 Główny przebieg przetwarzania to: **Otwarty** > **Przetwarzanie** > **Wysłana** > **Sukces**.
 

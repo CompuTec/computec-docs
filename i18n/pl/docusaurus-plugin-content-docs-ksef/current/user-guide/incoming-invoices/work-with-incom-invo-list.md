@@ -27,9 +27,15 @@ Sposób przetwarzania faktury przychodzącej zależy od konfiguracji CompuTec KS
 
 1. W SAP Business One przejdź do **Moduły** > **Zakup** > **Ksef - dokumenty przychodzące**.
 
+    ![alt text](media/work-list/ksef-incom-1.png)
+
 2. Otwórz **Faktury przychodzące**.
 
+    ![alt text](media/work-list/ksef-incom-2.png)
+
 3. Lista **Faktury przychodzące** wyświetla faktury pobrane z KSeF.
+
+    ![alt text](media/work-list/ksef-incom-3.png)
 
 Możesz teraz znaleźć fakturę, z którą chcesz pracować, lub pobrać nowe faktury z KSeF.
 
@@ -41,7 +47,11 @@ Jeśli oczekiwana faktura nie jest wyświetlana na liście, możesz ręcznie spr
 
 1. Otwórz **Faktury przychodzące**.
 
+    ![alt text](media/work-list/inc-inv1.png)
+
 2. Kliknij **Pobierz Faktury**.
+
+    ![alt text](media/work-list/view-out-in2.png)
 
 CompuTec KSeF sprawdza, kiedy faktury były ostatnio pobierane, i pobiera nowe faktury dostępne od tego czasu.
 
@@ -66,7 +76,11 @@ Pobranie faktury nie powoduje automatycznego utworzenia ani zaksięgowania dokum
 
 3. Wybierz fakturę.
 
+    ![alt text](media/work-list/wejsc1.png)
+
 4. Otwierają się szczegóły faktury.
+
+    ![alt text](media/work-list/wejsc2.png)
 
 Możesz teraz sprawdzić i przetworzyć wybraną fakturę.
 
@@ -139,6 +153,8 @@ Lista faktur przychodzących domyślnie wyświetla najnowsze dokumenty na górze
 Możesz zmienić sortowanie, gdy chcesz uporządkować listę według innego pola.
 
 1. Kliknij **Sortuj** nad listą faktur.
+
+    ![alt text](media/work-list/view-inc-in3.png)
 
 2. W **Sortuj według** wybierz pole, według którego chcesz sortować.
 
