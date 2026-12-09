@@ -21,7 +21,11 @@ Zanim zaczniesz, upewnij się, że:
 1. Otwórz **Faktury przychodzące**.
 2. Znajdź fakturę, którą chcesz przetworzyć.
 
+    ![alt text](media/prep-process/wejsc1.png)
+
 3. Otwórz szczegóły faktury.
+
+    ![alt text](media/prep-process/wejsc11.png)
 
     :::note[info]
     W górnej części strony widoczne są bieżący **Status Integracji**, numer KSeF, kod przypisanego kontrahenta oraz etapy przetwarzania.
@@ -46,6 +50,8 @@ W sekcji **Informacje o PH** faktury możesz sprawdzić informacje o dostawcy, w
 Jeśli dostawca nie ma jeszcze przypisanego kodu kontrahenta:
 
 1. Kliknij ikonę tworzenia kontrahenta obok **Kod kontrahenta**.
+
+    ![alt text](media/prep-process/wejsc12.png)
 
 2. Wybierz wymaganą **Business Partner Series** i kliknij **Utwórz**.
 

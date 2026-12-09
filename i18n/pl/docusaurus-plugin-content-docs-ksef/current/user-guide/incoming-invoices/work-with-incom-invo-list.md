@@ -68,6 +68,7 @@ Pobranie faktury nie powoduje automatycznego utworzenia ani zaksięgowania dokum
 1. Znajdź fakturę, którą chcesz przetworzyć, na liście **Faktury przychodzące**.
 
     :::note[info]
+
     Lista dokumentów przychodzących jest automatycznie sortowana tak, że najnowsze dokumenty znajdują się na górze. Możesz użyć opcji **Sortuj**, aby wybrać własne sortowanie.
 
     :::
@@ -91,6 +92,8 @@ Informacje o sprawdzaniu faktury i przygotowaniu jej do przetwarzania znajdziesz
 ## Filtrowanie faktur przychodzących {#filter-incoming-invoices}
 
 Użyj filtrów nad listą **Faktury przychodzące**, aby znaleźć dokumenty, z którymi chcesz pracować.
+
+![alt text](media/work-list/wejsc3.png)
 
 Listę możesz filtrować według:
 
@@ -140,7 +143,11 @@ Listę **Faktury przychodzące** możesz dostosować, wybierając, które kolumn
 
 1. Kliknij ikonę **Column Visibility** nad listą faktur.
 
+    ![alt text](media/work-list/wejsc3-1.png)
+
 2. W **Column Visibility** wybierz kolumny, które chcesz wyświetlać.
+
+    ![alt text](media/work-list/wejsc4.png)
 
 3. Kliknij **Accept**.
 
@@ -158,9 +165,11 @@ Możesz zmienić sortowanie, gdy chcesz uporządkować listę według innego pol
 
 2. W **Sortuj według** wybierz pole, według którego chcesz sortować.
 
-3. W **Sort order** wybierz **Ascending** lub **Descending**.
+    ![alt text](media/work-list/wejsc5.png)
 
-4. Kliknij **Accept**.
+3. W **Sort order** wybierz **Rosnąco** lub **Malejąco**.
+
+4. Kliknij **Akceptuj**.
 
 Lista faktur jest wyświetlana zgodnie z wybranymi ustawieniami sortowania.
 
@@ -176,15 +185,17 @@ Aby zapisać widok, wykonaj następujące kroki:
 
 1. Skonfiguruj filtry, których chcesz użyć.
 
-   Na przykład ustaw **Status Integracji** na **Otrzymano**.
-
 2. Kliknij **Start**, aby zastosować filtry.
 
 3. Kliknij strzałkę obok nazwy bieżącego widoku, na przykład **Standard**.
 
+    ![alt text](media/work-list/wejsc6.png)
+
 4. Kliknij **Zapisz jako**.
 
-5. Wprowadź nazwę widoku, na przykład **Otrzymane**.
+5. Wprowadź nazwę widoku.
+
+    ![alt text](media/work-list/wejsc7.png)
 
 6. Aby ten widok był używany automatycznie po otwarciu listy, zaznacz **Ustaw jako domyślne**.
 
@@ -205,7 +216,7 @@ Aby wyświetlić listę z użyciem innego zapisanego widoku:
 1. Kliknij strzałkę obok nazwy bieżącego widoku.
 2. Wybierz wymagany widok.
 
-Na przykład wybierz **Otrzymane**, aby wyświetlić listę z filtrami zapisanymi w tym widoku.
+    ![alt text](media/work-list/wejsc10.png)
 
 Wybierz **Standard**, aby wrócić do widoku standardowego.
 
@@ -216,7 +227,11 @@ Aby zarządzać zapisanymi widokami:
 1. Kliknij strzałkę obok nazwy bieżącego widoku.
 2. Kliknij **Zarządzaj**.
 
+    ![alt text](media/work-list/wejsc9.png)
+
 3. Sprawdź lub zmodyfikuj dostępne widoki.
+
+    ![alt text](media/work-list/wejsc8.png)
 
 4. Zapisz zmiany.
 
