@@ -41,6 +41,8 @@ Użyj dostępnych kart faktury, aby porównać informacje pobrane przez CompuTec
 
 Na przykład **Podgląd dok.** udostępnia czytelną reprezentację faktury KSeF, która może pomóc zweryfikować dane dostawcy, dokumentu, kwot i wierszy faktury.
 
+![KSeF Input Invoice Details page showing invoice 519 - 7811771290-20260813-5D7F77C00000-D3 with Integration Status Received and Card Code V00006; the BP Information, Document Information, Invoice Lines, KSeF Information, Doc. Visualization, and XML Document tabs are visible, and a blue arrow points to the Doc. Visualization tab](media/prep-process/ksef-incom-49e.png)
+
 ### Przypisanie lub utworzenie kontrahenta
 
 CompuTec KSeF używa informacji o dostawcy z faktury KSeF, aby ustalić odpowiedniego kontrahenta (Business Partner) w SAP Business One.
@@ -51,13 +53,17 @@ Jeśli dostawca nie ma jeszcze przypisanego kodu kontrahenta:
 
 1. Kliknij ikonę tworzenia kontrahenta obok **Kod kontrahenta**.
 
-    ![alt text](media/prep-process/wejsc12.png)
+    ![Business Partner creation icon next to the Card Code field](media/prep-process/ksef-incom-7e.png)
 
 2. Wybierz wymaganą **Business Partner Series** i kliknij **Utwórz**.
+
+    ![Business Partner Series selection dialog with the Create button](media/prep-process/ksef-incom-8e.png)
 
 3. CompuTec KSeF tworzy kontrahenta w SAP Business One i przypisuje jego **Kod kontrahenta** do faktury przychodzącej.
 
 4. Po przypisaniu kontrahenta kliknij jego **Kod kontrahenta**, aby otworzyć dane podstawowe kontrahenta, gdy chcesz sprawdzić lub uzupełnić dodatkowe informacje.
+
+    ![Incoming invoice showing the assigned Business Partner Card Code](media/prep-process/ksef-incom-24e.png)
 
 #### Zarządzanie numerami katalogowymi kontrahenta
 
@@ -67,9 +73,15 @@ Aby sprawdzić dostępne mapowania:
 
 1. W sekcji **Informacje o PH** faktury kliknij **Kod kontrahenta** kontrahenta.
 
+    ![BP Information section showing the supplier Card Code](media/prep-process/ksef-incom-18e.png)
+
 2. W danych podstawowych kontrahenta w SAP Business One kliknij prawym przyciskiem myszy i wybierz **BP Catalog Numbers**.
 
+    ![Business Partner master data context menu with BP Catalog Numbers](media/prep-process/ksef-incom-19.png)
+
 3. Sprawdź numery katalogowe dostawcy i odpowiadające im kody towarów SAP Business One.
+
+    ![BP Catalog Numbers window showing supplier catalog numbers and item codes](media/prep-process/ksef-incom-20.png)
 
 4. W razie potrzeby dodaj brakujące mapowania.
 
@@ -84,6 +96,8 @@ W sekcji **Informacje o Dokumencie** sprawdź, w jaki sposób przychodzący doku
 - **Typ dok. (KSeF)** – Pokazuje typ dokumentu otrzymany z KSeF. Na przykład VAT oznacza fakturę VAT, a KOR fakturę korygującą.
 - **Typ dokumentu (SAP)** – Pokazuje typ dokumentu SAP Business One ustalony dla faktury przychodzącej.
 - **Podtyp dokumentu** – Wskazuje, czy dokument zostanie przetworzony jako dokument towarowy (Item) czy usługowy (Service).
+
+![Document Information section showing the KSeF and SAP document types](media/prep-process/ksef-incom-10e.png)
 
 W tej sekcji mogą być również wyświetlane dodatkowe informacje pobrane z faktury KSeF, w zależności od danych podanych na fakturze źródłowej. Mogą to być odwołania, informacje o dostawie, informacje o płatności i inne szczegóły dokumentu.
 
@@ -109,10 +123,16 @@ Jeśli automatycznie ustalony typ lub podtyp dokumentu SAP Business One nie jest
 
 1. Kliknij **Zmień Typ Dokumentu**.
 
+    ![Change Document Type button](media/prep-process/ksef-incom-11e.png)
+
 2. Wybierz wymagane **Typ dokumentu (SAP)** i **Podtyp dokumentu**. Na przykład jeśli faktura została określona jako dokument usługowy, ale dotyczy zakupionych towarów, zmień **Podtyp dokumentu** z **Usługa** na **Towar**.
+
+    ![Change Document Type dialog with Document Type and Document Sub Type fields](media/prep-process/ksef-incom-12e.png)
 
 3. Kliknij **Zapisz typ dokumentu**.
 4. W naszym przykładzie zmieniliśmy `Usługa` na `Towar`.
+
+    ![Document Information section showing the changed Service to Item subtype](media/prep-process/ksef-incom-12zme.png)
 
     :::info[Note]
 
@@ -125,6 +145,8 @@ Jeśli automatycznie ustalony typ lub podtyp dokumentu SAP Business One nie jest
 W **Informacje o Dokumencie** możesz sprawdzić sekcję **Rachunek bankowy**.
 
 Gdy ma to zastosowanie, sekcja ta wyświetla informacje o rachunku bankowym powiązanym z fakturą i kontrahentem.
+
+![Bank Account section in Document Information](media/prep-process/ksef-incom-23e.png)
 
 Pole **Rachunek przypisany do kontrahenta** wskazuje, czy rachunek jest przypisany do kontrahenta.
 
@@ -139,13 +161,19 @@ Aby CompuTec KSeF przetworzył fakturę, wykonaj następujące kroki:
 
 1. Kliknij **Procesuj**.
 
+    ![Process button for processing the incoming invoice](media/prep-process/ksef-incom-16e.png)
+
 2. Poczekaj na zakończenie etapów przetwarzania.
+
+    ![Invoice processing steps in progress](media/prep-process/ksef-incom-17e.png)
 
 3. Sprawdź wynik przetwarzania.
 
 4. Kliknij **Zamknij**.
 
 5. Wróć do **Pozycje Faktury** i sprawdź wartości przypisane do wierszy.
+
+    ![Invoice Lines section showing assigned item codes or G/L accounts](media/prep-process/ksef-incom-21e.png)
 
 ### Poprawianie niedopasowanych lub błędnych danych
 
@@ -157,7 +185,11 @@ Jeśli wiersz nie został dopasowany automatycznie podczas przetwarzania lub chc
 
 2. Kliknij ikonę wyboru w polu **Kod towaru / Konto**.
 
+    ![Selection icon in the Item Code or Account field](media/prep-process/ksef-incom-14e.png)
+
 3. Wybierz wymagany towar SAP Business One lub konto G/L.
+
+    ![Dialog for selecting an SAP Business One item or G/L account](media/prep-process/ksef-incom-15e.png)
 
     :::note[info]
     Dostępny wybór zależy od podtypu dokumentu.
@@ -169,7 +201,11 @@ Gdy wiele wierszy faktury wymaga tej samej korekty, użyj dostępnych akcji na w
 
 Po przypisaniu kodu towaru możesz kliknąć ten kod, aby otworzyć odpowiednie dane podstawowe towaru w SAP Business One.
 
+![SAP Business One item master data opened from an assigned item code](media/prep-process/ksef-incom-22e.png)
+
 W razie potrzeby uzupełnij dodatkowe informacje identyfikacyjne używane do dopasowywania towarów. Na przykład możesz wprowadzić kod EAN w polu **Kod kreskowy** w danych podstawowych towaru.
+
+![Item master data showing the Bar Code field](media/prep-process/ksef-incom-22b.png)
 
 ### Sprawdzenie wierszy faktury
 
@@ -194,6 +230,8 @@ Przed utworzeniem wersji roboczej SAP Business One możesz dostosować struktur�
 
 Na przykład możesz podzielić wiersz faktury, gdy różne ilości z tego samego wiersza faktury KSeF muszą zostać dopasowane do różnych dokumentów bazowych SAP Business One.
 
+![Invoice line split and matched with different base documents](media/prep-process/ksef-incom-47e.png)
+
 Aby dostosować wiersze faktury, użyj dostępnych akcji w **Pozycje Faktury**, takich jak **Grupuj zaznaczone**, **Podziel zaznaczone** i **Edytuj wiersze**.
 
 ##### Podział wiersza faktury
@@ -204,7 +242,11 @@ Aby podzielić wiersz faktury:
 
 2. Kliknij **Podziel zaznaczone**.
 
+   ![Select an invoice line and click Split selected](media/prep-process/ksef-incom-50e.png)
+
 3. Określ liczbę wierszy, które chcesz utworzyć, i kliknij **Dalej**.
+
+   ![Select the number of lines](media/prep-process/ksef-incom-51e.png)
 
    :::info[note]
 
@@ -214,6 +256,8 @@ Aby podzielić wiersz faktury:
 
 4. Sprawdź powstałe wiersze i wprowadź **Ilość** dla każdego z nich. Upewnij się, że łączna ilość podzielonych wierszy odpowiada ilości oryginalnego wiersza faktury.
 
+    ![Specify quantities for the split lines](media/prep-process/ksef-incom-52e.png)
+
     :::note[info]
     W razie potrzeby dostosuj **Cena jednostkowa**.
     :::
@@ -222,11 +266,15 @@ Aby podzielić wiersz faktury:
 
    Oryginalny wiersz jest w widoku standardowym zastępowany nowo utworzonymi wierszami. Kolumna **Rodzaj** wskazuje wiersz źródłowy, na przykład **Split from #2**.
 
+    ![Invoice Lines showing the split lines](media/prep-process/ksef-incom-53e.png)
+
       :::info[note]
       Nowe wiersze mogą mieć status **Oczekujący** i wymagać przetworzenia oraz dopasowania do dokumentu bazowego, zanim będziesz mógł kontynuować.
       :::
 
 6. Aby wyświetlić oryginalny wiersz razem z jego podzielonymi wierszami, kliknij **Pokaż zgrupowane/podzielone**.
+
+   ![Show Grouped Split action](media/prep-process/ksef-incom-54e.png)
 
 ##### Cofnięcie podziału wiersza
 
@@ -235,6 +283,8 @@ Jeśli wiersz został podzielony nieprawidłowo, możesz przywrócić oryginalny
 1. Kliknij **Pokaż zgrupowane/podzielone**, aby wyświetlić oryginalny i podzielone wiersze.
 
 2. Znajdź podzielone wiersze i kliknij ikonę cofnięcia podziału obok **Split from #...**.
+
+   ![Undo a line split](media/prep-process/ksef-incom-55e.png)
 
 Podzielone wiersze zostaną usunięte, a oryginalny wiersz faktury będzie ponownie dostępny do przetwarzania.
 
@@ -252,6 +302,8 @@ Możesz zgrupować wiele wierszy faktury przychodzącej, gdy mają być przetwor
 
 2. Kliknij **Grupuj zaznaczone**.
 
+    ![Invoice Lines screen in the KSeF invoice details page, where two invoice lines are selected and the Group Selected toolbar action is highlighted by a large blue arrow. The toolbar also shows Dimensions / project, Split selected, Edit lines, and Show Grouped/Split; the table displays item codes A00001 and A00002 with quantities, prices, tax details, line statuses, and base document columns.](media/prep-process/ksef-incom-56e.png)
+
 3. Sprawdź zgrupowany wiersz i potwierdź operację.
 
 Użyj **Pokaż zgrupowane/podzielone**, aby sprawdzić oryginalne wiersze KSeF zawarte w zgrupowanym wierszu.
@@ -260,11 +312,15 @@ Użyj **Pokaż zgrupowane/podzielone**, aby sprawdzić oryginalne wiersze KSeF z
 
 Kliknij **Edytuj wiersze**, gdy musisz dostosować edytowalne wartości w wierszach faktury przychodzącej przed kontynuowaniem przetwarzania.
 
+![Invoice Lines tab in the KSeF invoice details screen. The toolbar shows Dimensions / project for all lines, Group Selected, Edit lines, and Show Grouped/Split; a large blue arrow points to Edit lines. Below, two selected invoice lines display item codes A00001 and A00002, descriptions, quantities, prices, tax details, line status, and base document columns.](media/prep-process/ksef-incom-57e.png)
+
 Sprawdź zmiany przed utworzeniem wersji roboczej SAP Business One.
 
 ##### Przypisanie wymiarów lub projektu
 
 Użyj **Wymiary / projekt dla wszystkich wierszy**, aby w razie potrzeby przypisać do wierszy faktury wymiary lub informacje o projekcie.
+
+![Invoice Lines tab with the Dimensions / project for all lines action highlighted by a large blue arrow. The toolbar also shows Group Selected, Split selected, Edit lines, and Show Grouped/Split. Two selected invoice lines with item codes A00001 and A00002 are visible in the table, including quantities, prices, tax details, line status, and Dimensions / Project columns.](media/prep-process/ksef-incom-58e.png)
 
 Możesz również użyć akcji dostępnej dla pojedynczego wiersza, aby zarządzać wymiarami lub informacjami o projekcie tylko dla tego wiersza.
 
@@ -273,6 +329,8 @@ Możesz również użyć akcji dostępnej dla pojedynczego wiersza, aby zarządz
 CompuTec KSeF może dopasować fakturę przychodzącą do odpowiednich dokumentów bazowych w **SAP Business One**.
 
 Typ dokumentu bazowego i informacje używane do dopasowania zależą od typu i podtypu faktury przychodzącej.
+
+![KSeF Input Invoice Details screen on the Invoice Lines tab, showing two invoice lines with item codes, quantities, prices, tax amounts, and resolved base documents; a large blue arrow highlights the Base Document column in the invoice table](media/prep-process/ksef-incom-48e.png)
 
 #### Jak działa dopasowywanie dokumentów bazowych
 
@@ -297,6 +355,8 @@ Aby sprawdzić lub zmienić dopasowanie dokumentów bazowych:
 
 2. Kliknij **Dopasuj dokumenty bazowe** u góry strony.
 
+    ![Incoming invoice page with the Match Base Documents button](media/prep-process/ksef-incom-27e.png)
+
 3. W **Wybierz dokumenty bazowe** sprawdź dokumenty dostępne w sekcji **Kandydujące dokumenty bazowe**.
 
    :::info[note]
@@ -305,6 +365,8 @@ Aby sprawdzić lub zmienić dopasowanie dokumentów bazowych:
 
 4. Wybierz **dokument SAP Business One**, którego chcesz użyć jako dokumentu bazowego.
 
+    ![Select Base Documents dialog showing candidate SAP Business One documents](media/prep-process/ksef-incom-28e.png)
+
    :::note[info]
    W razie potrzeby możesz użyć dostępnych filtrów i opcji wyszukiwania, aby znaleźć wymagany dokument.
    :::
@@ -312,6 +374,8 @@ Aby sprawdzić lub zmienić dopasowanie dokumentów bazowych:
 5. Kliknij **Step 2**, aby przejść do dopasowania wierszy.
 
 6. W **Dopasuj wiersze** sprawdź proponowane mapowania między **Wiersze dokumentu bazowego** a **Wiersze faktury przychodzącej**.
+
+    ![Match Lines step showing base document lines and incoming invoice lines](media/prep-process/ksef-incom-29e.png)
 
    Lewa strona wyświetla wiersze wybranego dokumentu bazowego SAP Business One. Prawa strona wyświetla wiersze przychodzącej faktury KSeF i ich bieżące mapowania.
 
@@ -333,6 +397,8 @@ Po zastosowaniu dopasowania wróć do **Pozycje Faktury**.
 
 Kolumna **Dokument bazowy** wyświetla dokument SAP Business One dopasowany do każdego wiersza faktury.
 
+![Invoice Lines section showing matched base documents](media/prep-process/ksef-incom-30e.png)
+
 Sprawdź następujące informacje:
 
 - **Kod towaru / Konto** – Towar lub konto G/L SAP Business One przypisane do wiersza faktury.
@@ -353,13 +419,15 @@ Przed kontynuowaniem sprawdź przypisania dokumentów bazowych, zwłaszcza jeśl
 
 #### Debugowanie przetwarzania faktury
 
-Akcja **Debuguj potok** jest przeznaczona dla administratorów, którzy muszą diagnozować problemy z przetwarzaniem faktur.
+Akcja **Debug pipeline** jest przeznaczona dla administratorów, którzy muszą diagnozować problemy z przetwarzaniem faktur.
+
+![alt text](media/work-list/wejsc13.png)
 
 Udostępnia szczegółowe informacje o etapach przetwarzania i komunikatach związanych z tworzeniem wersji roboczej SAP Business One. Użyj tych informacji, aby ustalić etap, na którym przetwarzanie się nie powiodło, i sprawdzić powiązany komunikat.
 
 :::info[note]
 
-**Debuguj potok** jest akcją diagnostyczną i nie jest wymagana podczas standardowego przetwarzania faktur przychodzących.
+**Debug pipeline** jest akcją diagnostyczną i nie jest wymagana podczas standardowego przetwarzania faktur przychodzących.
 
 :::
 
@@ -373,12 +441,16 @@ Ta akcja trwale usuwa lokalny rekord faktury i pobiera go z KSeF jako zupełnie 
 
 1. Kliknij **Pobierz ponownie z KSeF**.
 
+    ![KSeF Input Invoice Details screen showing the Invoice Lines tab and a prominent blue arrow pointing to the Redownload from KSeF button in the top toolbar](media/prep-process/ksef-incom-60e.png)
+
     :::info[note]
 
     W przeciwieństwie do zresetowania faktury do statusu `Otrzymano`, ponowne pobranie zastępuje sam rekord lokalny. Użyj **Resetuj do stanu Otrzymano**, gdy chcesz tylko ponownie wykonać przetwarzanie, a **Pobierz ponownie z KSeF**, gdy rekord lokalny nie odpowiada już temu, czego potrzebujesz z KSeF.
     :::
 
 2. Potwierdź akcję.
+
+    ![Redownload Invoice confirmation dialog warning that the local invoice record will be permanently deleted and downloaded again from KSeF as a brand new record, discarding local changes including category, line edits, and draft or target links. The dialog offers OK and Cancel buttons and appears over the invoice lines table; the tone is cautionary.](media/prep-process/ksef-incom-61e.png)
 
    CompuTec KSeF usuwa fakturę ze swojej bazy danych i pobiera ją ponownie z KSeF.
 

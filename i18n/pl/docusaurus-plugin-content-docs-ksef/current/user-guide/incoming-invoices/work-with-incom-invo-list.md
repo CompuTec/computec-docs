@@ -241,6 +241,8 @@ Użyj zarządzania widokami, gdy chcesz zmienić zapisane widoki lub wybrać inn
 
 Na liście **Faktury przychodzące** możesz wybrać jedną lub więcej faktur i wykonać akcję na wybranych dokumentach.
 
+![alt text](media/work-list/ksef-incom-4.png)
+
 Po wybraniu co najmniej jednej faktury dostępne są następujące opcje:
 
 - **Podgląd PDF** – Otwiera podgląd PDF wybranej faktury.

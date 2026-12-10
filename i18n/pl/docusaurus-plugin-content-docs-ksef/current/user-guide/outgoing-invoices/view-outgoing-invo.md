@@ -38,11 +38,11 @@ Informacje dostępne na stronie zależą od bieżącego statusu przetwarzania fa
 
 5. Wybierz fakturę, którą chcesz sprawdzić.
 
-    ![alt text](media/view-outgoing-invo/view-out-in1.png)
+    ![alt text](media/view-outgoing-invo/out-send8.png)
 
 6. Otwiera się strona **Szczegóły faktury wychodzącej KSeF**.
 
-    ![alt text](media/view-outgoing-invo/view-out-in2.png)
+    ![alt text](media/view-outgoing-invo/out-send9.png)
 
 :::note[info]
 Szczegóły **CompuTec KSeF** dla faktury wychodzącej możesz również otworzyć bezpośrednio z powiązanego dokumentu **SAP Business One**.
@@ -63,7 +63,7 @@ Szczegóły **CompuTec KSeF** dla faktury wychodzącej możesz również otworzy
 
 Góra strony zapewnia szybki przegląd faktury i jej bieżącego stanu przetwarzania.
 
-![alt text](media/view-outgoing-invo/view-out-in3.png)
+![alt text](media/view-outgoing-invo/out-send10.png)
 
 Możesz zobaczyć:
 
@@ -88,11 +88,11 @@ Pomyślnie wygenerowany dokument XML nie oznacza, że faktura została już zaak
 
 Karta **Ogólne** zawiera główne informacje o przetwarzaniu faktury i jej danych w KSeF.
 
-![alt text](media/view-outgoing-invo/view-out-in4.png)
-
 ### Informacje podstawowe
 
 Użyj **Informacje podstawowe**, aby zidentyfikować fakturę, jej źródłowy dokument SAP Business One oraz sesję KSeF użytą do jej przetworzenia.
+
+![alt text](media/view-outgoing-invo/out-send11.png)
 
 Sekcja zawiera:
 
@@ -110,6 +110,8 @@ Jeśli faktura nie została przetworzona pomyślnie, sprawdź **Opis błędu**, 
 
 Sekcja **Informacje KSeF** zawiera informacje związane z przetwarzaniem faktury w KSeF.
 
+![alt text](media/view-outgoing-invo/out-send12.png)
+
 Po pomyślnym przetworzeniu znajdziesz tutaj:
 
 - **Numer KSeF**: Oficjalny numer nadany fakturze przez KSeF.
@@ -124,6 +126,8 @@ Po pomyślnym przetworzeniu znajdziesz tutaj:
 
 Po pomyślnym przetworzeniu **Kod QR I – weryfikacja faktury** wyświetla kod QR używany do weryfikacji faktury w KSeF.
 
+![alt text](media/view-outgoing-invo/out-send13.png)
+
 Użytkownicy mogą zeskanować kod QR, aby uzyskać dostęp do informacji weryfikacyjnych faktury.
 
 W przypadku faktur przetworzonych w trybie offline mogą być dostępne dodatkowe informacje o kodzie QR.
@@ -131,6 +135,8 @@ W przypadku faktur przetworzonych w trybie offline mogą być dostępne dodatkow
 ### Znaczniki czasu
 
 Sekcja **Znaczniki czasu** pokazuje, kiedy miały miejsce główne etapy przetwarzania w KSeF.
+
+![alt text](media/view-outgoing-invo/out-send14.png)
 
 Możesz sprawdzić:
 
@@ -144,6 +150,8 @@ Te znaczniki czasu mogą pomóc w śledzeniu faktury podczas procesu wysyłania.
 
 Sekcja **Historia sesji** pokazuje sesje KSeF powiązane z fakturą.
 
+![alt text](media/view-outgoing-invo/out-send15.png)
+
 Wybierz sesję, aby otworzyć jej szczegóły.
 
 Wskaźnik **Najnowsza** oznacza najnowszą sesję powiązaną z fakturą.
@@ -152,25 +160,29 @@ Wskaźnik **Najnowsza** oznacza najnowszą sesję powiązaną z fakturą.
 Te informacje są szczególnie przydatne, gdy musisz sprawdzić historię przetwarzania faktury, która została uwzględniona w więcej niż jednej sesji.
 :::
 
-## Przeanalizowana faktura
+## Przetwarzana faktura
 
-Otwórz **Przeanalizowana faktura**, aby sprawdzić informacje zawarte w fakturze w przystępnej, biznesowej formie.
-
-Ten widok pozwala sprawdzić dane faktury bez czytania dokumentu XML.
+Otwórz sekcję **Przetwarzana faktura**, aby sprawdzić informacje zawarte w fakturze w przystępnej formie.
 
 ### Informacje o sprzedawcy
 
 Sekcja **Informacje o sprzedawcy** wyświetla informacje o sprzedawcy, takie jak nazwa sprzedawcy, NIP i dane kontaktowe.
 
+![alt text](media/view-outgoing-invo/out-send16.png)
+
 ### Informacje o nabywcy
 
 Sekcja **Informacje o nabywcy** wyświetla informacje o nabywcy zawarte w fakturze, takie jak nazwa nabywcy, NIP i adres.
+
+![alt text](media/view-outgoing-invo/out-send17.png)
 
 W zależności od danych faktury mogą być wyświetlane dodatkowe informacje o nabywcy.
 
 ### Pozycje faktury
 
 Sekcja **Pozycje faktury** pokazuje poszczególne pozycje zawarte w fakturze.
+
+![alt text](media/view-outgoing-invo/out-send18.png)
 
 Dla każdego wiersza możesz sprawdzić informacje takie jak:
 
@@ -189,19 +201,27 @@ Użyj tej sekcji, aby sprawdzić, jakie towary i kwoty zawiera faktura przygotow
 
 Sekcja **Podsumowanie i sumy faktury** przedstawia podsumowanie finansowe faktury.
 
+![alt text](media/view-outgoing-invo/out-send19.png)
+
 **Podział VAT** pokazuje kwoty netto i VAT dla każdej stawki VAT uwzględnionej w fakturze.
 
 Możesz również sprawdzić **Łączna kwota brutto**.
 
 Wraz z wierszami faktury sekcja ta pozwala szybko zweryfikować informacje finansowe zawarte w fakturze.
 
-## Wizualizacja dok.
+## Podgląd dokumentu
 
-Użyj **Wizualizacja dok.**, gdy chcesz zobaczyć fakturę jako sformatowany dokument, zamiast sprawdzać poszczególne pola.
+Użyj **Podgląd dok.**, gdy chcesz zobaczyć fakturę jako sformatowany dokument, zamiast sprawdzać poszczególne pola.
 
-Kliknij **Generuj wizualizację dok.**, aby utworzyć reprezentację PDF w stylu Ministerstwa Finansów na podstawie XML faktury.
+![alt text](media/view-outgoing-invo/out-send20.png)
+
+Kliknij **Wygeneruj podgląd dok.**, aby utworzyć reprezentację PDF w stylu Ministerstwa Finansów na podstawie XML faktury.
+
+![alt text](media/view-outgoing-invo/out-send23.png)
 
 Ten widok może być przydatny, gdy chcesz sprawdzić fakturę w znanym formacie dokumentu.
+
+![alt text](media/view-outgoing-invo/out-send21.png)
 
 :::info[note]
 
@@ -211,7 +231,9 @@ Wizualizacja jest generowana z XML faktury. Przedstawia informacje zawarte w XML
 
 ## Dokument XML
 
-Użyj **Dokument XML**, aby wyświetlić dokument XML wygenerowany dla KSeF.
+W sekcji **Dokument XML** zobaczysz dokument XML wygenerowany dla KSeF.
+
+![alt text](media/view-outgoing-invo/out-send22.png)
 
 XML zawiera dane faktury w formacie używanym do przetwarzania w KSeF.
 
@@ -266,5 +288,7 @@ W zależności od wyniku dla faktury:
 - Jeśli faktura nie została przetworzona pomyślnie, użyj **Opis błędu**, **Przeanalizowana faktura**, **Historia sesji** oraz, w razie potrzeby, **Dokument XML**, aby zbadać problem.
 
 :::note[info]
+
 Więcej informacji o wysyłaniu i monitorowaniu faktur wychodzących znajdziesz w artykule [**Wysyłanie faktur wychodzących do KSeF**](/pl/docs/ksef/user-guide/outgoing-invoices/send-outgoing-inv).
+
 :::

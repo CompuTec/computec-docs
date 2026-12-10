@@ -93,27 +93,31 @@ Użyj ręcznego wysyłania, gdy chcesz wysłać pojedynczą fakturę bez oczekiw
 
 2. Kliknij fakturę, aby otworzyć jej szczegóły.
 
-   ![alt text](media/send-outgoing-invo/out-send3.png)
+   ![alt text](media/send-outgoing-invo/out-invoices-send-1.png)
 
 3. Upewnij się, że:
 
    - **Status integracji** ma wartość **Otwarty**.
    - **Status generowania XML** ma wartość **Sukces**.
 
-   ![alt text](media/send-outgoing-invo/out-send4.png)
+   ![alt text](media/send-outgoing-invo/out-invoices-send-5.png)
 
 4. Kliknij **Wyślij do KSeF**.
 
-   ![alt text](media/send-outgoing-invo/out-send5.png)
+   ![alt text](media/send-outgoing-invo/out-invoices-send-2.png)
 
 5. CompuTec KSeF rozpoczyna proces wysyłania.
 
+   ![alt text](media/send-outgoing-invo/out-invoices-send-3.png)
+
 6. Gdy CompuTec KSeF zakończy wysyłanie faktury, w **Status integracji** zobaczysz **Sukces**.
 
-   ![alt text](media/send-outgoing-invo/out-send6.png)
+   ![alt text](media/send-outgoing-invo/out-invoices-send-4.png)
 
 7. Możesz teraz wrócić do **Faktury wychodzące**.
 8. Kliknij **Odśwież**, aby wyświetlić najnowsze informacje.
+
+   ![alt text](media/send-outgoing-invo/out-invoices-send-6.png)
 
 ## Wysyłanie faktury z SAP Business One
 
