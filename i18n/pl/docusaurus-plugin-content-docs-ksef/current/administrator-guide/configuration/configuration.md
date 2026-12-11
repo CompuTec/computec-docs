@@ -85,7 +85,7 @@ Zobacz [**Konfiguracja przetwarzania w tle CompuTec KSeF**](/pl/docs/ksef/admini
 
 Wykonaj tę konfigurację, jeśli używasz CompuTec KSeF do pobierania i przetwarzania dokumentów przychodzących z KSeF.
 
-Kategorie dokumentów przychodzących określają, w jaki sposób dokumenty są pobierane, dopasowywane i konwertowane na wersje robocze (wersje robocze) w SAP Business One.
+Kategorie dokumentów przychodzących określają, w jaki sposób dokumenty są pobierane, dopasowywane i konwertowane na dokumenty tymczasowe w SAP Business One.
 
 :::note[info]
 

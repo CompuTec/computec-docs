@@ -59,7 +59,7 @@ CompuTec KSeF sprawdza, kiedy faktury były ostatnio pobierane, i pobiera nowe f
 
 Na tym etapie pobrane faktury są przechowywane w CompuTec KSeF do dalszego przetwarzania.
 
-Pobranie faktury nie powoduje automatycznego utworzenia ani zaksięgowania dokumentu zakupu w SAP Business One. Samo pobranie nie tworzy wersji roboczej SAP Business One.
+Pobranie faktury nie powoduje automatycznego utworzenia ani zaksięgowania dokumentu zakupu w SAP Business One. Samo pobranie nie tworzy dokumentu tymczasowego SAP Business One.
 
 :::
 
@@ -121,7 +121,7 @@ Dostępne są następujące statusy:
 - **Dopasowana** – Faktura została dopasowana.
 - **Błąd** – Podczas przetwarzania wystąpił błąd.
 - **Anulowane** – Przetwarzanie faktury zostało anulowane.
-- **Dok. tymczasowy** – W SAP Business One utworzono wersję roboczą dokumentu, ale ostateczny dokument nie został jeszcze zaksięgowany.
+- **Dok. tymczasowy** – W SAP Business One utworzono dokument tymczasowy, ale ostateczny dokument nie został jeszcze zaksięgowany.
 - **Zakończone** – Ostateczny dokument utworzony na podstawie zaimportowanej faktury został zaksięgowany w SAP Business One.
 - **Częściowo Przetworzone** – Część informacji o fakturze została pomyślnie dopasowana, ale pozostałe informacje wymagają ręcznego przetworzenia.
 

@@ -33,7 +33,7 @@ W zależności od ustawień kategorii CompuTec KSeF może wykonać następujące
 3. Ustalić typ i podtyp dokumentu zakupu.
 4. Dopasować pozycje faktury do towarów w SAP Business One.
 5. Dopasować fakturę do istniejących dokumentów bazowych.
-6. Utworzyć wersję roboczą dokumentu zakupu w SAP Business One.
+6. Utworzyć dokument tymczasowy faktury zakupu w SAP Business One.
 7. Monitorować przetwarzanie do momentu utworzenia końcowego dokumentu zakupu w SAP Business One.
 
 ## Praca z fakturami w CompuTec AppEngine Launchpad
@@ -62,7 +62,7 @@ Sesja wysyłkowa obejmuje jedną lub więcej faktur przekazanych do KSeF w ramac
 
 ### Kategorie
 
-W widoku **Kategorie** administrator lub konsultant określa, które faktury przychodzące CompuTec KSeF ma pobierać i jak ma je przetwarzać. Ustawienia kategorii obejmują filtry pobierania, reguły dopasowania kontrahentów i dokumentów bazowych, ustalanie typu dokumentu i towarów, mapowanie pól oraz tworzenie wersji roboczych.
+W widoku **Kategorie** administrator lub konsultant określa, które faktury przychodzące CompuTec KSeF ma pobierać i jak ma je przetwarzać. Ustawienia kategorii obejmują filtry pobierania, reguły dopasowania kontrahentów i dokumentów bazowych, ustalanie typu dokumentu i towarów, mapowanie pól oraz tworzenie dokumentów tymczasowych.
 
 ![alt text](media/lanuch5.png)
 

@@ -146,9 +146,9 @@ Włącz to zadanie, jeśli chcesz, aby CompuTec KSeF automatycznie pobierał dok
 
 **Trigger Type:** Event
 
-Monitoruje zmiany w wersjach roboczych dokumentów SAP Business One utworzonych z przychodzących dokumentów KSeF.
+Monitoruje zmiany w dokumentach tymczasowych SAP Business One utworzonych z przychodzących dokumentów KSeF.
 
-Gdy wersja robocza ulegnie zmianie, zadanie w razie potrzeby aktualizuje powiązany dokument przychodzący.
+Gdy dokument tymczasowy ulegnie zmianie, zadanie w razie potrzeby aktualizuje powiązany dokument przychodzący.
 
 :::note[info]
 Zalecamy włączenie tego zadania, gdy przetwarzasz dokumenty przychodzące z KSeF.
@@ -158,7 +158,7 @@ Zalecamy włączenie tego zadania, gdy przetwarzasz dokumenty przychodzące z KS
 
 **Trigger Type:** Event
 
-Wykrywa, kiedy z wersji roboczej KSeF zostanie utworzony ostateczny dokument SAP Business One.
+Wykrywa, kiedy z dokumentu tymczasowego KSeF zostanie utworzony ostateczny dokument SAP Business One.
 
 Zadanie aktualizuje powiązany dokument przychodzący, w tym jego status i powiązanie z ostatecznym dokumentem SAP Business One.
 
@@ -170,7 +170,7 @@ Zalecamy włączenie tego zadania, gdy przetwarzasz dokumenty przychodzące z KS
 
 **Trigger Type:** Time
 
-Okresowo sprawdza, czy z wersji roboczych KSeF zostały utworzone ostateczne dokumenty SAP Business One.
+Okresowo sprawdza, czy z dokumentów tymczasowych KSeF zostały utworzone ostateczne dokumenty SAP Business One.
 
 To zadanie stanowi dodatkową kontrolę na wypadek, gdyby **KSeF Target Document Detector** nie wykrył dokumentu.
 

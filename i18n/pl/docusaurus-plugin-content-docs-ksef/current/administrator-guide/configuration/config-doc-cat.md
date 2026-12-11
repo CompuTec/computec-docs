@@ -6,7 +6,7 @@ sidebar_position: 5
 
 Skonfiguruj kategorie dokumentów przychodzących, aby określić, w jaki sposób CompuTec KSeF pobiera, dopasowuje i przetwarza dokumenty pobrane z KSeF.
 
-Użyj ustawień kategorii, aby kontrolować filtry pobierania, dopasowywanie kontrahentów (Business Partner), tworzenie wersji roboczych, ustalanie dokumentów i towarów, dopasowywanie dokumentów bazowych oraz mapowania pól.
+Użyj ustawień kategorii, aby kontrolować filtry pobierania, dopasowywanie kontrahentów, tworzenie dokumentów tymczasowych, ustalanie dokumentów i towarów, dopasowywanie dokumentów bazowych oraz mapowania pól.
 
 Konfiguruj te kategorie tylko wtedy, gdy Twoja firma używa CompuTec KSeF do przetwarzania dokumentów przychodzących.
 
@@ -118,9 +118,9 @@ Wartość domyślna to **Nie**.
 
 :::
 
-### Zezwalaj na częściową wersję roboczą
+### Zezwalaj na częściowy dokument tymczasowy
 
-Wybierz, czy CompuTec KSeF może utworzyć wersję roboczą, gdy można przetworzyć tylko część przychodzącego dokumentu.
+Wybierz, czy CompuTec KSeF może utworzyć dokument tymczasowy, gdy można przetworzyć tylko część przychodzącego dokumentu.
 
 :::note[info]
 
@@ -128,11 +128,11 @@ Użyj **Nie**, gdy dokument SAP Business One ma odzwierciedlać kompletną faktu
 
 :::
 
-### Ręczne tworzenie wersji roboczej
+### Ręczne tworzenie dokumentu tymczasowego
 
-Wybierz **Tak**, jeśli użytkownicy mają sprawdzić przychodzący dokument przed ręcznym utworzeniem jego wersji roboczej w SAP Business One.
+Wybierz **Tak**, jeśli użytkownicy mają sprawdzić przychodzący dokument przed ręcznym utworzeniem jego dokumentu tymczasowego w SAP Business One.
 
-Zapobiega to automatycznemu tworzeniu wersji roboczej przez CompuTec KSeF, zanim przychodzący dokument zostanie sprawdzony.
+Zapobiega to automatycznemu tworzeniu dokumentu tymczasowego przez CompuTec KSeF, zanim przychodzący dokument zostanie sprawdzony.
 
 ## Konfiguracja filtra pobierania dokumentów przychodzących
 
@@ -211,7 +211,7 @@ Stosuj dodatkowe kryteria filtrowania tylko wtedy, gdy musisz ograniczyć, któr
 
 ## Konfiguracja ustawień przetwarzania
 
-Użyj **Ustawienia przetwarzania**, aby określić, w jaki sposób CompuTec KSeF grupuje, dopasowuje i konwertuje pobrane dokumenty na wersje robocze SAP Business One.
+Użyj **Ustawienia przetwarzania**, aby określić, w jaki sposób CompuTec KSeF grupuje, dopasowuje i konwertuje pobrane dokumenty na dokumenty tymczasowe SAP Business One.
 
 ![alt text](media/doc-categ-config/doc-cat8.png)
 
@@ -227,21 +227,21 @@ Wybierz, czy CompuTec KSeF może przetworzyć dokument, gdy ilość na fakturze 
 Na przykład jeśli dokument bazowy zawiera ilość 100, a faktura przychodząca 50, wybierz **Tak**, aby umożliwić przetworzenie częściowej ilości.
 :::
 
-### Tryb tworzenia wersji roboczej
+### Tryb tworzenia dokumentu tymczasowego
 
-Wybierz, w jaki sposób CompuTec KSeF tworzy wersje robocze SAP Business One.
+Wybierz, w jaki sposób CompuTec KSeF tworzy dokumenty tymczasowe SAP Business One.
 
 :::note[info]
-W przykładowej konfiguracji używany jest **SqlProcessor**. Pozwala on procedurom SQL przygotować dane dokumentu wymagane do utworzenia wersji roboczej.
+W przykładowej konfiguracji używany jest **SqlProcessor**. Pozwala on procedurom SQL przygotować dane dokumentu wymagane do utworzenia dokumentu tymczasowego.
 :::
 
 ### Procedura SQL: Nagłówek
 
-Wybierz procedurę SQL, która przygotowuje dane nagłówka wersji roboczej.
+Wybierz procedurę SQL, która przygotowuje dane nagłówka dokumentu tymczasowego.
 
 ### Procedura SQL: Wiersze
 
-Wybierz procedurę SQL, która przygotowuje dane wierszy wersji roboczej.
+Wybierz procedurę SQL, która przygotowuje dane wierszy dokumentu tymczasowego.
 
 ### Post-procesory
 
@@ -370,7 +370,7 @@ Reguły dokumentów bazowych i mapowania pól zależą od wdrożenia. Dodawaj je
 
 Kategoria dokumentów przychodzących jest skonfigurowana.
 
-CompuTec KSeF może używać ustawień kategorii do pobierania i przetwarzania dokumentów przychodzących, w tym do dopasowywania kontrahentów, tworzenia wersji roboczych, ustalania dokumentów i towarów oraz dopasowywania dokumentów bazowych.
+CompuTec KSeF może używać ustawień kategorii do pobierania i przetwarzania dokumentów przychodzących, w tym do dopasowywania kontrahentów, tworzenia dokumentów tymczasowych, ustalania dokumentów i towarów oraz dopasowywania dokumentów bazowych.
 
 :::info[Warto wiedzieć]
 

@@ -6,7 +6,7 @@ sidebar_position: 3
 
 Po pobraniu faktury z KSeF sprawdź i przygotuj informacje wymagane do utworzenia odpowiedniego dokumentu SAP Business One.
 
-Możesz zweryfikować kontrahenta i typ dokumentu, przetworzyć i dostosować wiersze faktury oraz sprawdzić lub zmienić dopasowanie dokumentów bazowych przed utworzeniem wersji roboczej SAP Business One.
+Możesz zweryfikować kontrahenta i typ dokumentu, przetworzyć i dostosować wiersze faktury oraz sprawdzić lub zmienić dopasowanie dokumentów bazowych przed utworzeniem dokumentu tymczasowego SAP Business One.
 
 ## Zanim zaczniesz
 
@@ -21,11 +21,11 @@ Zanim zaczniesz, upewnij się, że:
 1. Otwórz **Faktury przychodzące**.
 2. Znajdź fakturę, którą chcesz przetworzyć.
 
-    ![alt text](media/prep-process/wejsc1.png)
+    ![Lista Faktury Wejściowe z jedną fakturą zaliczkową (ZAL) o statusie Otrzymano; niebieska strzałka wskazuje numer referencyjny i numer KSeF faktury](media/prep-process/wejsc1-pl.png)
 
 3. Otwórz szczegóły faktury.
 
-    ![alt text](media/prep-process/wejsc11.png)
+    ![Szczegóły Faktury Wejściowej KSeF ze Statusem Integracji Otrzymano, numerem KSeF, pustym polem Kod Kontrahenta, etapami przetwarzania i kartami faktury](media/prep-process/wejsc2-pl.png)
 
     :::note[info]
     W górnej części strony widoczne są bieżący **Status Integracji**, numer KSeF, kod przypisanego kontrahenta oraz etapy przetwarzania.
@@ -41,29 +41,29 @@ Użyj dostępnych kart faktury, aby porównać informacje pobrane przez CompuTec
 
 Na przykład **Podgląd dok.** udostępnia czytelną reprezentację faktury KSeF, która może pomóc zweryfikować dane dostawcy, dokumentu, kwot i wierszy faktury.
 
-![KSeF Input Invoice Details page showing invoice 519 - 7811771290-20260813-5D7F77C00000-D3 with Integration Status Received and Card Code V00006; the BP Information, Document Information, Invoice Lines, KSeF Information, Doc. Visualization, and XML Document tabs are visible, and a blue arrow points to the Doc. Visualization tab](media/prep-process/ksef-incom-49e.png)
+![Szczegóły faktury przychodzącej z kartami Informacje o PH, Informacje o Dokumencie, Pozycje Faktury, Informacje KSeF, Przetwarzana Faktura, Podgląd dok. i Dokument XML; niebieska strzałka wskazuje kartę Podgląd dok.](media/prep-process/wejsc3-pl.png)
 
 ### Przypisanie lub utworzenie kontrahenta
 
-CompuTec KSeF używa informacji o dostawcy z faktury KSeF, aby ustalić odpowiedniego kontrahenta (Business Partner) w SAP Business One.
+CompuTec KSeF używa informacji o dostawcy z faktury KSeF, aby ustalić odpowiedniego kontrahenta w SAP Business One.
 
-W sekcji **Informacje o PH** faktury możesz sprawdzić informacje o dostawcy, w tym NIP, Name, Card Code, Address i Contact.
+W sekcji **Informacje o PH** faktury możesz sprawdzić informacje o dostawcy, w tym **NIP**, **Nazwa**, **Kod Kontrahenta** oraz dane z części **Adres i Kontakt**.
 
 Jeśli dostawca nie ma jeszcze przypisanego kodu kontrahenta:
 
-1. Kliknij ikonę tworzenia kontrahenta obok **Kod kontrahenta**.
+1. Kliknij ikonę tworzenia kontrahenta obok **Kod Kontrahenta**.
 
-    ![Business Partner creation icon next to the Card Code field](media/prep-process/ksef-incom-7e.png)
+    ![Sekcja Informacje o PH z pustym polem Kod Kontrahenta; niebieska strzałka wskazuje ikony obok tego pola](media/prep-process/wejsc4-pl.png)
 
-2. Wybierz wymaganą **Business Partner Series** i kliknij **Utwórz**.
+2. W oknie **Wybierz serię partnera** wybierz wymaganą **Seria**. Jeśli wybierzesz **Ręcznie (podaj kod)**, wpisz **Kod partnera**. Kliknij **Utwórz**.
 
-    ![Business Partner Series selection dialog with the Create button](media/prep-process/ksef-incom-8e.png)
+    ![Okno Wybierz serię partnera z polem Seria ustawionym na Ręcznie (podaj kod), polem Kod partnera i przyciskiem Utwórz](media/prep-process/wejsc5-pl.png)
 
-3. CompuTec KSeF tworzy kontrahenta w SAP Business One i przypisuje jego **Kod kontrahenta** do faktury przychodzącej.
+3. CompuTec KSeF tworzy kontrahenta w SAP Business One i przypisuje jego **Kod Kontrahenta** do faktury przychodzącej.
 
-4. Po przypisaniu kontrahenta kliknij jego **Kod kontrahenta**, aby otworzyć dane podstawowe kontrahenta, gdy chcesz sprawdzić lub uzupełnić dodatkowe informacje.
+4. Po przypisaniu kontrahenta kliknij jego **Kod Kontrahenta**, aby otworzyć dane podstawowe kontrahenta, gdy chcesz sprawdzić lub uzupełnić dodatkowe informacje.
 
-    ![Incoming invoice showing the assigned Business Partner Card Code](media/prep-process/ksef-incom-24e.png)
+    ![Sekcja Informacje o PH z przypisanym kodem kontrahenta V00005 wyświetlanym jako link; wskazuje go niebieska strzałka](media/prep-process/wejsc6-pl.png)
 
 #### Zarządzanie numerami katalogowymi kontrahenta
 
@@ -71,17 +71,17 @@ W przypadku dokumentów towarowych numery katalogowe kontrahenta mogą służyć
 
 Aby sprawdzić dostępne mapowania:
 
-1. W sekcji **Informacje o PH** faktury kliknij **Kod kontrahenta** kontrahenta.
+1. W sekcji **Informacje o PH** faktury kliknij **Kod Kontrahenta** kontrahenta.
 
-    ![BP Information section showing the supplier Card Code](media/prep-process/ksef-incom-18e.png)
+    ![Sekcja Informacje o PH z kodem kontrahenta dostawcy wyświetlanym jako link](media/prep-process/wejsc6-pl.png)
 
-2. W danych podstawowych kontrahenta w SAP Business One kliknij prawym przyciskiem myszy i wybierz **BP Catalog Numbers**.
+2. W danych podstawowych kontrahenta w SAP Business One kliknij prawym przyciskiem myszy i wybierz **Numery katalogowe PH**.
 
-    ![Business Partner master data context menu with BP Catalog Numbers](media/prep-process/ksef-incom-19.png)
+    ![Okno Dane podstawowe Partnera Handlowego w SAP Business One z otwartym menu kontekstowym; niebieska strzałka wskazuje pozycję Numery katalogowe PH](media/prep-process/ksef-incom-19-pl.png)
 
 3. Sprawdź numery katalogowe dostawcy i odpowiadające im kody towarów SAP Business One.
 
-    ![BP Catalog Numbers window showing supplier catalog numbers and item codes](media/prep-process/ksef-incom-20.png)
+    ![Okno Numery katalogowe PH z indeksami towarów SAP Business One i odpowiadającymi im numerami katalogowymi dostawcy](media/prep-process/ksef-incom-20-pl.png)
 
 4. W razie potrzeby dodaj brakujące mapowania.
 
@@ -93,17 +93,17 @@ Aby sprawdzić dostępne mapowania:
 
 W sekcji **Informacje o Dokumencie** sprawdź, w jaki sposób przychodzący dokument KSeF zostanie przetworzony w SAP Business One:
 
-- **Typ dok. (KSeF)** – Pokazuje typ dokumentu otrzymany z KSeF. Na przykład VAT oznacza fakturę VAT, a KOR fakturę korygującą.
-- **Typ dokumentu (SAP)** – Pokazuje typ dokumentu SAP Business One ustalony dla faktury przychodzącej.
-- **Podtyp dokumentu** – Wskazuje, czy dokument zostanie przetworzony jako dokument towarowy (Item) czy usługowy (Service).
+- **Rodzaj dok. (KSeF)** – Pokazuje typ dokumentu otrzymany z KSeF. Na przykład VAT oznacza fakturę VAT, a KOR fakturę korygującą.
+- **Typ Dokumentu (SAP)** – Pokazuje typ dokumentu SAP Business One ustalony dla faktury przychodzącej.
+- **Podtyp Dokumentu** – Wskazuje, czy dokument zostanie przetworzony jako dokument towarowy (Item) czy usługowy (Service).
 
-![Document Information section showing the KSeF and SAP document types](media/prep-process/ksef-incom-10e.png)
+![Sekcja Informacje o Dokumencie z polami Typ Dokumentu (SAP), Podtyp Dokumentu i Rodzaj dok. (KSeF) oraz kwotami faktury](media/prep-process/wejsc7-pl.png)
 
 W tej sekcji mogą być również wyświetlane dodatkowe informacje pobrane z faktury KSeF, w zależności od danych podanych na fakturze źródłowej. Mogą to być odwołania, informacje o dostawie, informacje o płatności i inne szczegóły dokumentu.
 
 #### Typy dokumentów KSeF
 
-Pole **Typ dok. (KSeF)** określa typ faktury otrzymanej z KSeF.
+Pole **Rodzaj dok. (KSeF)** określa typ faktury otrzymanej z KSeF.
 
 CompuTec KSeF obsługuje następujące typy dokumentów przychodzących:
 
@@ -114,7 +114,7 @@ CompuTec KSeF obsługuje następujące typy dokumentów przychodzących:
 :::info[note]
 W przypadku faktury rozliczeniowej CompuTec KSeF nie przypisuje automatycznie powiązanej zaliczki, ponieważ nie można jej dopasować automatycznie.
 
-Po utworzeniu wersji roboczej faktury zakupu A/P otwórz wersję roboczą w SAP Business One i przypisz odpowiednią zaliczkę ręcznie.
+Po utworzeniu dokumentu tymczasowego faktury zakupu otwórz go w SAP Business One i przypisz odpowiednią zaliczkę ręcznie.
 :::
 
 #### Zmiana typu lub podtypu dokumentu
@@ -123,13 +123,13 @@ Jeśli automatycznie ustalony typ lub podtyp dokumentu SAP Business One nie jest
 
 1. Kliknij **Zmień Typ Dokumentu**.
 
-    ![Change Document Type button](media/prep-process/ksef-incom-11e.png)
+    ![Pasek akcji faktury przychodzącej; niebieska strzałka wskazuje przycisk Zmień Typ Dokumentu](media/prep-process/wejsc8-pl.png)
 
-2. Wybierz wymagane **Typ dokumentu (SAP)** i **Podtyp dokumentu**. Na przykład jeśli faktura została określona jako dokument usługowy, ale dotyczy zakupionych towarów, zmień **Podtyp dokumentu** z **Usługa** na **Towar**.
+2. Wybierz wymagane **Typ Dokumentu (SAP)** i **Podtyp Dokumentu**. Na przykład jeśli faktura została określona jako dokument usługowy, ale dotyczy zakupionych towarów, zmień **Podtyp Dokumentu** z **Usługa** na **Towar**.
 
-    ![Change Document Type dialog with Document Type and Document Sub Type fields](media/prep-process/ksef-incom-12e.png)
+    ![Okno Zmień typ dokumentu z polami Typ Dokumentu (SAP) i Podtyp Dokumentu oraz przyciskiem Zapisz Typ Dokumentu](media/prep-process/wejsc9-pl.png)
 
-3. Kliknij **Zapisz typ dokumentu**.
+3. Kliknij **Zapisz Typ Dokumentu**.
 4. W naszym przykładzie zmieniliśmy `Usługa` na `Towar`.
 
     ![Document Information section showing the changed Service to Item subtype](media/prep-process/ksef-incom-12zme.png)
@@ -146,28 +146,30 @@ W **Informacje o Dokumencie** możesz sprawdzić sekcję **Rachunek bankowy**.
 
 Gdy ma to zastosowanie, sekcja ta wyświetla informacje o rachunku bankowym powiązanym z fakturą i kontrahentem.
 
-![Bank Account section in Document Information](media/prep-process/ksef-incom-23e.png)
+![Sekcja Rachunek bankowy z polami Numer rachunku, SWIFT, Nazwa banku i Konto przypisane do PH z wartością Nie oraz przyciskiem Dodaj do PH](media/prep-process/wejsc10-pl.png)
 
-Pole **Rachunek przypisany do kontrahenta** wskazuje, czy rachunek jest przypisany do kontrahenta.
+Pole **Konto przypisane do PH** wskazuje, czy rachunek jest przypisany do kontrahenta. Jeśli nie jest, możesz go przypisać, klikając **Dodaj do PH**.
 
 ### Przetwarzanie faktury
 
 Możesz przetworzyć fakturę przychodzącą za pomocą jednej z następujących akcji:
 
-- **Procesuj** – Przetwarza fakturę i ustala wymagane dane SAP Business One. Użyj tej opcji, gdy chcesz sprawdzić lub zmienić wyniki przed utworzeniem wersji roboczej.
-- **Procesuj (wymuś)** – Przetwarza fakturę i próbuje utworzyć wersję roboczą SAP Business One w ramach tej samej operacji. Użyj tej opcji dla faktur, które według Ciebie CompuTec KSeF powinien przetworzyć bez ręcznych zmian.
+- **Procesuj** – Przetwarza fakturę i ustala wymagane dane SAP Business One. Użyj tej opcji, gdy chcesz sprawdzić lub zmienić wyniki przed utworzeniem dokumentu tymczasowego.
+- **Procesuj (wymuś)** – Przetwarza fakturę i próbuje utworzyć dokument tymczasowy SAP Business One w ramach tej samej operacji. Użyj tej opcji dla faktur, które według Ciebie CompuTec KSeF powinien przetworzyć bez ręcznych zmian.
 
 Aby CompuTec KSeF przetworzył fakturę, wykonaj następujące kroki:
 
 1. Kliknij **Procesuj**.
 
-    ![Process button for processing the incoming invoice](media/prep-process/ksef-incom-16e.png)
+    ![Pasek akcji faktury przychodzącej; niebieska strzałka wskazuje przycisk Procesuj](media/prep-process/wejsc11-pl.png)
 
 2. Poczekaj na zakończenie etapów przetwarzania.
 
-    ![Invoice processing steps in progress](media/prep-process/ksef-incom-17e.png)
+    ![Okno Przetwarzanie Faktury z ukończonymi etapami przetwarzania i przyciskiem Zamknij](media/prep-process/wejsc12-pl.png)
 
 3. Sprawdź wynik przetwarzania.
+
+    ![Szczegóły faktury po przetworzeniu ze Statusem Integracji Przetworzone, przypisanym kodem kontrahenta i przyciskiem Utwórz dok. tymcz.](media/prep-process/wejsc13-pl.png)
 
 4. Kliknij **Zamknij**.
 
@@ -219,14 +221,14 @@ W razie potrzeby uzupełnij dodatkowe informacje identyfikacyjne używane do dop
 
     Wymaganą wartość możesz przypisać na jeden z następujących sposobów:
 
-    - Kliknij **Przetwórz**, aby CompuTec KSeF ustalił wartość automatycznie. Dla dokumentów `Towar` CompuTec KSeF próbuje dopasować **Kod towaru**. Dla dokumentów `Usługa` próbuje ustalić **Konto G/L**.
+    - Kliknij **Procesuj**, aby CompuTec KSeF ustalił wartość automatycznie. Dla dokumentów `Towar` CompuTec KSeF próbuje dopasować **Kod towaru**. Dla dokumentów `Usługa` próbuje ustalić **Konto G/L**.
     - Przypisz **Kod towaru** lub **Konto G/L** ręcznie w polu **Kod towaru / Konto**.  
     - Możesz też ręcznie zmienić wartość przypisaną podczas automatycznego przetwarzania.
     :::
 
 #### Dostosowanie wierszy faktury
 
-Przed utworzeniem wersji roboczej SAP Business One możesz dostosować strukturę wierszy faktury przychodzącej.
+Przed utworzeniem dokumentu tymczasowego SAP Business One możesz dostosować strukturę wierszy faktury przychodzącej.
 
 Na przykład możesz podzielić wiersz faktury, gdy różne ilości z tego samego wiersza faktury KSeF muszą zostać dopasowane do różnych dokumentów bazowych SAP Business One.
 
@@ -314,7 +316,7 @@ Kliknij **Edytuj wiersze**, gdy musisz dostosować edytowalne wartości w wiersz
 
 ![Invoice Lines tab in the KSeF invoice details screen. The toolbar shows Dimensions / project for all lines, Group Selected, Edit lines, and Show Grouped/Split; a large blue arrow points to Edit lines. Below, two selected invoice lines display item codes A00001 and A00002, descriptions, quantities, prices, tax details, line status, and base document columns.](media/prep-process/ksef-incom-57e.png)
 
-Sprawdź zmiany przed utworzeniem wersji roboczej SAP Business One.
+Sprawdź zmiany przed utworzeniem dokumentu tymczasowego SAP Business One.
 
 ##### Przypisanie wymiarów lub projektu
 
@@ -419,38 +421,38 @@ Przed kontynuowaniem sprawdź przypisania dokumentów bazowych, zwłaszcza jeśl
 
 #### Debugowanie przetwarzania faktury
 
-Akcja **Debug pipeline** jest przeznaczona dla administratorów, którzy muszą diagnozować problemy z przetwarzaniem faktur.
+Akcja **Debuguj Pipeline** jest przeznaczona dla administratorów, którzy muszą diagnozować problemy z przetwarzaniem faktur.
 
-![alt text](media/work-list/wejsc13.png)
+![Szczegóły przetworzonej faktury przychodzącej; niebieska strzałka wskazuje przycisk Debuguj Pipeline](media/prep-process/debug.png)
 
-Udostępnia szczegółowe informacje o etapach przetwarzania i komunikatach związanych z tworzeniem wersji roboczej SAP Business One. Użyj tych informacji, aby ustalić etap, na którym przetwarzanie się nie powiodło, i sprawdzić powiązany komunikat.
+Udostępnia szczegółowe informacje o etapach przetwarzania i komunikatach związanych z tworzeniem dokumentu tymczasowego SAP Business One. Użyj tych informacji, aby ustalić etap, na którym przetwarzanie się nie powiodło, i sprawdzić powiązany komunikat.
 
 :::info[note]
 
-**Debug pipeline** jest akcją diagnostyczną i nie jest wymagana podczas standardowego przetwarzania faktur przychodzących.
+**Debuguj Pipeline** jest akcją diagnostyczną i nie jest wymagana podczas standardowego przetwarzania faktur przychodzących.
 
 :::
 
 #### Ponowne pobranie faktury z KSeF
 
-Użyj **Pobierz ponownie z KSeF**, gdy musisz usunąć bieżące dane faktury z CompuTec KSeF i pobrać fakturę ponownie z KSeF.
+Użyj **Pobierz na nowo z KSeF**, gdy musisz usunąć bieżące dane faktury z CompuTec KSeF i pobrać fakturę ponownie z KSeF.
 
 :::warning[Important]
-Ta akcja trwale usuwa lokalny rekord faktury i pobiera go z KSeF jako zupełnie nowy rekord. Wszystkie lokalne zmiany, w tym przypisana kategoria, edycje wierszy faktury oraz powiązania z wersją roboczą lub dokumentem docelowym, zostaną utracone i nie będzie można ich przywrócić.
+Ta akcja trwale usuwa lokalny rekord faktury i pobiera go z KSeF jako zupełnie nowy rekord. Wszystkie lokalne zmiany, w tym przypisana kategoria, edycje wierszy faktury oraz powiązania z dokumentem tymczasowym lub dokumentem docelowym, zostaną utracone i nie będzie można ich przywrócić.
 :::
 
-1. Kliknij **Pobierz ponownie z KSeF**.
+1. Kliknij **Pobierz na nowo z KSeF**.
 
-    ![KSeF Input Invoice Details screen showing the Invoice Lines tab and a prominent blue arrow pointing to the Redownload from KSeF button in the top toolbar](media/prep-process/ksef-incom-60e.png)
+    ![Szczegóły faktury przychodzącej; niebieska strzałka wskazuje przycisk Pobierz na nowo z KSeF](media/prep-process/pobierz-na-nowo.png)
 
     :::info[note]
 
-    W przeciwieństwie do zresetowania faktury do statusu `Otrzymano`, ponowne pobranie zastępuje sam rekord lokalny. Użyj **Resetuj do stanu Otrzymano**, gdy chcesz tylko ponownie wykonać przetwarzanie, a **Pobierz ponownie z KSeF**, gdy rekord lokalny nie odpowiada już temu, czego potrzebujesz z KSeF.
+    W przeciwieństwie do zresetowania faktury do statusu `Otrzymano`, ponowne pobranie zastępuje sam rekord lokalny. Użyj **Resetuj do Odebrana**, gdy chcesz tylko ponownie wykonać przetwarzanie, a **Pobierz na nowo z KSeF**, gdy rekord lokalny nie odpowiada już temu, czego potrzebujesz z KSeF.
     :::
 
 2. Potwierdź akcję.
 
-    ![Redownload Invoice confirmation dialog warning that the local invoice record will be permanently deleted and downloaded again from KSeF as a brand new record, discarding local changes including category, line edits, and draft or target links. The dialog offers OK and Cancel buttons and appears over the invoice lines table; the tone is cautionary.](media/prep-process/ksef-incom-61e.png)
+    ![Okno Pobierz fakturę na nowo z ostrzeżeniem, że lokalny rekord faktury zostanie trwale usunięty i pobrany z KSeF jako nowy rekord, oraz przyciskami OK i Anuluj](media/prep-process/pobierz-na-nowo2.png)
 
    CompuTec KSeF usuwa fakturę ze swojej bazy danych i pobiera ją ponownie z KSeF.
 
@@ -460,12 +462,12 @@ Ta akcja trwale usuwa lokalny rekord faktury i pobiera go z KSeF jako zupełnie 
 
 ## Rezultat
 
-Faktura przychodząca jest przygotowana do utworzenia wersji roboczej SAP Business One.
+Faktura przychodząca jest przygotowana do utworzenia dokumentu tymczasowego SAP Business One.
 
 Wymagane dane wierszy faktury są przypisane, a wszelkie odpowiednie dokumenty bazowe są dopasowane. Sprawdź fakturę i upewnij się, że wyniki przetwarzania są poprawne, zanim przejdziesz dalej.
 
-Jeśli użyto **Procesuj (wymuś)** i przetwarzanie zakończyło się powodzeniem, CompuTec KSeF mógł już utworzyć wersję roboczą SAP Business One.
+Jeśli użyto **Procesuj (wymuś)** i przetwarzanie zakończyło się powodzeniem, CompuTec KSeF mógł już utworzyć dokument tymczasowy SAP Business One.
 
 ## Następny krok
 
-Kolejne etapy przetwarzania opisano w [**Utworzenie i sprawdzenie wersji roboczej SAP Business One**](/docs/ksef/user-guide/incoming-invoices/create-draft-inco).
+Kolejne etapy przetwarzania opisano w [**Utworzenie dokumentu tymczasowego w SAP Business One**](/docs/ksef/user-guide/incoming-invoices/create-draft-inco).
