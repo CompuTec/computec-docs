@@ -148,9 +148,26 @@ The properties depend on the **Control Type**. In our example, the control is a 
 - **More Options** – More properties of the control. Click **More Options** to expand the list.
 - **Events** – The events of the control, and the Smart Actions that run on them. In our example, the **Change** event.
 
-:::note[Info]
+:::warning[important]
 
 Required properties are marked and must have a value before you can save the control.
+
+:::
+
+:::info[note]
+
+Not all standard SAP Business One Web Client controls support repositioning.
+
+Due to SAP Business One Web Client extensibility limitations:
+
+- Controls within certain SAP-defined groups cannot be moved to another group.
+- Complex controls, such as **HBox** (a container that groups multiple controls horizontally), cannot be repositioned.
+
+CompuTec WebUp prevents unsupported positioning changes to ensure compatibility with the SAP Business One Web Client.
+
+When you select a control that does not support repositioning, the following message may appear:
+
+`The selected control doesn’t support changing the position to another group (Web Extensibility limitation).`
 
 :::
 
