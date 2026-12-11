@@ -194,7 +194,3 @@ Zgłaszając problem z CompuTec KSeF do działu wsparcia CompuTec, dołącz:
 Pliki logów i pliki XML mogą zawierać dane firmy i faktur, na przykład numery NIP i kwoty. Plik logu może też zawierać podmiot certyfikatu KSeF, który może obejmować imię i nazwisko osoby. Przesyłaj te pliki wyłącznie kanałem uzgodnionym z działem wsparcia CompuTec.
 
 :::
-
-## Następne kroki
-
-Jeśli logi wskazują na znany problem, przyczyny i rozwiązania znajdziesz w artykule [Rozwiązywanie problemów z CompuTec KSeF](/docs/ksef/administrator-guide/troubleshooting).

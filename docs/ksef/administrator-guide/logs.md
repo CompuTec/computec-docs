@@ -197,7 +197,3 @@ When you report a CompuTec KSeF problem to CompuTec Support, include:
 Log files and XML files can contain company and invoice data, for example NIP numbers and amounts. The log file can also contain the subject of the KSeF certificate, which can include the name of a person. Send these files only through the channel agreed with CompuTec Support.
 
 :::
-
-## Next steps
-
-If the logs point to a known problem, see [**Troubleshoot CompuTec KSeF**](/docs/ksef/administrator-guide/troubleshooting) for causes and solutions.
