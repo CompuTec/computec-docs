@@ -65,13 +65,13 @@ To find CompuTec KSeF entries in the log file, follow these steps:
 
    You can also open **View** settings and click **Show** > **Hidden items**.
 
-   ![Windows 11 File Explorer open to the Local Disk C: view, with folders such as OneDriveTemp, PerfLogs, ProcLogs, Program Files, ProgramData, Scripts, temp, Users, and Windows. The View menu is open, and the Show submenu has Hidden items selected, demonstrating how to display hidden folders such as C:\ProgramData](installation/media/logs-sessions3.png)
+   ![Windows 11 File Explorer open to the Local Disk C: view, with folders such as OneDriveTemp, PerfLogs, ProcLogs, Program Files, ProgramData, Scripts, temp, Users, and Windows. The View menu is open, and the Show submenu has Hidden items selected, demonstrating how to display hidden folders such as C:\ProgramData](media/logs-sessions3.png)
 
    :::
 
 3. Open the file for the day when the problem occurred. The file name contains the date: `AppEngine-YYYY-MM-DD.log`, for example, `AppEngine-2026-12-10.log`.
 
-       ![File Explorer showing the CompuTec AppEngine Logs folder with daily AppEngine log files named by date](installation/media/01-ksef-logs-folder.png)
+       ![File Explorer showing the CompuTec AppEngine Logs folder with daily AppEngine log files named by date](media/01-ksef-logs-folder.png)
 
 4. Search the file for `KSeF`.
 
@@ -102,7 +102,7 @@ To check the executions of a CompuTec KSeF background job, follow these steps:
 1. Log in to the **CompuTec AppEngine Administration Panel**.
 2. Go to **Jobs statistics**.
 
-    ![alt text](installation/media/logs-sessions4.png)
+    ![alt text](media/logs-sessions4.png)
 
 3. Select the statistic of a CompuTec KSeF job for your company, for example, **CT Ksef Send Documents To KSeF**.
 4. Review **Number of executions** and **Number of exceptions**.

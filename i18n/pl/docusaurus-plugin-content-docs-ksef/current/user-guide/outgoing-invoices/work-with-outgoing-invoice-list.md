@@ -23,7 +23,7 @@ Aby otworzyć faktury wychodzące, wykonaj następujące kroki:
 4. Wybierz **Faktury Wyjściowe**.
 5. Otworzy się lista **Faktury Wyjściowe**. Pole **Elementy** w nagłówku pokazuje liczbę faktur na liście.
 
-   ![Lista Faktury Wyjściowe z filtrami Numer Referencyjny, Numer KSeF, Status Integracji i Status Generowania XML, przyciskami Odśwież i Eksportuj oraz tabelą faktur](./media/output-list/01-ksef-outgoing-list-pl.png)
+   ![Lista Faktury Wyjściowe z filtrami Numer Referencyjny, Numer KSeF, Status Integracji i Status Generowania XML, przyciskami Odśwież i Eksportuj oraz tabelą faktur](media/output-list/01-ksef-outgoing-list-pl.png)
 
 Aby ponownie wczytać listę, kliknij **Odśwież**.
 
@@ -41,7 +41,7 @@ Kliknij **Dostosuj filtry**, aby wyświetlić dodatkowe filtry:
 - **Tryb Offline** – czy faktura została przetworzona w trybie offline.
 - **Data Wysłania Od** i **Data Wysłania Do** – zakres dat wysłania.
 
-![Okno Dostosuj filtry dla listy faktur wychodzących z dodatkowymi filtrami Tryb Offline, Data Wysłania Od i Data Wysłania Do](./media/output-list/02-ksef-outgoing-adapt-filters0pl.png)
+![Okno Dostosuj filtry dla listy faktur wychodzących z dodatkowymi filtrami Tryb Offline, Data Wysłania Od i Data Wysłania Do](media/output-list/02-ksef-outgoing-adapt-filters0pl.png)
 
 Aby przefiltrować listę, wykonaj następujące kroki:
 

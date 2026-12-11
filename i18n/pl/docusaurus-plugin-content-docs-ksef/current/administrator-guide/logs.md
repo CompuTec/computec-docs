@@ -62,13 +62,13 @@ Aby znaleźć wpisy CompuTec KSeF w pliku logu, wykonaj następujące kroki:
 
     `C:\ProgramData` to folder ukryty. Jeśli go nie widzisz, wpisz pełną ścieżkę w pasku adresu **Eksploratora plików**. Możesz też otworzyć menu **Widok** i kliknąć **Pokaż** > **Ukryte elementy**.
 
-      ![Eksplorator plików w systemie Windows 11 z otwartym menu Widok i zaznaczoną opcją Pokaż > Ukryte elementy, dzięki której widać folder ProgramData](installation/media/logs-sessions3.png)
+      ![Eksplorator plików w systemie Windows 11 z otwartym menu Widok i zaznaczoną opcją Pokaż > Ukryte elementy, dzięki której widać folder ProgramData](media/logs-sessions3.png)
 
     :::
 
 3. Otwórz plik z dnia, w którym wystąpił problem. Nazwa pliku zawiera datę: `AppEngine-RRRR-MM-DD.log`, na przykład `AppEngine-2026-12-10.log`.
 
-    ![Folder Logs CompuTec AppEngine w Eksploratorze plików z dziennymi plikami logu nazwanymi według daty](installation/media/01-ksef-logs-folder.png)
+    ![Folder Logs CompuTec AppEngine w Eksploratorze plików z dziennymi plikami logu nazwanymi według daty](media/01-ksef-logs-folder.png)
 
 4. Wyszukaj w pliku tekst `KSeF`.
 
@@ -97,7 +97,7 @@ Aby sprawdzić wykonania zadania przetwarzania w tle CompuTec KSeF, wykonaj nast
 1. Zaloguj się do narzędzia **Panel administracyjny CompuTec AppEngine**.
 2. Przejdź do **Statystyki zadań**.
 
-    ![Strona Statystyki zadań w Panelu administracyjnym CompuTec AppEngine z listą statystyk zadań przetwarzania w tle](installation/media/logs-sessions4pl.png)
+    ![Strona Statystyki zadań w Panelu administracyjnym CompuTec AppEngine z listą statystyk zadań przetwarzania w tle](media/logs-sessions4pl.png)
 
 3. Wybierz statystykę zadania CompuTec KSeF dla swojej firmy, na przykład **CT Ksef Send Documents To KSeF**.
 4. Sprawdź wartości **Liczba wykonań** i **Liczba wyjątków**.
