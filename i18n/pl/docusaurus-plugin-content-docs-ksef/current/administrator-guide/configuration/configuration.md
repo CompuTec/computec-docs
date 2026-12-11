@@ -16,16 +16,16 @@ Konfiguracja obejmuje:
 
 Po zakończeniu wymaganej konfiguracji CompuTec KSeF może generować i wysyłać faktury wychodzące do KSeF oraz, w razie potrzeby, pobierać i przetwarzać dokumenty przychodzące z KSeF.
 
-## Zanim zaczniesz
+## Przed rozpoczęciem
 
 Zanim rozpoczniesz, upewnij się, że:
 
 - **CompuTec AppEngine** jest zainstalowany i skonfigurowany. [Dowiedz się więcej](https://learn.computec.one/docs/appengine/administrators-guide/configuration-and-administration/installation)
-- Aplikacja **CompuTec KSeF** jest zainstalowana dla wymaganej firmy. [Dowiedz się więcej](/docs/ksef/administrator-guide/installation/plugin-installation)
+- Aplikacja **CompuTec KSeF** jest zainstalowana dla wybranej firmy. [Dowiedz się więcej](/docs/ksef/administrator-guide/installation/plugin-installation)
 - Masz dostęp administratora do **Panelu Administracyjnego CompuTec AppEngine**.
 - Posiadasz wymagane certyfikaty KSeF oraz hasła do ich kluczy prywatnych.
 - Masz uprawnienia administratora na maszynie z systemem Windows, na której zostaną zainstalowane certyfikaty.
-- Masz wystarczające uprawnienia w SAP Business One do konfiguracji autoryzacji użytkowników.
+- Masz wystarczające uprawnienia w SAP Business One do konfiguracji uprawnień użytkowników.
 - Skonfigurowano czas trwania sesji zgodnie z Twoim środowiskiem i zaleceniami SAP.
 
 ### Uwagi
@@ -37,7 +37,7 @@ Zanim rozpoczniesz, upewnij się, że:
 
 Zaimportuj wymagane certyfikaty do Windows Certificate Store, nadaj kontu używanemu przez CompuTec AppEngine dostęp do ich kluczy prywatnych i skopiuj ich odciski (thumbprint).
 
-Odciski certyfikatów wykorzystasz podczas konfiguracji uwierzytelniania i przetwarzania offline we aplikacji CompuTec KSeF Core.
+Odciski certyfikatów wykorzystasz podczas konfiguracji uwierzytelniania i przetwarzania offline w aplikacji CompuTec KSeF Core.
 
 :::note[info]
 
@@ -65,7 +65,7 @@ Zobacz [**Konfiguracja CompuTec KSeF Core**](/pl/docs/ksef/administrator-guide/c
 
 ## Konfiguracja przetwarzania w tle CompuTec KSeF
 
-Włącz zadania przetwarzania w tle wymagane dla Twojego procesu KSeF.
+Włącz zadania przetwarzania w tle wymagane do obsługi procesów KSeF w firmie.
 
 W zależności od konfiguracji zadania te mogą:
 

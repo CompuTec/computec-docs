@@ -39,7 +39,7 @@ Sposób przetwarzania faktury przychodzącej zależy od konfiguracji CompuTec KS
 
 Możesz teraz znaleźć fakturę, z którą chcesz pracować, lub pobrać nowe faktury z KSeF.
 
-## Odbieranie nowych faktur
+## Pobieranie nowych faktur
 
 CompuTec KSeF pobiera faktury przychodzące zgodnie ze skonfigurowanymi ustawieniami przetwarzania w tle.
 
@@ -59,7 +59,7 @@ CompuTec KSeF sprawdza, kiedy faktury były ostatnio pobierane, i pobiera nowe f
 
 Na tym etapie pobrane faktury są przechowywane w CompuTec KSeF do dalszego przetwarzania.
 
-Pobranie faktury nie powoduje automatycznego utworzenia ani zaksięgowania dokumentu zakupu w SAP Business One. Samo pobranie nie tworzy dokumentu tymczasowego SAP Business One.
+Pobranie danych faktury z KSeF nie powoduje automatycznego utworzenia ani zaksięgowania dokumentu zakupu w SAP Business One. Samo pobranie nie tworzy dokumentu tymczasowego SAP Business One.
 
 :::
 
@@ -69,7 +69,7 @@ Pobranie faktury nie powoduje automatycznego utworzenia ani zaksięgowania dokum
 
     :::note[info]
 
-    Lista dokumentów przychodzących jest automatycznie sortowana tak, że najnowsze dokumenty znajdują się na górze. Możesz użyć opcji **Sortuj**, aby wybrać własne sortowanie.
+    Lista dokumentów przychodzących jest automatycznie sortowana tak, że najnowsze dokumenty znajdują się na górze. Możesz użyć opcji **Sortuj**, aby zmienić kolejność sortowania.
 
     :::
 
@@ -249,14 +249,14 @@ Po wybraniu co najmniej jednej faktury dostępne są następujące opcje:
 - **Przetwórz Zaznaczone** – Przetwarza wybrane faktury zgodnie ze skonfigurowanymi regułami przetwarzania dokumentów przychodzących.
 - **Anuluj zaznaczone** – Anuluje dalsze przetwarzanie wybranych faktur. Użyj tej opcji dla faktur, które zostały już zaksięgowane w SAP Business One, zawierają błędne dane lub nie powinny być przetwarzane, ponieważ nie są rozpoznawane jako prawidłowe dokumenty biznesowe.  
     Po anulowaniu faktury jej **Status Integracji** zmienia się na `Anulowana`, co oznacza, że faktura nie jest przeznaczona do dalszego przetwarzania w CompuTec KSeF.
-- **Oznacz jako zakończone** – Użyj tej opcji dla faktur, które nie wymagają dalszego przetwarzania w CompuTec KSeF. Pozwala to zakończyć ich przepływ przetwarzania bez tworzenia kolejnego dokumentu SAP Business One z poziomu CompuTec KSeF.
+- **Oznacz jako zakończone** – Użyj tej opcji dla faktur, które nie wymagają dalszego przetwarzania w CompuTec KSeF. Pozwala to zakończyć ich proces przetwarzania bez tworzenia kolejnego dokumentu SAP Business One z poziomu CompuTec KSeF.
     Na przykład użyj tej opcji, gdy faktura została już ręcznie wprowadzona w SAP Business One poza CompuTec KSeF.
 
 ## Rezultat
 
 Możesz użyć listy **Faktury przychodzące**, aby znajdować i porządkować faktury pobrane z KSeF oraz identyfikować dokumenty wymagające dalszego przetwarzania.
 
-Po wybraniu faktury możesz otworzyć jej szczegóły i kontynuować przypisywanie kontrahenta, weryfikację dokumentu i przetwarzanie wierszy faktury.
+Po wybraniu faktury możesz otworzyć jej szczegóły i kontynuować przypisywanie kontrahenta, weryfikację dokumentu i przetwarzanie pozycji faktury.
 
 ## Następne kroki
 

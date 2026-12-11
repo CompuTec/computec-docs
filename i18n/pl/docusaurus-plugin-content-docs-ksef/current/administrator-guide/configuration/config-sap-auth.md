@@ -8,11 +8,11 @@ Skonfiguruj autoryzacje SAP Business One, aby kontrolować, do których funkcji 
 
 Przypisuj autoryzacje zgodnie z zakresem obowiązków każdego użytkownika. Na przykład użytkownicy, którzy pracują wyłącznie z fakturami wychodzącymi, nie potrzebują dostępu do przetwarzania dokumentów przychodzących ani do konfiguracji administracyjnej.
 
-## Zanim zaczniesz
+## Przed rozpoczęciem
 
 Zanim skonfigurujesz autoryzacje:
 
-- Zainstaluj CompuTec KSeF dla wymaganej firmy.
+- Zainstaluj CompuTec KSeF dla wybranej firmy.
 - Upewnij się, że masz uprawnienia do zarządzania autoryzacjami użytkowników SAP Business One.
 - Ustal, którzy użytkownicy pracują z fakturami wychodzącymi, fakturami przychodzącymi lub administracją KSeF.
 

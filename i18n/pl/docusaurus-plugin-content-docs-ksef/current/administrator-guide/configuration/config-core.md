@@ -8,11 +8,11 @@ Skonfiguruj aplikację **CompuTec.KSeF.Core**, aby określić, w jaki sposób Co
 
 Możesz skonfigurować środowisko KSeF, uwierzytelnianie, generowanie XML, ustawienia schematu, przechowywanie plików, certyfikaty oraz pobieranie dokumentów przychodzących.
 
-## Zanim zaczniesz
+## Przed rozpoczęciem
 
 Zanim skonfigurujesz CompuTec KSeF Core:
 
-- Zainstaluj aplikację CompuTec KSeF dla wymaganej firmy.
+- Zainstaluj aplikację CompuTec KSeF dla wybranej firmy.
 - Skonfiguruj wymagane certyfikaty KSeF, jeśli używasz uwierzytelniania certyfikatem.
 - Skopiuj odciski certyfikatów.
 - Upewnij się, że masz dostęp do **CompuTec AppEngine Administration Panel**.
@@ -328,7 +328,7 @@ Na karcie **IncomingFilters** określ, które kategorie dokumentów KSeF ma pobi
 
 ![Karta IncomingFilters z kategorią PURCHASE_SERVICE oraz ustawieniami Enabled i CategoryCode.](media/core-config/ksefcore7.png)
 
-Główną kategorią przychodzących faktur zakupu jest `PURCHASE_SERVICE`. Obejmuje ona faktury zakupu wystawione na Twoją firmę, w których Twoja firma jest odbiorcą faktury.
+Główną kategorią przychodzących faktur zakupu jest `PURCHASE_SERVICE`. Obejmuje ona faktury zakupu wystawione na firmę, w których Twoja firma jest odbiorcą faktury.
 
 Aby włączyć tę kategorię:
 
@@ -363,7 +363,7 @@ Skonfiguruj wymagane zadania przetwarzania w tle CompuTec AppEngine, aby automat
 
 ## Następne kroki
 
-Po skonfigurowaniu CompuTec KSeF Core skonfiguruj zadania przetwarzania w tle CompuTec AppEngine wymagane dla Twojego procesu KSeF.
+Po skonfigurowaniu CompuTec KSeF Core skonfiguruj zadania przetwarzania w tle CompuTec AppEngine wymagane do obsługi procesów KSeF w firmie.
 
 Zadania przetwarzania w tle mogą automatycznie generować i wysyłać pliki XML faktur wychodzących oraz, w razie potrzeby, pobierać i przetwarzać dokumenty przychodzące.
 

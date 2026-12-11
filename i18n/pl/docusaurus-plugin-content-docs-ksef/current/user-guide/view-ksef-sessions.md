@@ -75,7 +75,7 @@ Aby dodać filtry dat lub zmienić wyświetlane filtry:
 
 ## Przegląd listy sesji
 
-Lista Sessions zapewnia przegląd każdego procesu wysyłania.
+Lista sesji zapewnia przegląd każdego procesu wysyłania.
 
 Użyj następujących informacji, aby monitorować sesję:
 
@@ -97,7 +97,7 @@ Użyj następujących informacji, aby monitorować sesję:
 
     :::info[note]
 
-    Sesja może zawierać zarówno faktury przetworzone pomyślnie, jak i nieudane. Zanim zaczniesz badać poszczególne faktury, sprawdź **Liczba pomyślnych** i **Liczba nieudanych**.
+    Sesja może zawierać zarówno faktury przetworzone pomyślnie, jak i nieudane. Zanim zaczniesz analizować poszczególne faktury, sprawdź **Liczba pomyślnych** i **Liczba nieudanych**.
 
     :::
 
@@ -138,7 +138,7 @@ W zależności od sesji komunikat może wskazywać, że:
 - `Sesja jest aktualnie przetwarzana`
 - `Wystąpił błąd`
 
-## Zrozumienie Session Status
+## Statusy sesji
 
 **Status sesji** pokazuje ogólny stan sesji KSeF.
 
@@ -147,7 +147,7 @@ Mogą pojawiać się następujące statusy:
 - `Nowa`: Sesja została utworzona, a przetwarzanie nie zostało jeszcze zakończone.
 - `Przetwarzanie`: Sesja jest aktualnie przetwarzana. Poczekaj na zakończenie przetwarzania, zanim zaczniesz badać poszczególne wyniki.
 - `Zamknięta`: Sesja została zamknięta po stronie KSeF.
-- `Przetworzona`: Sesja zakończyła się pomyślnie. Sprawdź liczniki faktur i listę faktur, aby potwierdzić wyniki.
+- `Przetworzona`: Sesja zakończyła się pomyślnie. Sprawdź liczbę przetworzonych faktur i listę faktur, aby potwierdzić wyniki.
 - `Błąd`: Podczas przetwarzania sesji wystąpił błąd. Otwórz szczegóły sesji i sprawdź dostępne informacje o błędzie.
 - `Błąd uwierzytelniania`: Uwierzytelnianie w KSeF nie powiodło się. Zazwyczaj wymaga to sprawdzenia przez administratora konfiguracji uwierzytelniania w KSeF.
 - `Sesja niezamknięta`: Sesja nie została prawidłowo zamknięta w KSeF. Sesja może wymagać odzyskania lub ponownego przetworzenia.
@@ -158,7 +158,7 @@ Mogą pojawiać się następujące statusy:
 
 :::
 
-## Zrozumienie etapu sesji
+## Etapy przetwarzania sesji
 
 Oprócz statusu sesja ma **Etap**, który pokazuje, w którym miejscu procesu wysyłania się znajduje.
 

@@ -85,7 +85,7 @@ Harmonogram automatycznego wysyłania konfiguruje w CompuTec AppEngine administr
 
 :::
 
-## Ręczne wysyłanie faktury we aplikacji CompuTec KSeF
+## Ręczne wysyłanie faktury w aplikacji CompuTec KSeF
 
 Użyj ręcznego wysyłania, gdy chcesz wysłać pojedynczą fakturę bez oczekiwania na proces automatycznego wysyłania.
 
@@ -121,7 +121,7 @@ Użyj ręcznego wysyłania, gdy chcesz wysłać pojedynczą fakturę bez oczekiw
 
 ## Wysyłanie faktury z SAP Business One
 
-Do komunikacji CompuTec KSeF możesz też przejść bezpośrednio z powiązanego dokumentu SAP Business One.
+Do funkcji komunikacji z KSeF możesz też przejść bezpośrednio z powiązanego dokumentu SAP Business One.
 
 Aby wysłać fakturę z SAP Business One, wykonaj następujące kroki:
 
@@ -146,7 +146,7 @@ Aby wysłać fakturę z SAP Business One, wykonaj następujące kroki:
    Podczas przetwarzania w KSeF w **SAP Business One** mogą pojawiać się następujące statusy:
 
       - **ND - Nie dotyczy**: Dokument nie jest przeznaczony do wysłania do KSeF.
-      - **NO - Domyślne**: Dokument podlega domyślnemu zachowaniu wysyłania określonemu w konfiguracji firmy. To, czy dokument zostanie wysłany, zależy od tej konfiguracji.
+      - **NO - Domyślne**: Dokument podlega domyślnym regułom wysyłki określonym w konfiguracji firmy. To, czy dokument zostanie wysłany, zależy od tej konfiguracji.
       - **FO - Wymuś wysłanie**: Wymusza wysłanie dokumentu do KSeF niezależnie od domyślnie skonfigurowanego zachowania.
       - **XE - Błąd generowania**: Generowanie XML nie powiodło się, na przykład z powodu nieprawidłowych lub niekompletnych danych dokumentu.
       - **XO - XML wygenerowane**: Plik XML został wygenerowany pomyślnie, a dokument oczekuje na wysłanie.

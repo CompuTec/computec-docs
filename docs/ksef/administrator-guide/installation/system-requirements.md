@@ -18,7 +18,7 @@ This section describes the system requirements needed for CompuTec KSeF to run c
 
 ### CompuTec AppEngine
 
-- **Version**: CompuTec AppEngine with AE Core 3.0.1.501 or higher. We recommend installing the latest version. Download the official release package from the [**Download**](/docs/appengine/releases/appengine/download) section, then follow the [**CompuTec AppEngine installation guide**](/docs/appengine/administrators-guide/configuration-and-administration/installation).
+- **Version**: CompuTec AppEngine with AE Core 3.0.1.513 or higher. We recommend installing the latest version. Download the official release package from the [**Download**](/docs/appengine/releases/appengine/download) section, then follow the [**CompuTec AppEngine installation guide**](/docs/appengine/administrators-guide/configuration-and-administration/installation).
 
 ### Web browsers
 

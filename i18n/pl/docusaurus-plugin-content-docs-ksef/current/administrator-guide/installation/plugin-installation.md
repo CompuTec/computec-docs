@@ -18,7 +18,7 @@ Konfiguracja składa się z trzech kroków:
 W jednej instancji **CompuTec AppEngine** może być jednocześnie aktywna tylko jedna wersja **aplikacji CompuTec KSeF**.
 :::
 
-## Zanim zaczniesz
+## Przed rozpoczęciem
 
 Zanim zaczniesz, upewnij się, że:
 

@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Wprowadzenie do CompuTec KSeF
 
-**CompuTec KSeF** integruje **SAP Business One** z **Krajowym Systemem e-Faktur (KSeF)**. Umożliwia wysyłanie faktur sprzedaży z SAP Business One do KSeF oraz pobieranie faktur wystawionych na Twoją firmę. Zadania w tle w **CompuTec AppEngine** mogą automatyzować te operacje.
+**CompuTec KSeF** integruje **SAP Business One** z **Krajowym Systemem e-Faktur (KSeF)**. Umożliwia wysyłanie faktur sprzedaży z SAP Business One do KSeF oraz pobieranie faktur wystawionych na firmę. Zadania w tle w **CompuTec AppEngine** mogą automatyzować te operacje.
 
 ## Jak przebiega wymiana faktur
 
@@ -29,12 +29,12 @@ Funkcje związane z wysyłką do KSeF są dostępne również bezpośrednio z ob
 W zależności od ustawień kategorii CompuTec KSeF może wykonać następujące czynności:
 
 1. Pobrać fakturę z KSeF.
-2. Dopasować fakturę do kontrahenta w SAP Business One.
+2. Zidentyfikować kontrahenta na podstawie danych faktury w SAP Business One.
 3. Ustalić typ i podtyp dokumentu zakupu.
 4. Dopasować pozycje faktury do towarów w SAP Business One.
 5. Dopasować fakturę do istniejących dokumentów bazowych.
 6. Utworzyć dokument tymczasowy faktury zakupu w SAP Business One.
-7. Monitorować przetwarzanie do momentu utworzenia końcowego dokumentu zakupu w SAP Business One.
+7. Monitorować przetwarzanie do momentu utworzenia docelowego dokumentu zakupu w SAP Business One.
 
 ## Praca z fakturami w CompuTec AppEngine Launchpad
 

@@ -136,7 +136,7 @@ Jeśli automatycznie ustalony typ lub podtyp dokumentu SAP Business One nie jest
 
     :::info[Note]
 
-    Podtyp dokumentu wpływa na dalsze przetwarzanie wierszy faktury. Dokumenty towarowe wymagają dopasowania towarów SAP Business One, a dokumenty usługowe wymagają przypisania konta G/L.
+    Podtyp dokumentu wpływa na dalsze przetwarzanie pozycji faktury. Dokumenty towarowe wymagają dopasowania towarów SAP Business One, a dokumenty usługowe wymagają przypisania konta G/L.
 
     :::
 

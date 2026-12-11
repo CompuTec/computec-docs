@@ -8,7 +8,7 @@ Użyj zadań przetwarzania w tle CompuTec AppEngine, aby zautomatyzować operacj
 
 W zależności od włączonych zadań CompuTec AppEngine może generować pliki XML, wysyłać dokumenty do KSeF, ponawiać przerwane sesje, pobierać dokumenty przychodzące oraz monitorować ich przetwarzanie.
 
-## Zanim zaczniesz
+## Przed rozpoczęciem
 
 Zanim skonfigurujesz przetwarzanie w tle:
 
@@ -50,7 +50,7 @@ Użyj poniższych zadań do generowania i wysyłania wychodzących dokumentów K
 
 Generuje plik XML wymagany przez KSeF, gdy w SAP Business One zostanie utworzony odpowiedni dokument.
 
-CompuTec KSeF generuje XML zgodnie z widokami i procedurami generowania XML skonfigurowanymi we aplikacji CompuTec KSeF Core.
+CompuTec KSeF generuje XML zgodnie z widokami i procedurami generowania XML skonfigurowanymi w aplikacji CompuTec KSeF Core.
 
 :::note[info]
 Zalecamy włączenie tego zadania.

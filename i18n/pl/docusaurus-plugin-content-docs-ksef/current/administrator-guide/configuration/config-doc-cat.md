@@ -10,11 +10,11 @@ Użyj ustawień kategorii, aby kontrolować filtry pobierania, dopasowywanie kon
 
 Konfiguruj te kategorie tylko wtedy, gdy Twoja firma używa CompuTec KSeF do przetwarzania dokumentów przychodzących.
 
-## Zanim zaczniesz
+## Przed rozpoczęciem
 
 Zanim skonfigurujesz kategorie dokumentów przychodzących:
 
-- Skonfiguruj pobieranie dokumentów przychodzących we aplikacji CompuTec KSeF Core.
+- Skonfiguruj pobieranie dokumentów przychodzących w aplikacji CompuTec KSeF Core.
 - Włącz wymagane zadania przetwarzania w tle dla dokumentów przychodzących.
 - Upewnij się, że masz autoryzację do zarządzania kategoriami KSeF w SAP Business One.
 

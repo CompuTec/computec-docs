@@ -10,7 +10,7 @@ Zaimportuj wymagane certyfikaty do **Windows Certificate Store**, nadaj kontu u�
 
 Odciski wykorzystasz później podczas konfiguracji aplikacji **CompuTec KSeF Core**.
 
-## Zanim zaczniesz
+## Przed rozpoczęciem
 
 Zanim skonfigurujesz certyfikaty:
 
