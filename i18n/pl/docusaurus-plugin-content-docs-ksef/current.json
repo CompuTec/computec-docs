@@ -2,5 +2,33 @@
   "version.label": {
     "message": "1.0",
     "description": "The label for version current"
+  },
+  "sidebar.defaultSidebar.category.Administrator Guide": {
+    "message": "Przewodnik Administratora",
+    "description": "The label for category 'Administrator Guide' in sidebar 'defaultSidebar'"
+  },
+  "sidebar.defaultSidebar.category.Installation": {
+    "message": "Instalacja",
+    "description": "The label for category 'Installation' in sidebar 'defaultSidebar'"
+  },
+  "sidebar.defaultSidebar.category.Configuration": {
+    "message": "Konfiguracja",
+    "description": "The label for category 'Configuration' in sidebar 'defaultSidebar'"
+  },
+  "sidebar.defaultSidebar.category.User Guide": {
+    "message": "Przewodnik Użytkownika",
+    "description": "The label for category 'User Guide' in sidebar 'defaultSidebar'"
+  },
+  "sidebar.defaultSidebar.category.Output Invoices": {
+    "message": "Faktury wychodzące",
+    "description": "The label for category 'Output Invoices' in sidebar 'defaultSidebar'"
+  },
+  "sidebar.defaultSidebar.category.Input Invoices": {
+    "message": "Faktury przychodzące",
+    "description": "The label for category 'Input Invoices' in sidebar 'defaultSidebar'"
+  },
+  "sidebar.defaultSidebar.category.Releases": {
+    "message": "Wydania",
+    "description": "The label for category 'Releases' in sidebar 'defaultSidebar'"
   }
 }
