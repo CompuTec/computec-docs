@@ -17,7 +17,7 @@ sidebar_position: 1
 - **Validation and data control**: Implement custom validations and rules to ensure data accuracy and enforce business logic before a document is created or updated. You can also validate documents with read-only SQL queries.
 - **Process automations**: Create Smart Actions that run when a user adds, updates, cancels, or closes a document, changes a field, or clicks a button. Smart Actions can show confirmations, open SAP Business One documents, document lists, and CompuTec AppEngine applications, create documents through the Service Layer, and update fields.
 - **Reusable values**: Create Parameters once and use them in many controls and Smart Actions, for example to show the document number as the text of a button.
-- **Command palette actions**: Add your own actions to the command palette of the SAP Business One Web Client with Dot Actions. Users open the palette with the **.** key (dot or full stop).
+- **Command Palette**: **CompuTec WebUp** adds a Command Palette to the SAP Business One Web Client. Users open it with the **.** key (dot or full stop), and you add your own actions to it with Commands.
 
 :::info[Note]
 
@@ -61,7 +61,7 @@ A customized view is made of the following elements:
 - **Controls** – The fields, tabs, and buttons of the screen. You can hide, move, rename, or add them. [Read more](/docs/webup/components/control-management)
 - **Smart Actions** – Reusable logic that you link to View Events (On Add, On Update, On Cancel, On Close) or to events of controls. Smart Actions can have Action Parameters. [Read more](/docs/webup/components/smart-actions)
 - **Parameters** – Reusable values that you use in control properties and Smart Actions. [Read more](/docs/webup/components/parameters)
-- **Dot Actions** – Your own actions in the command palette of the SAP Business One Web Client. Each Dot Action runs a Smart Action. [Read more](/docs/webup/components/dot-actions)
+- **Command Palette** – A palette of actions that **CompuTec WebUp** adds to the SAP Business One Web Client, including your own Commands. Each Command runs a Smart Action. [Read more](/docs/webup/components/command-palette)
 
 :::info[note]
 

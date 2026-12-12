@@ -7,3 +7,7 @@
 /contact/ https://www.computec.one/about/contact 301
 /pl/contact https://www.computec.one/pl/o-nas/kontakt 301
 /pl/contact/ https://www.computec.one/pl/o-nas/kontakt 301
+/docs/webup/components/dot-actions /docs/webup/components/command-palette 301
+/docs/webup/components/dot-actions/ /docs/webup/components/command-palette/ 301
+/pl/docs/webup/components/dot-actions /pl/docs/webup/components/command-palette 301
+/pl/docs/webup/components/dot-actions/ /pl/docs/webup/components/command-palette/ 301

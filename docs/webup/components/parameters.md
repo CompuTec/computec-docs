@@ -244,4 +244,4 @@ You can't use every Parameter type in every place. For example, a **Binding Expr
 
 ## Next steps
 
-See [**Smart Actions**](/docs/webup/components/smart-actions) to use Parameters as sources for Action Parameters, and [**Dot Actions**](/docs/webup/components/dot-actions) to run Smart Actions from the command palette.
+See [**Smart Actions**](/docs/webup/components/smart-actions) to use Parameters as sources for Action Parameters, and [**Command Palette**](/docs/webup/components/command-palette) to run Smart Actions from the Command Palette.

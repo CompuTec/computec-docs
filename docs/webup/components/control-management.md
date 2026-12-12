@@ -32,7 +32,7 @@ Before you begin, make sure that:
 
 :::info[Note]
 
-To create or change views, controls, Smart Actions, Parameters, or Dot Actions, the view must be in edit mode. If the view is **Active**, click **Edit** in **CompuTec WebUp Manager** first. **CompuTec WebUp** creates a new draft version, and the active version stays in use until you click **Activate**.
+To create or change views, controls, Smart Actions, Parameters, or Commands, the view must be in edit mode. If the view is **Active**, click **Edit** in **CompuTec WebUp Manager** first. **CompuTec WebUp** creates a new draft version, and the active version stays in use until you click **Activate**.
 
 ![The view status and Edit control in CompuTec WebUp Manager.](media/parameters/edit-mode.png)
 
