@@ -106,7 +106,7 @@ Example request body:
 } 
 ```
 
-:::Info[note]
+:::info[note]
 The values in the example request are placeholders. Replace them with the correct values from your environment:
 
 - **IssueType**: Defines the issue type. For operations use ``Operations``
