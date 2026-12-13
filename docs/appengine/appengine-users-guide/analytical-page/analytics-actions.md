@@ -29,7 +29,7 @@ For example:
 - In a **Warehouse** variant, you can hide that action and show only warehouse-related actions.
 - In a **Manager** variant, you can rename actions to use more business-friendly labels.
 
-::info[note]
+:::info[note]
 An action must be enabled in a source before it can be configured in a variant.
 
 Variants can't create actions. They can only control the visibility of actions that were previously configured in the source.
