@@ -4,47 +4,41 @@ sidebar_position: 1
 
 # Wymagania systemowe
 
-**CompuTec KSeF** łączy SAP Business One z Krajowym Systemem e-Faktur (KSeF). Działa jako aplikacja w środowisku **CompuTec AppEngine**.
+CompuTec KSeF działa w środowisku CompuTec AppEngine i łączy SAP Business One z Krajowym Systemem e-Faktur (KSeF). Przed instalacją aplikacji sprawdź wersje oprogramowania, wymagania sprzętowe i dostęp do usług. Przygotuj też certyfikat lub token do uwierzytelniania w KSeF.
 
-W tej sekcji opisano wymagania systemowe potrzebne do poprawnego działania CompuTec KSeF.
+## Oprogramowanie i sprzęt
 
-## Wymagania dotyczące oprogramowania
+| Składnik | Wymagania |
+| --- | --- |
+| CompuTec AppEngine | Wymagany jest składnik **CompuTec AppEngine AE Core w wersji 3.0.1.513 lub nowszej**. |
+| SAP Business One | Sprawdź, czy używana wersja CompuTec AppEngine [obsługuje Twoją wersję SAP Business One](/docs/appengine/administrators-guide/requirements). |
+| Baza danych | SAP HANA lub Microsoft SQL Server. |
+| SAP Business One Service Layer | Usługa musi być uruchomiona i dostępna z serwera CompuTec AppEngine. |
+| Przeglądarka internetowa | Aby otworzyć aplikację w CompuTec AppEngine Launchpad, użyj jednej z [obsługiwanych przeglądarek](/docs/appengine/administrators-guide/requirements). |
+| Serwer i stacje robocze | Sprawdź [wymagania sprzętowe CompuTec AppEngine](/docs/appengine/administrators-guide/requirements). |
 
-### SAP Business One
+Zalecamy korzystanie z najnowszej wersji CompuTec AppEngine. [Pobierz pakiet instalacyjny](/docs/appengine/releases/appengine/download) i postępuj zgodnie z [instrukcją instalacji CompuTec AppEngine](/docs/appengine/administrators-guide/configuration-and-administration/installation).
 
-- **Wersja**: wersja SAP Business One obsługiwana przez używaną wersję CompuTec AppEngine. Szczegóły znajdziesz w artykule [**Wymagania CompuTec AppEngine**](/docs/appengine/administrators-guide/requirements).
-- **Baza danych**: SAP HANA lub Microsoft SQL Server.
-- **Service Layer**: SAP Business One Service Layer musi być uruchomiony i dostępny z serwera CompuTec AppEngine. CompuTec KSeF korzysta z niego do tworzenia dokumentów SAP Business One, na przykład dokumentów tymczasowych faktur przychodzących.
+CompuTec KSeF korzysta z usługi **SAP Business One Service Layer** do tworzenia dokumentów w SAP Business One. Na przykład na podstawie faktury pobranej z KSeF aplikacja może utworzyć dokument tymczasowy faktury zakupu.
 
-### CompuTec AppEngine
+## Połączenie z KSeF
 
-- **Wersja**: CompuTec AppEngine z AE Core w wersji 3.0.1.513 lub wyższej. Zalecamy instalację najnowszej wersji. Pobierz oficjalny pakiet z sekcji [**Pobieranie**](/docs/appengine/releases/appengine/download), a następnie postępuj zgodnie z [**instrukcją instalacji CompuTec AppEngine**](/docs/appengine/administrators-guide/configuration-and-administration/installation).
+Upewnij się, że serwer CompuTec AppEngine może nawiązywać połączenia wychodzące przez **HTTPS na porcie 443** z adresem wybranego środowiska KSeF.
 
-### Przeglądarki internetowe
-
-CompuTec KSeF otwiera się w **CompuTec AppEngine Launchpad**. Używaj przeglądarki obsługiwanej przez CompuTec AppEngine. Szczegóły znajdziesz w artykule [**Wymagania CompuTec AppEngine**](/docs/appengine/administrators-guide/requirements).
-
-## Wymagania sprzętowe
-
-Wymagania sprzętowe dla serwera i klientów znajdziesz w artykule [**Wymagania CompuTec AppEngine**](/docs/appengine/administrators-guide/requirements).
-
-## Wymagania sieciowe i bezpieczeństwa
-
-### Wychodzące połączenia sieciowe
-
-Serwer CompuTec AppEngine musi mieć możliwość połączenia przez HTTPS (port 443) z używanym środowiskiem KSeF:
-
-| Środowisko KSeF | Adres |
+| Środowisko KSeF | Adres API |
 | --- | --- |
 | Produkcyjne | `https://api.ksef.mf.gov.pl` |
 | Demo | `https://api-demo.ksef.mf.gov.pl` |
 | Testowe | `https://api-test.ksef.mf.gov.pl` |
 
-### Certyfikaty
+## Uwierzytelnianie i tryb offline
 
-- Certyfikat uwierzytelniający KSeF lub token dostępu KSeF. Zobacz [**Konfiguracja certyfikatów KSeF**](/docs/ksef/administrator-guide/configuration/config-certs).
-- Certyfikat do obsługi trybu offline (jeśli jest wymagany).
+Do uwierzytelniania w KSeF przygotuj **certyfikat uwierzytelniający KSeF** lub **token dostępu KSeF**.
 
-## Następne kroki
+Jeśli firma będzie korzystać z trybu offline, przygotuj również certyfikat do generowania kodów QR w tym trybie.
 
-Aby zainstalować CompuTec KSeF, przejdź do artykułu [**Instalacja Aplikacji CompuTec KSeF**](/docs/ksef/administrator-guide/installation/plugin-installation).
+Szczegółowe instrukcje znajdziesz w artykule [Konfiguracja certyfikatów KSeF](/docs/ksef/administrator-guide/configuration/config-certs).
+
+## Następny krok
+
+Po sprawdzeniu wymagań przejdź do [instalacji aplikacji CompuTec KSeF](/docs/ksef/administrator-guide/installation/plugin-installation).

@@ -4,113 +4,107 @@ sidebar_position: 1
 
 # Wprowadzenie do CompuTec KSeF
 
-**CompuTec KSeF** integruje **SAP Business One** z **Krajowym Systemem e-Faktur (KSeF)**. Umożliwia wysyłanie faktur sprzedaży z SAP Business One do KSeF oraz pobieranie faktur wystawionych na firmę. Zadania w tle w **CompuTec AppEngine** mogą automatyzować te operacje.
+**CompuTec KSeF** łączy SAP Business One z Krajowym Systemem e-Faktur (KSeF). Za pomocą aplikacji możesz wysyłać do KSeF faktury sprzedaży wystawione w SAP Business One. Możesz też pobierać z KSeF faktury wystawione na Twoją firmę i na ich podstawie przygotowywać dokumenty zakupu.
+
+Wysyłkę i pobieranie faktur można zautomatyzować za pomocą zadań w tle w CompuTec AppEngine.
 
 ## Jak przebiega wymiana faktur
 
-### Faktury wychodzące
+### Wysyłanie faktur sprzedaży do KSeF
 
-**SAP Business One > CompuTec KSeF > KSeF**
+W SAP Business One wystawiasz jeden z obsługiwanych dokumentów, na przykład fakturę sprzedaży (A/R), fakturę korygującą lub fakturę zaliczkową A/R. Następnie CompuTec KSeF przetwarza dokument w kilku etapach.
 
-Proces zaczyna się od utworzenia obsługiwanego dokumentu w SAP Business One, na przykład faktury sprzedaży (A/R), korekty lub faktury zaliczkowej A/R.
+1. **Przygotowanie pliku XML.** Aplikacja rozpoznaje dokument przeznaczony do wysyłki, generuje plik XML i sprawdza jego zgodność ze schematem KSeF.
+2. **Wysyłka.** Aplikacja wysyła fakturę zgodnie z harmonogramem. Gdy plik XML jest gotowy, możesz też ręcznie uruchomić wysyłkę.
+3. **Sprawdzenie wyniku.** Aplikacja sprawdza status faktury w KSeF i zapisuje wynik przetwarzania. Gdy KSeF przyjmie fakturę, aplikacja zapisuje nadany jej numer KSeF i udostępnia kod QR do weryfikacji faktury.
 
-1. CompuTec KSeF identyfikuje dokument do przetworzenia.
-2. Generuje plik XML i sprawdza jego zgodność ze schematem KSeF.
-3. Wysyła dokument do KSeF zgodnie z harmonogramem lub po ręcznym uruchomieniu wysyłki.
-4. Sprawdza status dokumentu w KSeF i zapisuje wynik przetwarzania.
-5. Po przyjęciu faktury przez KSeF zapisuje nadany jej numer KSeF i udostępnia kod QR do jej weryfikacji.
+Funkcje związane z wysyłką są również dostępne bezpośrednio w obsługiwanych dokumentach w SAP Business One.
 
-Funkcje związane z wysyłką do KSeF są dostępne również bezpośrednio z obsługiwanych dokumentów w SAP Business One.
+### Pobieranie faktur z KSeF i przygotowywanie dokumentów zakupu
 
-### Faktury przychodzące
+O tym, które faktury aplikacja pobiera z KSeF i jak je przetwarza, decydują ustawienia kategorii. W zależności od tych ustawień CompuTec KSeF może wykonać następujące czynności.
 
-**KSeF > CompuTec KSeF > SAP Business One**
-
-W zależności od ustawień kategorii CompuTec KSeF może wykonać następujące czynności:
-
-1. Pobrać fakturę z KSeF.
-2. Zidentyfikować kontrahenta na podstawie danych faktury w SAP Business One.
-3. Ustalić typ i podtyp dokumentu zakupu.
-4. Dopasować pozycje faktury do towarów w SAP Business One.
-5. Dopasować fakturę do istniejących dokumentów bazowych.
-6. Utworzyć dokument tymczasowy faktury zakupu w SAP Business One.
-7. Monitorować przetwarzanie do momentu utworzenia docelowego dokumentu zakupu w SAP Business One.
+1. **Pobranie faktury.** Aplikacja pobiera z KSeF fakturę, która spełnia kryteria określone w kategorii.
+2. **Rozpoznanie kontrahenta i rodzaju dokumentu.** Na podstawie danych z faktury aplikacja wyszukuje kontrahenta w SAP Business One oraz ustala typ i podtyp dokumentu zakupu.
+3. **Dopasowanie danych.** Aplikacja dopasowuje pozycje faktury do towarów w SAP Business One, a fakturę do istniejących dokumentów bazowych.
+4. **Przygotowanie dokumentu zakupu.** Aplikacja tworzy w SAP Business One dokument tymczasowy faktury zakupu. Następnie monitoruje przetwarzanie faktury do czasu utworzenia docelowego dokumentu zakupu.
 
 ## Praca z fakturami w CompuTec AppEngine Launchpad
 
-Otwórz aplikację **CompuTec KSeF** w **CompuTec AppEngine Launchpad**. Dostępne widoki i operacje zależą od konfiguracji firmy oraz Twoich uprawnień w SAP Business One.
+W **CompuTec AppEngine Launchpad** otwórz aplikację **CompuTec KSeF**. Konfiguracja firmy i Twoje uprawnienia w SAP Business One określają, które widoki i funkcje są dla Ciebie dostępne.
 
-![alt text](media/launch1.png)
+![Aplikacja CompuTec KSeF w CompuTec AppEngine Launchpad](media/launch1.png)
 
-### Faktury Wyjściowe
+### Jak sprawdzić, czy KSeF przyjął fakturę?
 
-W widoku **Faktury Wyjściowe** możesz sprawdzić, czy plik XML jest gotowy i jaki status ma faktura w KSeF. W szczegółach faktury znajdziesz status integracji, daty przetwarzania, numer KSeF, kod QR do weryfikacji, dane i wizualizację faktury, plik XML oraz historię sesji wysyłkowych. Z tego widoku możesz też ręcznie wysłać fakturę, gdy jest gotowa do wysyłki.
+W widoku **Faktury Wyjściowe** sprawdzisz, czy plik XML jest gotowy do wysyłki i jaki status ma faktura w KSeF. Z tego widoku możesz też ręcznie wysłać przygotowaną fakturę.
 
-![alt text](media/lanuch2wyj.png)
+Otwórz szczegóły faktury, aby sprawdzić status integracji, daty przetwarzania i historię sesji wysyłkowych. Możesz również wyświetlić dane i wizualizację faktury oraz plik XML.
 
-### Faktury Wejściowe
+Po przyjęciu faktury przez KSeF w jej szczegółach znajdziesz numer KSeF. Dostępność kodów QR i zakres wyświetlanych informacji zależą od trybu przetwarzania faktury.
 
-W widoku **Faktury Wejściowe** możesz przeglądać faktury pobrane z KSeF, sprawdzać etap ich przetwarzania i kontynuować tworzenie dokumentów zakupu w SAP Business One.
+![Widok Faktury Wyjściowe ze statusem przetwarzania faktur sprzedaży](media/lanuch2wyj.png)
 
-![alt text](media/lanuch3wej.png)
+### Gdzie znaleźć faktury pobrane z KSeF?
 
-### Sesje
+W widoku **Faktury Wejściowe** znajdziesz faktury wystawione na Twoją firmę i pobrane z KSeF. Dla każdej faktury możesz sprawdzić etap przetwarzania i kontynuować przygotowywanie dokumentu zakupu w SAP Business One.
 
-Sesja wysyłkowa obejmuje jedną lub więcej faktur przekazanych do KSeF w ramach tej samej wysyłki. W widoku **Sesje** możesz sprawdzić status i wynik wysyłki oraz listę faktur w każdej sesji.
+![Widok Faktury Wejściowe z listą faktur pobranych z KSeF](media/lanuch3wej.png)
 
-![alt text](media/lanuch4ses.png)
+### Jak sprawdzić wynik całej wysyłki?
 
-### Kategorie
+Sesja wysyłkowa obejmuje jedną lub więcej faktur przekazanych do KSeF w ramach tej samej wysyłki.
 
-W widoku **Kategorie** administrator lub konsultant określa, które faktury przychodzące CompuTec KSeF ma pobierać i jak ma je przetwarzać. Ustawienia kategorii obejmują filtry pobierania, reguły dopasowania kontrahentów i dokumentów bazowych, ustalanie typu dokumentu i towarów, mapowanie pól oraz tworzenie dokumentów tymczasowych.
+W widoku **Sesje** sprawdzisz status i wynik wysyłki. Wybierz sesję, aby zobaczyć listę objętych nią faktur.
 
-![alt text](media/lanuch5.png)
+![Widok Sesje z informacjami o wysyłkach faktur do KSeF](media/lanuch4ses.png)
 
-## Konfiguracja CompuTec KSeF
+### Gdzie ustawić reguły przetwarzania faktur przychodzących?
 
-Przed rozpoczęciem pracy administrator lub konsultant przygotowuje integrację dla odpowiedniej firmy w SAP Business One. 
+W widoku **Kategorie** administrator lub konsultant określa, które faktury aplikacja ma pobierać z KSeF. Dla każdej kategorii może też określić, jak aplikacja ma przetwarzać pobrane faktury.
 
-Typowa konfiguracja obejmuje:
+- **Kontrahenci i towary** – jak wyszukiwać kontrahentów i dopasowywać pozycje faktury do towarów w SAP Business One.
+- **Dokumenty zakupu** – jak ustalać typ i podtyp dokumentu oraz dopasowywać fakturę do dokumentów bazowych.
+- **Pola dokumentu** – do których pól w SAP Business One przenosić dane z faktury.
+- **Dokumenty tymczasowe** – kiedy tworzyć dokument tymczasowy faktury zakupu.
 
-1. Zainstalowanie CompuTec KSeF.
-2. Przygotowanie certyfikatów wymaganych przez wybrane funkcje.
-3. Skonfigurowanie ustawień CompuTec KSeF Core w **CompuTec AppEngine Administration Panel**.
-4. Skonfigurowanie zadań w tle w **CompuTec AppEngine Administration Panel**.
-5. Utworzenie kategorii, jeśli firma będzie przetwarzać faktury przychodzące.
-6. Przypisanie użytkownikom odpowiednich uprawnień w SAP Business One.
+![Widok Kategorie z ustawieniami przetwarzania faktur przychodzących](media/lanuch5.png)
 
-### CompuTec KSeF Core
+## Konfiguracja integracji dla firmy
 
-W **CompuTec KSeF Core** administrator wybiera środowisko KSeF, metodę uwierzytelniania i schemat KSeF. Konfiguruje też generowanie i przechowywanie plików XML, certyfikaty oraz pobieranie faktur przychodzących.
+Przed rozpoczęciem pracy administrator lub konsultant konfiguruje integrację dla wybranej firmy w SAP Business One.
+
+1. [Zainstaluj aplikację CompuTec KSeF](administrator-guide/installation/plugin-installation).
+2. Przygotuj certyfikaty wymagane przez funkcje, z których będzie korzystać firma.
+3. W **Panelu administracyjnym CompuTec AppEngine** skonfiguruj **CompuTec KSeF Core**.
+4. W tym samym panelu skonfiguruj zadania w tle dla operacji, które chcesz zautomatyzować.
+5. Jeśli firma będzie pobierać faktury z KSeF, utwórz kategorie w aplikacji **CompuTec KSeF**.
+6. Nadaj użytkownikom odpowiednie uprawnienia w SAP Business One.
+
+### Ustawienia CompuTec KSeF Core
+
+W **CompuTec KSeF Core** wybierz środowisko KSeF, metodę uwierzytelniania i schemat KSeF. Określ też, jak aplikacja ma generować i przechowywać pliki XML. W tym miejscu skonfigurujesz również certyfikaty i pobieranie faktur przychodzących.
 
 ### Uwierzytelnianie i tryb offline
 
-CompuTec KSeF obsługuje uwierzytelnianie za pomocą certyfikatu lub tokenu dostępu. Certyfikaty można skonfigurować za pomocą obsługiwanych dostawców, w tym magazynu certyfikatów systemu Windows.
+Do uwierzytelniania w KSeF możesz użyć certyfikatu lub tokenu dostępu. Jeśli wybierzesz certyfikat, wskaż jednego z obsługiwanych dostawców certyfikatów, na przykład magazyn certyfikatów systemu Windows.
 
-Jeśli firma korzysta z trybu offline, administrator konfiguruje certyfikat używany do generowania kodów QR w tym trybie. Certyfikat offline i certyfikat uwierzytelniający można skonfigurować osobno. Kody QR i informacje dostępne w szczegółach faktury zależą od trybu jej przetwarzania.
+Jeśli firma korzysta z trybu offline, skonfiguruj certyfikat do generowania kodów QR w tym trybie. Możesz go skonfigurować niezależnie od certyfikatu do uwierzytelniania.
 
 ### Zadania w tle
 
-Zadania w tle w CompuTec AppEngine mogą:
+W CompuTec AppEngine możesz zautomatyzować wybrane etapy obsługi faktur.
 
-- Generować pliki XML po utworzeniu odpowiednich dokumentów w SAP Business One.
-- Wysyłać faktury do KSeF zgodnie z harmonogramem.
-- Wznawiać przerwane sesje wysyłkowe i ponawiać nieudane wysyłki.
-- Pobierać faktury przychodzące zgodnie z harmonogramem.
-- Monitorować przetwarzanie faktur przychodzących i powiązanych dokumentów w SAP Business One.
-
-Wybrane operacje, takie jak wysyłka gotowej faktury, można również uruchomić ręcznie.
+| Obszar | Co mogą robić zadania w tle |
+| --- | --- |
+| Przygotowanie faktur | Generować pliki XML po utworzeniu obsługiwanych dokumentów w SAP Business One. |
+| Wysyłka do KSeF | Wysyłać faktury zgodnie z harmonogramem, wznawiać przerwane sesje i ponawiać nieudane wysyłki. |
+| Pobieranie z KSeF | Pobierać faktury przychodzące zgodnie z harmonogramem. |
+| Monitorowanie dokumentów zakupu | Śledzić przetwarzanie faktur przychodzących i powiązanych z nimi dokumentów w SAP Business One. |
 
 ## Następne kroki
 
-### Przewodnik administratora
+- **Jeśli konfigurujesz integrację**, przejdź do instrukcji [Konfiguracja CompuTec KSeF](/pl/docs/ksef/administrator-guide/configuration/).
+- **Jeśli chcesz wysłać fakturę sprzedaży**, przejdź do instrukcji [Wysyłanie faktur wychodzących do KSeF](user-guide/outgoing-invoices/send-outgoing-inv).
 
-Aby zainstalować aplikację, skorzystaj z [**Przewodnika instalacji CompuTec KSeF**](administrator-guide/installation/plugin-installation)
-
-Aby przygotować integrację, przejdź do [**Konfiguracji CompuTec KSeF**](/pl/docs/ksef/administrator-guide/configuration/).
-
-### Przewodnik użytkownika
-
-W **Przewodniku użytkownika** znajdziesz instrukcje wysyłania faktur, pracy z fakturami przychodzącymi, sprawdzania wyników wysyłki, weryfikowania faktur za pomocą kodów QR oraz rozwiązywania problemów z przetwarzaniem.
-
-Jeśli chcesz wysłać fakturę sprzedaży, przejdź do instrukcji [**Wysyłanie faktur wychodzących do KSeF**](user-guide/outgoing-invoices/send-outgoing-inv).
+W **Przewodniku użytkownika** znajdziesz też instrukcje dotyczące obsługi faktur przychodzących, sprawdzania wyników wysyłki, weryfikacji faktur za pomocą kodów QR i rozwiązywania problemów z przetwarzaniem.
