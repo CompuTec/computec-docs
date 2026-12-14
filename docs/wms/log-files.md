@@ -11,6 +11,7 @@ You can use the sections below to:
 - find **CompuTec WMS** log file locations
 - collect server, client, and **Service Manager** logs
 - enable additional query logging
+- log barcode scanning details
 - use **Microsoft Event Viewer**
 - enable advanced telemetry and diagnostics for deeper troubleshooting
 
@@ -105,6 +106,57 @@ To log additional execution details by CompuTec WMS, follow these steps:
 5. The generated query log file will be created here: ``C:\ProgamData\CompuTec\CompuTec WMS\Server\Logs\queries``. Upload this file when requested by CompuTec Support.
 
             ![Log Files](./media/log-files/logs-06.png)
+
+### Log Barcode Scanning Details
+
+Use this logging when scanning a barcode in **CompuTec WMS** gives an unexpected result, for example the warning "Invalid barcode", and you need to see how the **WMS Server** decoded the barcode. CompuTec Support can ask you to enable it and send the log file. This logging is available in **CompuTec WMS 3.0**.
+
+:::info[Note]
+
+Before you begin, make sure that:
+
+- You have administrator access to the **WMS Server** machine.
+- You know which barcode and which transaction cause the issue, so you can reproduce it.
+
+:::
+
+To enable barcode logging, follow these steps:
+
+1. On the **WMS Server** machine, go to `C:\Program Files\CompuTec\WMS Server`.
+2. Create a backup copy of `NLog.config`.
+3. Open `NLog.config` in a text editor running as Administrator.
+4. In the `<targets>` section, add a target for the barcode log file:
+
+   ```xml
+   <target xsi:type="File" name="barcode" fileName="${specialfolder:folder=CommonApplicationData}\CompuTec\CompuTec WMS\Server\Logs\Barcode ${shortdate}.log" layout="${longdate} ${uppercase:${level}} ${message} ${exception:format=ToString,StackTrace}" keepFileOpen="true" />
+   ```
+
+5. In the `<rules>` section, add the logger:
+
+   ```xml
+   <logger name="BarcodeDecoder" minlevel="Trace" writeTo="barcode" />
+   ```
+
+6. Save the file.
+7. If the change is not picked up, restart the **WMS Server** service.
+8. Reproduce the issue: scan the same barcode in the same transaction.
+9. Done! The log is written to `C:\ProgramData\CompuTec\CompuTec WMS\Server\Logs\Barcode <date>.log`. Send this file to CompuTec Support.
+
+:::note[Info]
+
+You can choose another file name or folder in the `fileName` attribute of the target. To write the barcode details into the standard server log instead of a separate file, use an existing target, for example `writeTo="f"`.
+
+:::
+
+#### Disable barcode logging
+
+After the tests, remove the two added lines from `NLog.config` or restore the backup copy of `NLog.config`.
+
+:::warning[Important]
+
+`Trace` logging writes a lot of data. Don't leave barcode logging enabled after the tests.
+
+:::
 
 ### Microsoft Event Viewer Logs
 
