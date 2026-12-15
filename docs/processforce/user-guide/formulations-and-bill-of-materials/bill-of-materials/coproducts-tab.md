@@ -6,14 +6,9 @@ sidebar_position: 4
 
 In the Bill of Materials (BoM) module, the CoProducts tab plays a crucial role in managing the additional components produced alongside the parent product. This tab allows users to accurately define, track, and allocate CoProducts within the production process.
 
----
-To access CoProducts tab, navigate to:
+To access CoProducts tab, navigate to: **Production** > **Bill of Materials** > **Bill of Material** > **Co-Products**
 
-:::note
-    Production → Bill of Materials → Bill of Material → CoProducts Tab
-:::
-
-![CoProducts tab](./media/bom-coproducts/bill-of-materials-coproducts.webp)
+![CoProducts tab](media/bom-coproducts/bill-of-materials.png)
 
 This form allows the user to perform the following:
 
@@ -24,7 +19,5 @@ This form allows the user to perform the following:
 - View the result, a calculated value based on the parent-child relationship using a predefined [Formula](../formula.md).
 - Select between using the default formula (from General Settings/ProcessForce Tab) or change the expression format to calculate the Coproduct quantity (result). See [Formula](../formula.md) for additional information.
 - Enter the UoM, which is pre-defined in the Item Master Data → Inventory Data Tab.
-- Enter the Issue Type as Backflush or Manual. The default value defined within the Item Master Data/General Tab.
+- Enter the Issue Type as Backflush or Manual. The default value defined within the Item Master Data/General Tab. You can also select **Receipt Backflush** to calculate the received quantity from the current production receipt only. [Read more](/docs/processforce/user-guide/manufacturing/receipt-backflush)
 - Enter the Project code to categorize CoProducts for reporting and analytical purposes.
-
----

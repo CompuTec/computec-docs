@@ -95,6 +95,12 @@ The same configuration is available on the **Manufacturing Order** > **Items** t
 
 ![alt text](media/backflushing/backflush3.png)
 
+:::note[Info]
+
+On **Bill of Materials** and **Manufacturing Order** lines, you can also select **Fixed Backflush** or **Receipt Backflush**. **Receipt Backflush** calculates the quantity from the current production receipt only, without catching up on earlier receipts. For details, read [**Receipt Backflush**](/docs/processforce/user-guide/manufacturing/receipt-backflush).
+
+:::
+
 ## Accept Lower Quantity
 
 The **Accept Lower Quantity** option allows production to continue even when there is not enough inventory to fully backflush all required components.
@@ -108,6 +114,12 @@ When this option is enabled:
 - During the next backflush, the residual quantity is issued automatically when sufficient inventory becomes available.
 
 This helps keep production moving while ensuring that missing material is issued later.
+
+:::info[Note]
+
+For lines with **Receipt Backflush**, **Residual Quantity** is not used or updated. The missing quantity is not issued with later receipts. [Read more](/docs/processforce/user-guide/manufacturing/receipt-backflush#accept-lower-quantity-and-residual-quantity)
+
+:::
 
 ## Result
 

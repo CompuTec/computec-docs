@@ -6,15 +6,9 @@ sidebar_position: 5
 
 In the Bill of Materials (BoM) module, the Scrap tab is essential for managing materials that result from the production process but are not part of the intended finished product. This tab allows users to define, track, and categorize scrap, ensuring accurate inventory control and production analysis.
 
----
+To access **Scrap** tab, navigate to: **Production** > **Bill of Materials** > **Bill of Materials** > **Scrap**.
 
-To access Scrap tab, navigate to:
-
-:::note Path
-    Production → Bill of Materials → Bill of Materials → Scrap Tab
-:::
-
-![Scrap Tab](./media/bom-scrap/bill-of-materials-scrap.webp)
+![Scrap Tab](media/bom-scrap/bill-of-materials-scrap.png)
 
 The Scrap tab enables users to:
 
@@ -30,9 +24,7 @@ The Scrap tab enables users to:
   - Both types of scrap create inventory transactions.
   - ByProducts can be reused in future production processes or sold to customers.
   - Scrap cannot be reused.
-- Define the Issue Type as either Backflush or Manual, based on the default settings in Item Master Data → General Tab.
+- Define the Issue Type as either Backflush or Manual, based on the default settings in Item Master Data → General Tab. You can also select **Receipt Backflush** to calculate the received quantity from the current production receipt only. [Read more](/docs/processforce/user-guide/manufacturing/receipt-backflush)
 - Enter the Project code for reporting and analysis purposes.
 - Set a Distribution Rule to allocate scrap costs appropriately.
 - Add remarks to specify details about the scrap.
-
----
