@@ -138,9 +138,15 @@ To configure a new full-screen success message, follow these steps:
 
 3. Click **Save**.
 
-After a document is created successfully, the full-screen confirmation displays the document type and document number.
+The new messages use a different design for success and for errors, so you can see the result of a transaction at a glance:
 
-![Full-screen success confirmation showing the document type and number](../media/start-and-config-wms-client/wms-options2.png)
+- **Posted** – A green screen with a check mark icon. The message shows the document type and number, for example **Stock Transfer 2643**, and a short summary, for example **1 SU moved**. The message closes automatically after the time set in **Visible** for (seconds). To close it earlier, tap or click anywhere on the screen.
+
+    ![Full-screen Posted message on a green background showing Stock Transfer 2643 and 1 SU moved](media/wms-options-success-message.png)
+
+- **Error** – A red screen with a cross icon. The message shows why the document was not created, for example **Posting period locked; specify an alternative date**. The message stays on the screen until you click **OK**.
+
+    ![Full-screen Error message on a red background showing that the posting period is locked](media/wms-options-error-message.png)
 
 The message closes automatically after the configured time. To close it earlier, tap or click anywhere on the screen.
 
