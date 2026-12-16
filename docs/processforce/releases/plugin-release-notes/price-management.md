@@ -6,6 +6,18 @@ sidebar_position: 15
 
 Below are the release notes for CompuTec Price Management Plugin, highlighting new features, improvements, and bug fixes in this release.
 
+## CompuTec Price Management 3.2612.1
+
+**Release Date: 15 December 2026**
+
+**Requirements**: CompuTec AppEngine 3.2611.5 or later
+
+| Issue Type | Component | Release Note |
+| --- | --- | --- |
+| Added | Update Price Lists | **You can now start a price update on demand with the new Run now action** on the **Update Price Lists** toolbar. **Run now** is available only when there are prices to update. If an update is already running, you can queue another run to start after it. |
+| Added | Price List Cleanup | **The cleanup job now also removes orphaned price list positions** – positions that no longer belong to a price list. **Important:** The cleanup job now deletes nothing until you enable the **Delete enabled** setting. If you use the cleanup job, enable this setting after the update. |
+| Fixed | Update Price Lists | When you reopen a price list, its positions now show the current data. |
+
 ## CompuTec Price Management 3.2610.1
 
 **Release Date: 20 October 2026**
