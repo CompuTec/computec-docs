@@ -4,6 +4,20 @@ sidebar_position: 1
 
 # Release Notes
 
+## CompuTec AppEngine 3.2612.3
+
+**Release Date: 15 December 2026**
+
+| Issue Type | Component | Release Note |
+| --- | --- | --- |
+| Improved | ProcessForce – Formulas | **CompuTec AppEngine now supports more of the formula syntax used in CompuTec ProcessForce 10.0**, so fewer formulas need to be rewritten when you upgrade from CompuTec ProcessForce 10.0 to 3.x. |
+| Fixed | API / OData | **CompuTec AppEngine no longer crashes when you try to delete an object that cannot be deleted**, such as a Manufacturing Order deleted through the REST API or OData. CompuTec AppEngine now rejects the request and keeps running. |
+| Fixed | PDC – Downtime | You can now add downtime in CompuTec PDC without an error when multiple numbering series are defined for documents. |
+| Fixed | ProcessForce – Bill of Materials | When you paste a new line into a Bill of Materials, CompuTec ProcessForce now finds the warehouse correctly. You no longer need to restart SAP Business One. |
+| Fixed | Analytics – Variants | **Enabling permissions for an Analytics variant no longer overwrites the variant owner's existing permission.** CompuTec AppEngine also saves the permission correctly when you add a new variant. |
+| Fixed | ProcessForce – Forms | When a CompuTec ProcessForce form is opened from another document (for example, a Manufacturing Order opened from a Sales Order), third-party plugins can now react to the loaded document. |
+| Fixed | Developer Tools – Translations | The `ct weblate` tool now handles repeated message IDs in plugin translation files. |
+
 ## CompuTec AppEngine 3.2611.6
 
 **Release Date: 23 November 2026**
