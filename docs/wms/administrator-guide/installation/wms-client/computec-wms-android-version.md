@@ -59,25 +59,59 @@ To modify the version number, go to the CompuTec WMS client information section.
 
 ![General Tab](./media/general-tab-info.webp) ![Version](./media/about-ct-client-1.webp) ![Save](./media/about-ct-client-2.webp)
 
-## Connection Testing
+## Connection testing
 
-The Android version of the CompuTec WMS client includes tools to test the connection and its quality to the server. These tools can be found in the General tab, under the Connection Test button.
+The **Connection test** screen in the CompuTec WMS client checks whether the device can reach the CompuTec WMS Server and how good the connection is. Run it after you configure the server address, or when the client is slow or cannot connect.
 
-![Connection Button](./media/connection-button.webp)
+The **Connection test** screen has three tests:
 
-Here, you can use one of three tests:
+| Test | What it checks | Result |
+| --- | --- | --- |
+| **Server** | Whether the CompuTec WMS Server API responds | **OK** when the server responds |
+| **Ping** | How long the server takes to respond to the device | Average response time in milliseconds. Below it: packets sent, received, and lost, and the minimum, average, and maximum response time. |
+| **Download** | How fast the device downloads data from the server | Download speed in MB/s. Below it: the amount of data downloaded and the time it took. |
 
-- **Server**: Select this option and click Test to check the connection to the CompuTec WMS server. You will receive a message indicating whether the connection attempt was successful.
+### Run a connection test
 
-    ![Test Server](./media/test-server.webp)
+1. On the main screen, tap the **Settings** icon (gear).
 
-- **Ping**: Choose this option and click Test to measure the latency of the connection. A message will display the latency value. Click Stop to end the test.
+    ![The CompuTec WMS main screen with the Settings gear icon highlighted in the top toolbar](./media/01-wms-settings-icon.webp)
 
-    ![Enabled](./media/test-ping.webp)
+2. On the **Settings** screen, tap **Connection test**.
 
-- **Download**: Select this option and click Start to test the download speed. You will receive an approximate download speed message. The test will automatically stop after a short period, or you can click Stop to end the test.
+    ![The Settings screen with the Connection test tile highlighted among the configuration sections](./media/02-wms-settings-connection-test.webp)
 
-    ![Download Test](./media/test-download.webp)
+3. In the **Details** section, check that **Server** shows the address of your CompuTec WMS Server. The section also shows the **Network** type and the **Device** name.
+
+4. Run the tests:
+
+    - To run all three tests, tap **Run all tests**.
+    - To run one test, tap the play button next to **Server**, **Ping**, or **Download**.
+
+    ![The Connection test screen before a test, showing Test not run yet and the Server, Ping, and Download tests](./media/03-wms-connection-test-not-run.webp)
+
+5. Review the results. The summary at the top of the screen shows the overall status, the time of the last test, and how many tests passed – for example, **Connection works** and **3/3 OK**. Each test shows its own result next to its name.
+
+    ![The Connection test screen after all tests, showing Connection works, 3/3 OK, a Ping under 1 ms, and a 149.7 MB/s download](./media/04-wms-connection-test-results.webp)
+
+To repeat all tests, tap **Run all tests again**.
+
+### If a test fails
+
+When a test fails, the summary at the top of the screen shows **Connection problem**, followed by the name of the failed test and the error message. The failed test shows **Error** and the same error message.
+
+If the **Server** test fails, the **Download** test doesn't run. It shows **Skipped — the server is not responding**.
+
+![The Connection test screen after a failed run, showing Connection problem, a Server error, and the Download test skipped](./media/05-wms-connection-test-error.webp)
+
+To find the cause:
+
+- **Ping works, but Server fails**: the device can reach the server computer, but the CompuTec WMS Server doesn't respond. Check that the CompuTec WMS Server is running and that the address and port in **Details** > **Server** are correct.
+- **Ping and Server both fail**: the device can't reach the server computer. Check the network connection of the device and the server address.
+
+After you fix the problem, tap **Run all tests again**.
+
+<!-- TODO: verify – where the reader corrects the server address (for example, Settings > General), and link to that section. -->
 
 ## Log Files
 
