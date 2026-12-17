@@ -6,6 +6,41 @@ sidebar_position: 3
 
 Here you can find the release notes for **CompuTec ProcessForce Plugin**, highlighting new features, improvements, and bug fixes.
 
+## CompuTec ProcessForce 3.2612.3
+
+**Release Date: 17 December 2026**
+
+**Requirements**: CompuTec AppEngine 3.2610.3 or later
+
+| Issue Type | Component | Release Note |
+| --- | --- | --- |
+| Added | Plant Maintenance – Downtime Reasons | **You can now mark downtime reasons as service reasons** by selecting a **PM Problem Code** (a Closing Code of type Problem). Downtime reasons without a **PM Problem Code** continue to work as before. |
+| Added | Plant Maintenance – Breakdown Maintenance Orders | **You can now create Breakdown Maintenance Orders directly from downtimes.** When you save a downtime with a service reason for a resource that has a Maintainable Item, CompuTec ProcessForce automatically creates a Breakdown Maintenance Order. This works in SAP Business One, CompuTec PDC, the CompuTec ProcessForce API, and OData. You can also create an order manually by right-clicking the downtime form and selecting **Create Maintenance Order** in the context menu. |
+| Added | Plant Maintenance – Tracking and Reporting | Each Maintenance Order shows the downtime it was created for, and the downtime form lists all linked Maintenance Orders. A new reporting view shows service downtimes and their associated Maintenance Orders, including downtimes for which an expected order was not created. <!-- TODO: verify the name of the new reporting view and where users find it --> |
+| Improved | Manufacturing Order Costs | Two new authorizations let you hide costs from users who should not view them. They cover item, coproduct, and scrap costs on Manufacturing Orders, and costs in **Batch Master Data**. **Important:** After the update, users without these authorizations can no longer view costs. Grant the authorizations to everyone who needs to work with costs. |
+| Improved | Manufacturing Orders | When you add a Manufacturing Order, you can select the product by item description as well as by item code. |
+| Improved | PDC – Resource Attachments | CompuTec PDC can now display attachments from resources. You can configure this in **PDC Settings**. <!-- TODO: verify the names of the new options in PDC Settings --> |
+| Improved | Formulas | Fewer Bill of Materials and Manufacturing Order formulas need to be rewritten when you upgrade from CompuTec ProcessForce 10.0 to 3.x. CompuTec ProcessForce now supports more of the 10.0 formula syntax. Batch formulas also recognize `U_Result` regardless of capitalization. **Important:** The formula changes require CompuTec AppEngine 3.2612.3 or later. |
+| Improved | Planning Panel | You can now search for orders in the planning panel using additional columns, including paints, varnishes, and tools such as dies and punches. |
+| Improved | Translations | Removed duplicate translations from forms, lists, and the mobile interface and corrected message texts. |
+| Fixed | MRP – Recommendations | **MRP now calculates recommended purchase quantities more accurately.** It no longer adds quantities from earlier demands to subsequent demands. It also respects the minimum order quantity and excludes demand already covered by an existing Purchase Order. Remaining warehouse stock is allocated to a demand only once and deducted from the recommended purchase quantity. |
+| Fixed | MRP – Item Revisions | An item revision with an unsuitable status, such as Obsolete, no longer prevents MRP from generating recommendations for other items. The log now identifies the affected revision. |
+| Fixed | MRP 2.5 – Results | MRP 2.5 results now display the correct supply quantity. |
+| Fixed | Multi-Level Manufacturing Orders | Manufacturing Orders that MRP 2.5 creates for multi-level products are now linked to their parent and child orders at every level. The **Scheduling Board** shows existing child orders created by MRP 2.5, no longer proposes child orders for closed parent orders, and keeps child order dates when you change the scheduling direction. |
+| Fixed | Pick Orders and Pick Receipts | **Finishing or closing a Manufacturing Order no longer removes issued items from its open Pick Orders and Pick Receipts.** The upgrade automatically restores previously removed items. |
+| Fixed | Manufacturing Orders | You can change a Manufacturing Order status to **Finished** without the `Sequence contains no elements` error. |
+| Fixed | Manufacturing Order Dates | Changing the Manufacturing Order **Start Date** no longer changes the corresponding SAP Production Order **Due Date**. |
+| Fixed | Closing Periods | Documents created from Manufacturing Orders now respect closing-period posting authorizations. Users without the required authorization can no longer post these documents in a closing period. |
+| Fixed | API and OData | Through the CompuTec ProcessForce API and OData, you can no longer set an automatic **Issue Type** for batch-managed or serial-managed coproducts and scrap. |
+| Fixed | Batch Templates on SAP HANA | **Batch Template** now shows the current counter values, even after other users have generated batches. |
+| Fixed | QC Tests and Complaints | Linking batches to an open QC Test now updates their status, so a batch under inspection is set to **Not Accessible**. **NCMR**, **Batch Details**, and **Batch Traceability** show and open the correct Complaint for a QC Test. New Complaints get the **Created** status by default, and dates are filled in when the status changes. QC Tests created manually from a Complaint are no longer marked **Auto Create**. |
+| Fixed | Resource Costing | Resource Costing no longer keeps duplicate cost lines for the same time type, which caused roll-up errors. To remove existing duplicates, run **Restore Resource Costing**. |
+| Fixed | Bill of Materials – Printing | You can print Bill of Materials layouts through the SAP API Gateway, including from the SAP Business One Web Client and CompuTec AppEngine. |
+| Fixed | Bill of Materials | When you add items to a Bill of Materials, CompuTec ProcessForce recognizes recently created warehouses. You no longer need to restart SAP Business One. **Important:** This fix requires CompuTec AppEngine 3.2612.3 or later. <!-- Edited after developer review: not reviewed by developers; the fix is in AE Core, so added the CompuTec AppEngine 3.2612.3 requirement --> |
+| Fixed | Gantt Chart | Closing the Gantt chart before it finishes loading no longer causes errors or restarts the CompuTec ProcessForce plugin. |
+| Fixed | Quantity Time Booking | **Find** now works with the **Enter** key and loads data when you enter a Manufacturing Order number. |
+| Fixed | Search Lists | The **Scrap Reasons**, **Rework Reasons**, and **Downtime Reasons** search lists now show the reason code. The titles of the **Scrap Reasons** and **Rework Reasons** lists are now translated correctly. |
+
 ## CompuTec ProcessForce 3.2612.1
 
 **Release Date: 3 December 2026**
