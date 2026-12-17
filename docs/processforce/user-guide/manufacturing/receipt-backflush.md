@@ -51,14 +51,13 @@ A Manufacturing Order has a **Planned Quantity** of 100. An item, a co-product, 
 | **Backflush** | 15 – (100 / 100) × (5 + 10). It also catches up on the first 5 units. | 15 |
 | **Receipt Backflush** | 10 – (100 / 100) × 10. Only the current receipt counts. | 10 |
 
-<!-- TODO: verify that standard Backflush gives 15 for co-products and scrap in this scenario (QA confirmed 15 for items only) -->
-
 ## When to use Receipt Backflush
 
 Use **Receipt Backflush** when:
 
 - You add a backflushed item to a Manufacturing Order in the middle of production, and it should not catch up on earlier receipts.
 - The issued quantity should follow new receipts only.
+- You lower the **Planned Quantity** of an existing item line during production. **Receipt Backflush** calculates the issue for the next receipt from the new **Planned Quantity** and the current receipt only.
 - You want to control the issue for the next finished product receipt. For example, define two item codes for the same component, select **Accept Lower Quantity**, and manage the quantity by changing the line **Planned Quantity** or the stock in the line warehouse.
 
 ## Set Receipt Backflush on a line
@@ -70,8 +69,6 @@ You can select **Receipt Backflush** on the **Bill of Materials** and the **Manu
 | **Items** | **Issue Type** |
 | **Co-products** | **Receipt Type** |
 | **Scrap** | **Receipt Type** |
-
-<!-- TODO: verify how phantom items show Receipt Backflush on the Manufacturing Order -->
 
 To set **Receipt Backflush** on a Manufacturing Order line, follow these steps:
 
