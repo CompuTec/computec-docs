@@ -216,8 +216,8 @@ To add CompuTec MCP Server to the configuration file, follow these steps:
    ![JSON Configuration section on the MCP tab with Claude Desktop selected and the Copy to Clipboard button](./media/mcp-admin-json-configuration-claude-desktop.png)
 
 6. Add the copied text to `claude_desktop_config.json`. The copied text doesn't contain the `"mcpServers"` section, so add it if the file doesn't have one:
-   - **The file is empty** – Type `{ "mcpServers": `, paste the text, and then type `}`.
-   - **The file contains other settings, but no `"mcpServers"` section** – Go to the last closing brace `}` at the end of the file. Before it, type a comma after the last setting, then type `"mcpServers": `, and then paste the text.
+   - **The file is empty** – Type `{ "mcpServers":`, paste the text, and then type `}`.
+   - **The file contains other settings, but no `"mcpServers"` section** – Go to the last closing brace `}` at the end of the file. Before it, type a comma after the last setting, then type `"mcpServers":`, and then paste the text.
    - **The file already contains a `"mcpServers"` section** – Paste the text inside this section without the first `{` and the last `}` of the copied text. Separate it from the other servers with a comma.
 7. Save the file.
 8. Close Claude Desktop completely. Closing the window is not enough, because the application stays in the system tray. Right-click the Claude icon in the system tray, and then select **Quit**.

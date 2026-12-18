@@ -33,18 +33,18 @@ The context menu has these options:
 | **Duplicate** | Creates a copy of the Manufacturing Order. |
 | **New Activity** | Creates an SAP Business One activity linked to the Manufacturing Order. See [Document and activity options](#document-and-activity-options). |
 | **Related Activities** | Shows the activities linked to the Manufacturing Order. See [Document and activity options](#document-and-activity-options). |
-| **Recalculate Lead Time** | TODO: verify description. See [Planning options](#planning-options). |
+| **Recalculate Lead Time** | Recalculates the planned start and end dates of the Manufacturing Order. See [Planning options](#planning-options). <!-- TODO: verify this description with developers. --> |
 | **Issues and Receipts** | Opens a submenu to issue components, receive products, and transfer materials. See [Issues and Receipts](#issues-and-receipts). |
 | **Recording Time** | Opens a submenu to record and review time. See [Recording Time](#recording-time). |
 | **Quality Control** | Opens a submenu to create and open Quality Control Tests. See [Quality Control](#quality-control). |
 | **Subcontracting** | Opens a submenu to create service purchase documents and review subcontracting. See [Subcontracting](#subcontracting). |
 | **Reports** | Opens a submenu with material availability reports. See [Reports](#reports). |
 | **Refresh Planned Costs** | Updates the planned costs with the current standard costs. See [Cost options](#cost-options). |
-| **Time and Cost Details** | TODO: verify description. See [Cost options](#cost-options). |
+| **Time and Cost Details** | Compares the planned and actual quantities and costs of the Manufacturing Order. See [Cost options](#cost-options). |
 | **Create Semi-finished Products** | Creates Manufacturing Orders for the semi-finished items of the Bill of Materials. See [Planning options](#planning-options). |
 | **Operation Binding** | Changes which components are bound to which operations in this Manufacturing Order. See [Planning options](#planning-options). |
 | **Operation Relation Map** | Shows how the operations of the Manufacturing Order are connected. See [Operation Relation Map](#operation-relation-map). |
-| **Recorded Values for Item Properties** | TODO: verify description |
+| **Recorded Values for Item Properties** | Opens the **Item Properties** window for the items of the Manufacturing Order. For each property, it shows the expected value or range (**Value** and **Value To**), the **Recorded Value**, the employee who recorded it, and remarks. For details, read [**Item Properties**](../../item-details/item-properties.md). <!-- TODO: confirm with developers where the recorded values come from (for example Quality Control tests or Manufacturing Order receipts). --> |
 | **Costed MOR Actual vs BOM** | Compares the actual costs of the Manufacturing Order with the Bill of Materials. See [Cost options](#cost-options). |
 
 ## Issues and Receipts
@@ -180,14 +180,14 @@ To use activities for Manufacturing Orders, you must create an internal or dummy
 Use these options to review and update the costs of the Manufacturing Order:
 
 - **Refresh Planned Costs** – Updates the planned costs of the Manufacturing Order with the current standard costs. Use it when standard costs change after you create the Manufacturing Order. For details, read [**Refresh Planned Costs**](./costed-manufacturing-order.md#refresh-planned-costs).
-- **Time and Cost Details** – TODO: verify description.
+- **Time and Cost Details** – Opens the **Costed Manufacturing Order** window. It compares the planned and actual quantity, material cost, resource cost, fixed and variable overhead, total cost, and cost per unit of the Manufacturing Order, and shows the variance. The **Planned/Actual Material Costs** and **Planned/Actual Resource Costs** tabs show the same comparison for each item and resource. You can take the planned costs from the Manufacturing Order or from a Costed BOM Snapshot. For details, read [**Costed Manufacturing Order Report**](./costed-manufacturing-order.md).
 - **Costed MOR Actual vs BOM** – Compares the actual costs of the Manufacturing Order with the planned costs from the Bill of Materials. For details, read [**Costed Manufacturing Order Report**](./costed-manufacturing-order.md).
 
 ## Planning options
 
 Use these options to update the planning data and the production structure of the Manufacturing Order:
 
-- **Recalculate Lead Time** – TODO: verify description.
+- **Recalculate Lead Time** – Recalculates the planned start and end dates of the Manufacturing Order, for example after you change the quantity, the resources, or the dates. The calculation uses the scheduling method of the Manufacturing Order (forward or backward). For details, read [**Manufacturing Order Recommended Start/End Date**](./recommended-start-end-date.md). <!-- TODO: verify this description with developers. -->
 - **Create Semi-finished Products** – Creates Manufacturing Orders for the semi-finished items in the Bill of Materials of the Manufacturing Order. For details, read [**Semi-finished items**](../../formulations-and-bill-of-materials/bill-of-materials/multi-level-bill-of-materials/semi-finished-items.md).
 - **Operation Binding** – Changes which components are bound to which operations, for this Manufacturing Order only. Select an operation row and an item row, and then use the arrows to bind them. For details, read [**Manufacturing Order Operation Bind**](../../formulations-and-bill-of-materials/production-process/overview.md#manufacturing-order-operation-bind).
 
