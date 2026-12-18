@@ -242,6 +242,7 @@ Set **IsOverStructureEnabled** to **Yes** before you use the advanced options, s
 | Cost Rollup Runner 2 One Time Job | `CostRollUp2OneTimeJob` | Manual | Runs CompuTec ProcessForce Cost Roll-Up when you run it. |
 | Cost Rollup Runner 3 | `CostRollUp3` | Time | Runs CompuTec ProcessForce Cost Roll-Up on its own schedule. |
 | Cost Rollup Runner 3 One Time Job | `CostRollUp3OneTimeJob` | Manual | Runs CompuTec ProcessForce Cost Roll-Up when you run it. |
+| Costed BOM Snapshot Cleanup | `ItemCostingSnapshotCleanupRecurringJob` | Time | Removes Costed BOM Snapshots and recalculation runs older than the retention period set in the General Settings. Keeps every recalculation that a Manufacturing Order or an item costing record still points to. A retention period of 0 keeps everything. Runs daily at 2:30 AM by default. |
 | Item Cost in Item Costing Syncer | `UpdateStandardPriceInItemCostingAfterInventoryRevaluationJob` | Event | Synchronizes the item cost in Item Costing. |
 | Item Costing Restorer | `RestoreItemCostingEventBusJob` | Event | Creates item costing entries. |
 | Item Costing Restorer | `RestoreItemCostingRecurringJob` | Time | Creates missing item costing entries. |
