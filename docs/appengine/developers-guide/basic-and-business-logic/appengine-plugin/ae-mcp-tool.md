@@ -4,75 +4,91 @@ sidebar_position: 6
 
 # Create Custom MCP Tools for CompuTec AppEngine
 
-A custom MCP tool is a C# method in a **CompuTec AppEngine** plugin that AI clients, such as Claude, can call. Create a custom tool when the built-in MCP tools don't cover a workflow that your business needs, for example a company-specific report or a check that follows your own rules.
+A custom MCP tool is a C# method in a **CompuTec AppEngine** plugin that AI clients, such as Claude, can call through **CompuTec MCP Server**. Create a custom tool when the built-in tools don't cover a task that your business needs, for example a company-specific report or a check that follows your own rules.
 
-**CompuTec AppEngine** uses the [Model Context Protocol C# SDK](https://modelcontextprotocol.github.io/csharp-sdk/index.html) to create and expose the MCP protocol. In your tool class, you can use the session of the signed-in user for authorization and to access SAP Business One and **CompuTec AppEngine** features.
+CompuTec AppEngine uses the [Model Context Protocol C# SDK](https://github.com/modelcontextprotocol/csharp-sdk) for MCP tools. In your tool class, you can use the session of the user who is logged in to work with SAP Business One and CompuTec AppEngine.
 
 :::info[Note]
-This article is for developers who write C# and build **CompuTec AppEngine** plugins. To use the built-in tools, you don't need to write code. See [**Get Started with CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/mcp-server-for-sap-business-one) instead.
+
+This article is for developers who write C# and build CompuTec AppEngine plugins. To use the built-in tools, you don't need to write code. See [**Get Started with CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/getting-started) instead.
+
 :::
 
 ## Before you start
 
 Before you begin, make sure that:
 
-- You have a **CompuTec AppEngine** plugin project, or you know how to create one. [Read more](/docs/appengine/developers-guide/basic-and-business-logic/appengine-plugin/overview)
-- **CompuTec AppEngine** 3.2509.1-rc-02 or later is installed, and **CompuTec MCP Server** is enabled for a test company. Read more <!-- TODO: add link to the Enable the MCP Server article -->
-You have a test or demo company to test the tool. Don't test new tools for a production company.
-- You have an AI client connected to **CompuTec MCP Server**, for example Claude Desktop. Read more <!-- TODO: add link to the Connect AI clients article -->
+- You have a CompuTec AppEngine plugin project, or you know how to create one. [Read more](/docs/appengine/developers-guide/basic-and-business-logic/appengine-plugin/overview)
+- **CompuTec AppEngine** 3.2509.1 or later is installed, and **CompuTec MCP Server** is enabled for a test company. [Read more](/docs/ai/mcp-server-for-sap-b1/admin-guide/enable-mcp-server)
+- You have a test or demo company to test the tool. Don't test new tools on a production company.
+- An AI client is connected to CompuTec MCP Server, for example Claude Desktop or Claude Code. [Read more](/docs/ai/mcp-server-for-sap-b1/admin-guide/connect-ai-clients/)
 
 ## How custom MCP tools work
 
-An AI client doesn't see your code. It reads the name, the title, and the descriptions of your tool, and then decides when to call the tool and which values to send. If the descriptions are vague, the AI client calls the tool at the wrong time or sends wrong values.
+An AI client doesn't see your code. It reads the name, the title, and the descriptions of your tool, and then decides when to call the tool and which values to send. If the descriptions are unclear, the AI client calls the tool at the wrong time or sends wrong values.
 
 For this reason, the description is the most important part of a custom tool. Describe what the tool does, when to use it, what each parameter means, and give an example value.
+
+CompuTec AppEngine finds tool classes in an installed plugin automatically through the `[McpServerToolType]` attribute. You don't need to register them.
+
+:::warning[Important]
+
+The SAP Business One authorization **Allow MCP Server to execute modification commands** doesn't apply to custom tools. A custom tool can change data even for users who don't have this authorization. If your tool changes data, check the authorizations in your code, and tell administrators what the tool can change. To use the same rule as the built-in tools, inject `IAppEngineAuthorizationService` and call `GetAuthorization("CT_MCP_Modification")`. Treat `NoAuthorization` as denied.
+
+:::
 
 ### Naming and description rules
 
 | Element | Rule | Example |
 | --- | --- | --- |
 | Tool name (`Name`) | Must start with the prefix `CT_CustomTool_`. | `CT_CustomTool_ExecuteQuery` |
-| Title (`Title`) | Short, readable name that the AI client can show to users. | `Execute Query In SAP Business Database` |
-| Tool description (`Description`) | Describe in detail what the tool does and how to use it. Include examples and any step that must happen first. | `Requires SetCompany first. Executes a query in the SAP Business One database.` |
+| Title (`Title`) | Short, readable name that the AI client can show to users. | `Execute Query In SAP Business One Database` |
+| Tool description (`Description` on the method) | Describe in detail what the tool does and how to use it. Include examples and any step that must happen first. | `Requires SetCompany first. Executes a query in the SAP Business One database.` |
 | Parameter description (`Description` on a parameter) | Describe the value and give an example. | `Query to execute, for example: SELECT TOP 10 "ItemCode" FROM OITM` |
 | Behavior flags (`ReadOnly`, `Destructive`) | Set them so that they match what the tool really does. | `ReadOnly = true` for a tool that only reads data |
 
-:::note[Info]
+**Requires SetCompany first** in the example tells the AI client that it must first select a company with the built-in `SetCompany` tool.
 
-**Requires SetCompany first** in the example tool means that the AI client must first select a company with the built-in session tools. <!-- TODO: verify with developers that custom tools use the company selected in the current MCP session, and confirm the name of the built-in tool (SetCompany). -->
+<!-- TODO: confirm that custom tools use the company selected with SetCompany in the current MCP session. -->
 
-:::warning[Important]
-Set `ReadOnly` and `Destructive` correctly. AI clients can use these flags to decide whether to ask users for approval before a tool runs. <!-- TODO: verify with developers (1) how AI clients use these flags, and (2) whether the SAP Business One authorization "Allow MCP Server to execute modification commands" also applies to custom tools. If it does not, state it here, because administrators need to know. -->
+:::info[Note]
+
+Set `ReadOnly` and `Destructive` correctly. AI clients can use these flags to decide whether to ask the user for approval before a tool runs.
+
 :::
 
 ## Step 1: Create the tool class
 
 To create a custom MCP tool, follow these steps:
 
-1. In your **CompuTec AppEngine** plugin project, add a new C# class.
+1. In your CompuTec AppEngine plugin project, add a new C# class.
 2. Add the `[McpServerToolType]` attribute to the class.
-3. Add the dependencies that the tool needs as parameters of the class constructor. The constructor supports inversion of control (IoC) injection. For example, you can inject `ICoreConnection` and `ILogger<T>`.
+3. Add the services that the tool needs as parameters of the class constructor. CompuTec AppEngine provides them automatically (dependency injection). For example, you can request `ICoreConnection` and `ILogger<T>`.
 4. Add a public method for the tool. Add the `[McpServerTool]` attribute and set `Name`, `Title`, `ReadOnly`, and `Destructive`. Start `Name` with `CT_CustomTool_`.
 5. Add a `[Description]` attribute to the method. Describe what the tool does, how to use it, and what must happen first. Add at least one example.
 6. Add a `[Description]` attribute to every parameter of the method. Describe the value and give an example.
 7. Return the result as a string. In the example below, the tool returns JSON.
 8. Done! The tool class is ready.
 
+<!-- TODO: confirm the type to request in the constructor: ICoreConnection (used in the code) or ICoreCompany (used in an earlier text). -->
+
 For a complete class, see [Example: a tool that runs a query](#example-a-tool-that-runs-a-query).
 
-## Step 2: Build and deploy the plugin
+## Step 2: Build and install the plugin
 
-To make the tool available to AI clients, build the plugin and install it in **CompuTec AppEngine**.
+To make the tool available to AI clients, follow these steps:
 
 1. Build the plugin project.
-2. <!-- TODO: developers to provide: how a tool class is discovered or registered in the plugin (automatically through the attribute, or through an explicit registration), how to package the plugin, and how to install it in the CompuTec AppEngine Administration Panel. Link to the plugin installation article. -->
-3. Done! The plugin is installed on the test **CompuTec AppEngine** instance.
+2. Install the plugin on the test company in the **CompuTec AppEngine Administration Panel**. For the steps, see [**Plugin Installation**](/docs/appengine/plugins-user-guide/install-plugin).
+3. Done! The tool is available on the test CompuTec AppEngine instance. From CompuTec AppEngine 3.2612.4, you don't need to restart CompuTec AppEngine. In earlier versions, restart it after you install the plugin.
+
+<!-- TODO: link to the section about uploading a plugin package manually, if it exists. -->
 
 ## Step 3: Test the tool
 
 To check that AI clients can use your tool, follow these steps:
 
-1. Fully restart your AI client, so that it loads the new tool list. For Claude Desktop, close the app from the tray icon, and then open it again.
+1. Close your AI client completely, and then open it again, so that it loads the new tool list. For Claude Desktop, right-click the Claude icon in the system tray, select **Quit**, and then open Claude Desktop again.
 2. Start a new chat and enter this prompt:
 
    ```text
@@ -80,13 +96,11 @@ To check that AI clients can use your tool, follow these steps:
    ```
 
 3. Check that your tool is in the list.
-4. Enter a prompt that matches the tool description. For the example tool, enter:
+4. Enter a prompt that matches the tool description. For the example tool, replace `<your test company>` with the name of your test company and enter:
 
    ```text
-   Connect to <your test company> and show me the 10 first item codes from the database.
+   Connect to <your test company> and show me the first 10 item codes from the database.
    ```
-
-   Replace `<your test company>` with the name of your test company.
 
 5. Check that the AI client calls your tool and that the result is correct.
 6. Done! The tool works on the test company.
@@ -98,8 +112,12 @@ If the AI client doesn't call your tool, or calls it with wrong values, improve 
 The following example creates a tool that runs a query in the SAP Business One company database. The tool name is `CT_CustomTool_ExecuteQuery`.
 
 :::warning[Important]
-This example is for demonstration only. The tool runs any statement that the AI client sends, including `DELETE` and `DROP`, and it doesn't apply SAP Business One business rules. It can damage your company database. Use it only on a test company, and don't install it on a production system.
+
+This example is for demonstration only. The tool runs any statement that the AI client sends, including `DELETE` and `DROP`, and it doesn't apply the SAP Business One business rules. It can damage your company database. Use it only on a test company, and don't install it on a production system.
+
 :::
+
+<!-- TODO: add a read-only example that we can recommend for production, for example a tool with a fixed query and parameters. -->
 
 ```csharp
 using System.ComponentModel;
@@ -146,10 +164,12 @@ internal class MyQueryMCPTool
 }
 ```
 
+<!-- TODO: ask a developer to check that the example compiles (namespaces of ICoreConnection and Task). -->
+
 The example uses these parts:
 
 - **`[McpServerToolType]`** – Marks the class as a container for MCP tools.
-- **Constructor** – Receives the connection to SAP Business One and a logger through injection.
+- **Constructor** – Receives the connection to SAP Business One and a logger from CompuTec AppEngine.
 - **`[McpServerTool]`** – Defines the tool name with the `CT_CustomTool_` prefix, a readable title, and the behavior flags. This example sets `Destructive = true`, because the tool can run any statement.
 - **`[Description]` on the method** – Tells the AI client what the tool does and that a company must be selected first.
 - **`[Description]` on the parameter** – Tells the AI client what to send in `query`, with an example. In a C# verbatim string, write a double quote as two double quotes (`""`).
@@ -157,10 +177,12 @@ The example uses these parts:
 
 ## Next steps
 
-- **CompuTec MCP Server built-in tools** – Check whether a built-in tool already covers your workflow. <!-- TODO: add link -->
-- **Security and authorizations** – Learn how SAP Business One authorizations apply to MCP users. <!-- TODO: add link -->
-- **Troubleshoot CompuTec MCP Server** – Fix connection and sign-in problems. <!-- TODO: add link -->
+- [**Built-in Tools of CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/admin-guide/built-in-tools) – Check whether a built-in tool already covers your task.
+- [**Security and Authorizations for CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/admin-guide/security-and-authorizations) – Learn how SAP Business One authorizations apply to users of AI clients.
+- [**Troubleshoot CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/admin-guide/troubleshooting#a-custom-tool-is-not-available) – Fix problems when a custom tool is not available.
 
 :::note[Info]
-Do you have an idea for a new built-in tool? [Send it to CompuTec](https://support.computec.pl/), and we will consider it for implementation.
+
+Do you have an idea for a new built-in tool? Send it to [CompuTec Support](https://support.computec.pl/), and we will consider it.
+
 :::

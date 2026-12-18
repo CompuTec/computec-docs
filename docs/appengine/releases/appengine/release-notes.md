@@ -4,6 +4,21 @@ sidebar_position: 1
 
 # Release Notes
 
+## CompuTec AppEngine 3.2612.4
+
+**Release Date: 17 December 2026**
+
+| Issue Type | Component | Release Note |
+| --- | --- | --- |
+| Added | MCP – Claude Desktop | **You can now connect Claude Desktop to CompuTec MCP Server with a ready-made extension file.** On the **MCP** tab of the **CompuTec AppEngine Administration Panel**, select **Claude Desktop**, and then select **Download Claude Desktop extension**. The `.mcpb` file already contains the CompuTec AppEngine address, so users don't need to add a custom connector. If the download fails, the panel shows the reason. [Read more](/docs/ai/mcp-server-for-sap-b1/admin-guide/connect-ai-clients/claude-desktop#method-1-install-the-computec-appengine-extension-recommended) |
+| Fixed | AppEngine Installation | **A failed or cancelled upgrade no longer removes CompuTec AppEngine from the server.** If the service can't start, the installation still completes, and the last dialog shows where to find the logs. The installer also no longer creates two installation folders and leaves the **CompuTec AppEngine** folder empty. [Read more](/docs/appengine/administrators-guide/configuration-and-administration/installation) |
+| Fixed | Translations | The installer now includes all non-English UI translations, for example the Polish labels on the login page. Duplicate entries were removed from the translation files, so each text is always shown with the same translation. |
+| Fixed | Language Support | The login page now selects the correct session language for Norwegian (Bokmål and Nynorsk), Traditional Chinese, and Hebrew browser settings. |
+| Fixed | Launchpad – Master Data | Changes you make in SAP Business One to items, warehouses, numbering series, and other master data now appear in the **CompuTec AppEngine Launchpad** without waiting for the next CompuTec AppEngine deployment. |
+| Fixed | Analytics – Filters | Analytics reports opened from a URL with filters now apply the filter values correctly, including list operators. For example, this applies to a report opened from a WebUp Smart Action that passes the **CardCode** of the current form. |
+| Fixed | Analytics – Grouped Reports | Grouped Analytics reports now open when their saved sort uses columns other than the first group column. The sort is applied to the first grouped level. Applying view settings to grouped reports is also more reliable. |
+| Fixed | View Variants | Applying a view variant to a list no longer resets its columns, sorting, or record count. The list now loads once, in the correct order, and with the correct number of records. |
+
 ## CompuTec AppEngine 3.2612.3
 
 **Release Date: 15 December 2026**

@@ -1,6 +1,6 @@
-/docs/appengine/administrators-guide/configuration-and-administration/McpUserGuide /docs/appengine/administrators-guide/configuration-and-administration/mcp-server-for-sap-business-one 301
+/docs/appengine/administrators-guide/configuration-and-administration/McpUserGuide /docs/ai/mcp-server-for-sap-b1/getting-started 301
 /docs/appengine/administrators-guide/configuration-and-administration/CreateOperatorForCCC /docs/appengine/administrators-guide/configuration-and-administration/operator-setup-and-iam-server-assignment-in-cloud-control-center 301
-/docs/appengine/administrators-guide/configuration-and-administration/McpUserGuide/ /docs/appengine/administrators-guide/configuration-and-administration/mcp-server-for-sap-business-one/ 301
+/docs/appengine/administrators-guide/configuration-and-administration/McpUserGuide/ /docs/ai/mcp-server-for-sap-b1/getting-started/ 301
 /docs/appengine/administrators-guide/configuration-and-administration/CreateOperatorForCCC/ /docs/appengine/administrators-guide/configuration-and-administration/operator-setup-and-iam-server-assignment-in-cloud-control-center/ 301
 /solutions/computec-webup/* /docs/webup/:splat 301
 /contact https://www.computec.one/about/contact 301
@@ -11,3 +11,7 @@
 /docs/webup/components/dot-actions/ /docs/webup/components/command-palette/ 301
 /pl/docs/webup/components/dot-actions /pl/docs/webup/components/command-palette 301
 /pl/docs/webup/components/dot-actions/ /pl/docs/webup/components/command-palette/ 301
+/docs/appengine/administrators-guide/configuration-and-administration/mcp-server-for-sap-business-one /docs/ai/mcp-server-for-sap-b1/getting-started 301
+/docs/appengine/administrators-guide/configuration-and-administration/mcp-server-for-sap-business-one/ /docs/ai/mcp-server-for-sap-b1/getting-started/ 301
+/docs/ai/mcp-server-for-sap-b1/mcp-server-for-sap-business-one /docs/ai/mcp-server-for-sap-b1/getting-started 301
+/docs/ai/mcp-server-for-sap-b1/mcp-server-for-sap-business-one/ /docs/ai/mcp-server-for-sap-b1/getting-started/ 301

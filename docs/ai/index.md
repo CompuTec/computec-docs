@@ -34,15 +34,25 @@ You will decide how much control your team keeps. **CompuTec AI** is planned to 
 - Combine data from several areas in one question
 - Create documents and update master data, if the user has the required authorization
 
-Users sign in with their own SAP Business One credentials and see only the data that their authorizations allow. For a full description, see [**Introduction to CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/mcp-server-for-sap-business-one).
+Users sign in with their own SAP Business One credentials and see only the data that their authorizations allow. For a full description, see [**Introduction to CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/introduction).
+
+### Minimum versions
+
+| Component | Minimum version |
+| --- | --- |
+| CompuTec AppEngine | 3.2509.1 |
+| CompuTec AppEngine for the Claude Desktop extension file | 3.2612.4 |
+| SAP Business One | 10.0 FP2408, on SAP HANA or Microsoft SQL Server |
+
+For all requirements, including AI clients and network settings, see [**System Requirements for CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/requirements).
 
 ## Next steps
 
 Start with the article for your role:
 
-- **Administrators**: See [**Enable the CompuTec MCP Server for a Company**](/docs/ai/mcp-server-for-sap-b1/mcp-server-for-sap-business-one#enable-mcp-for-a-company-in-computec-appengine) to turn it on and set up authorizations.
-- **Consultants and key users**: See [**Get Started with CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/mcp-server-for-sap-business-one) to reach your first answer in a test company.
-- **Developers**: See [**Create Custom MCP Tools for CompuTec AppEngine**](/docs/ai/mcp-server-for-sap-b1/mcp-server-for-sap-business-one) to add your own tools.
+- **Administrators**: See [**Enable the CompuTec MCP Server for a Company**](/docs/ai/mcp-server-for-sap-b1/admin-guide/enable-mcp-server) to turn it on and set up authorizations.
+- **Consultants and key users**: See [**Get Started with CompuTec MCP Server**](/docs/ai/mcp-server-for-sap-b1/getting-started) to reach your first answer in a test company.
+- **Developers**: See [**Create Custom MCP Tools for CompuTec AppEngine**](/docs/appengine/developers-guide/basic-and-business-logic/appengine-plugin/ae-mcp-tool) to add your own tools.
 
 :::note[Info]
 

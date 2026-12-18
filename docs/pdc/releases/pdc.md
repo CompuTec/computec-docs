@@ -14,6 +14,25 @@ You can find all [download links](/docs/appengine/2.0/releases/plugins/pdc/downl
 However, we strongly recommend using **CompuTec PDC 4.0 Plugin** together with **CompuTec AppEngine 3.0** to benefit from the latest features, performance improvements, and ongoing support.
 :::
 
+## CompuTec PDC 4.2612.1
+
+**Release Date: 17 December 2026**
+
+**Requirements**:
+
+- CompuTec AppEngine 3.2610.3 or later
+- CompuTec ProcessForce 3.2612.3 or later
+
+| Issue Type | Component | Release Note |
+| --- | --- | --- |
+| Added | Quantity Reporting | **You can now correct quantities you reported earlier by posting negative values.** This works for good, scrap, and rework quantities. |
+| Added | Attachments | **You can now view attachments defined on the resource**, in addition to the existing task attachments. The **Attachments** tab also shows the source of each attachment, so you can see which document or master data it comes from. |
+| Fixed | Reason Lists | **CompuTec PDC no longer closes when you open a downtime, scrap, or rework reason list** or a similar screen. This happened on computers where other software had installed a conflicting version of the `System.Buffers` library. If reasons still can't be loaded, CompuTec PDC shows an error message and keeps running. |
+| Fixed | Touch Tablets | On touch tablets with 150% display scaling, you can now scroll the task screen, so the action buttons at the bottom stay available even on tasks with many time recordings. In **Issue to Production**, the item list now closes when you tap outside it. |
+| Fixed | Goods Issue / Goods Receipt | When **Get Warehouse from MO in Receipt/Issue** is enabled, goods issues and receipts for items, coproducts, and scrap now use the warehouse from the Manufacturing Order instead of the resource's warehouse. <!-- TODO: verify where the Get Warehouse from MO in Receipt/Issue setting is (PDC Settings or ProcessForce General Settings) --> |
+| Fixed | Management Board | The global view, task details, and task list now show the same quantity for a task. Task tiles also show the correct time difference. [Read more](/docs/pdc/user-guide/management-board) |
+| Fixed | Task Refresh | Labor tasks linked to a machine task, and their recorded times, now appear in CompuTec PDC right away when the task is created or time is added to the machine task. A newly registered quantity now appears on the task tile after the first refresh instead of the second. |
+
 ## CompuTec PDC 4.2611.1
 
 **Release Date: 23 November 2026**
