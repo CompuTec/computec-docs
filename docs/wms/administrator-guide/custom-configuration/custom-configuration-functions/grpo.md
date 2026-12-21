@@ -10,130 +10,188 @@ This guide provides an overview of recent updates to the Goods Receipt PO (GRPO)
 
 ![GRPO](./media/grpo/grpo-1.png)
 
-1. **After picking an item, auto return**: This option allows the system to redirect to a different window after confirming the quantity of an item during the picking process.
+## Options
 
-    <details>
-    <summary>Click here to expand</summary>
-    <div>
-        - Main Document Workflow
+### After picking an item, auto return {#GRPOSelectWorkflowItemDetailsReturn}
 
-            ![Quantity](./media/grpo/main-document-workflow.png)
+This option allows the system to redirect to a different window after confirming the quantity of an item during the picking process.
 
-        - Item Details Workflow
+<details>
+<summary>Click here to expand</summary>
+<div>
+    - Main Document Workflow
 
-            ![Quantity](./media/grpo/item-details-workflow.png)
-    </div>
-    </details>
+        ![Quantity](./media/grpo/main-document-workflow.png)
 
-2. **Show Project Selection**: Enabling this option will display the Project Selection form before the Remarks form when creating a document that requires adding receiving items.
+    - Item Details Workflow
 
-    ![Project Selection](./media/grpo/project-selection.webp)
+        ![Quantity](./media/grpo/item-details-workflow.png)
+</div>
+</details>
 
-3. **Default Project**: If a default project is selected, you can click the right arrow icon on the Project Selection form to automatically select the default project.
+### Show Project Selection {#ShowGRPOProjectSelection}
 
-    ![Default Project](./media/grpo/default-project.png)
+Enabling this option will display the Project Selection form before the Remarks form when creating a document that requires adding receiving items.
 
-4. **Enable saving to drafts**: This option allows you to save documents as drafts before finalizing them.
-    - By default, the option is switched off, and the Remarks window looks like this:
+![Project Selection](./media/grpo/project-selection.webp)
 
-        ![Remarks](./media/grpo/save-draft.png)
+### Default Project {#GRPODefaultProject}
 
-    - When the option is enabled, the Remarks window will appear as shown below:
+If a default project is selected, you can click the right arrow icon on the Project Selection form to automatically select the default project.
 
-        ![Remarks](./media/grpo/save-draft-on.png)
+![Default Project](./media/grpo/default-project.png)
 
-5. **Enable saving documents when drafts ON**: With this option, you can choose to save a document as a draft or a finalized document on the Remarks form. When the option is checked, two options are available in the Remarks field:
+### Enable saving to drafts {#TmpGoodsReceiptPO}
 
-    ![Remarks](./media/grpo/drafts-on.png)
+This option allows you to save documents as drafts before finalizing them.
 
-6. **GRPO SU creator: Allow selection of only one item per SU**: When this option is enabled, selecting more than one item in the SU Wizard will trigger an error message: "Only one item per SU is allowed."
+- By default, the option is switched off, and the Remarks window looks like this:
 
-    ![Error Message](./media/grpo/error-message.png)
+    ![Remarks](./media/grpo/save-draft.png)
 
-7. **Scan DocNum on the Base Document selection window**: Enabling this option allows you to scan a document using the DocNum (document number) instead of DocEntry.
+- When the option is enabled, the Remarks window will appear as shown below:
 
-8. **Force manual quantity confirmation**: With this option checked, you must manually confirm the quantity, even if a barcode is scanned (automatic confirmation is disabled).
+    ![Remarks](./media/grpo/save-draft-on.png)
 
-9. **Enable adding Items with empty Bin Code field**: This option allows you to add items without a Bin Code to warehouses with Bin Locations. If enabled, items without a Bin Code will be assigned to the first available bin.
+### Enable saving documents when drafts ON {#AllowNoGoodsReceiptDraft}
 
-10. **Enable negative quantities for Items not managed by batch/serial number**: This setting allows using negative quantities for items that are not managed by batch or serial numbers.
+With this option, you can choose to save a document as a draft or a finalized document on the Remarks form. When the option is checked, two options are available in the Remarks field:
 
-    <details>
-    <summary>Click here to expand</summary>
-    <div>
-        - This function works only with Items managed neither by Batch, nor Serial Numbers
-        - Scanner barcode does not support negative quantity
-        - Line with 0 quantity will not be added to the SAP document
-        - Draft document with negative quantity is not supported
-        - Storage Unit does not support negative quantity.
-      </div>
-    </details>
+![Remarks](./media/grpo/drafts-on.png)
 
-11. **Enable adding attachments**: Allows you to add attachments to documents. If a scanner is used, this option automatically activates the camera to capture and attach a photo.
+### GRPO SU creator: Allow selection of only one item per SU {#GRPOPickOnlyOneItemWhenUseSUCreatorFromBaseDocument}
 
-12. **Enable setting Tax Date**: This option allows you to select a tax date on the Remarks form.
+When this option is enabled, selecting more than one item in the SU Wizard will trigger an error message: "Only one item per SU is allowed."
 
-    <details>
-    <summary>Click here to expand</summary>
-    <div>
-    When the option is enabled:
+![Error Message](./media/grpo/error-message.png)
 
-        ![Tax Date](./media/grpo/tax-date.png)
+### Scan DocNum on the Base Document selection window {#GRPOScanDocNumBaseDocument}
 
-    The Tax Date is saved to the highlighted field of a document:
+Enabling this option allows you to scan a document using the DocNum (document number) instead of DocEntry.
 
-        ![Document Date](./media/grpo/document-date.jpg)
-    </div>
-    </details>
+### Force manual quantity confirmation {#GRPOForceManualQty}
 
-13. **Show Cost Dimensions**: When enabled, a button will appear on the Quantity form (next to the Back button) leading to the Cost Dimensions form.
+With this option checked, you must manually confirm the quantity, even if a barcode is scanned (automatic confirmation is disabled).
 
-14. **Keep selected Bin Location after adding an item**: This option ensures the Bin Location field is not cleared after selecting an item, keeping the same Bin Location.
+### Enable adding Items with empty Bin Code field {#GRPOEnableAddingItemWithEmptyBinCode}
 
-15. **Hide Supplier Ref. No. for GRPO from the base document**: This option hides the Supplier Ref. No. field in the Remarks form for GRPO transactions created from a base document (such as Purchase Order or A/P Reserve Invoice). (On GRPO transactions, when a user creates a document from a base document, a Supplier Ref. No. on the document is filled in from the base documents. If more than one base document is used for a transaction, then the first non-empty Supplier Ref. No. is used).
+This option allows you to add items without a Bin Code to warehouses with Bin Locations. If enabled, items without a Bin Code will be assigned to the first available bin.
 
-    ![Supplier Reference No.](./media/grpo/supplier-ref-no.png)
+### Enable negative quantities for Items not managed by batch/serial number {#GRPOEnableNegativeQuantityForUnmanagedItem}
 
-16. **Use Purchase UoM from Base Document**: When checked, quantities will be displayed in the Unit of Measure from the Base Document, while still using the actual quantities. Drafts cannot be saved if this option is enabled. Click [here](../../../user-guide/managing-uom-in-computec-wms.md) to find out more.
+This setting allows using negative quantities for items that are not managed by batch or serial numbers.
 
-17. **Skip Storage unit details**: The Storage Unit details screen will not appear if a warehouse has been selected.
+<details>
+<summary>Click here to expand</summary>
+<div>
+    - This function works only with Items managed neither by Batch, nor Serial Numbers
+    - Scanner barcode does not support negative quantity
+    - Line with 0 quantity will not be added to the SAP document
+    - Draft document with negative quantity is not supported
+    - Storage Unit does not support negative quantity.
+  </div>
+</details>
 
-18. **Hide SU**: This option hides the options related to creating a Storage Unit (SU).
+### Enable adding attachments {#GRPOEnableAddAttachment}
 
-19. **Do not clear batch**: When enabled, the application stays on the Quantity screen after adding a Batch.
+Allows you to add attachments to documents. If a scanner is used, this option automatically activates the camera to capture and attach a photo.
 
-20. **Automatically populate the Quantity field with the value from the base document**: When saving the batch, the system will automatically populate the Quantity field with the value from the base document and stay on the Quantity screen.
+### Enable setting Tax Date {#GRPOShowTaxDate}
 
-    ![Auto Quantity](./media/grpo/grpo-quantity.png)
+This option allows you to select a tax date on the Remarks form.
 
-21. **PopUp Date from Base Doc with today's date**: A warning message appears if the receive date of the document is older than today's date.
+<details>
+<summary>Click here to expand</summary>
+<div>
+When the option is enabled:
 
-22. **PopUp adding new Item when using base document**: A warning message appears if you try to add a new item to a base document.
+    ![Tax Date](./media/grpo/tax-date.png)
 
-23. **Item Quantity PopUp from Base Document**: A warning appears if the item quantity exceeds the ordered quantity in the related Purchase Order. You can either continue or block the action (for A/P Reserve Invoice, the action can only be blocked).
+The Tax Date is saved to the highlighted field of a document:
 
-24. **PopUp validation Expiry Date Item**: A warning will appear if the item has an expiration date that needs validation. This is based on CompuTec ProcessForce Item Details or an MS SQL query.
+    ![Document Date](./media/grpo/document-date.jpg)
+</div>
+</details>
 
-25. **Move CatchWeight quantity difference to**: This option saves any quantity differences in the specified field in SAP Business One.
-    <details>
-    <summary>Click here to expand</summary>
-    <div>
-    ![CatchWeight Quantity](./media/grpo/catchweight-quantity-difference.png)
-        1. **No action** - No action is performed.
-        2. **Quantity** - The difference is recorded in the quantity field.
-        (In No. of Packages, the number of packages is an integer)
+### Show Cost Dimensions {#GRPOShowCostDimensions}
 
-            ![Quantity](./media/grpo/quantity-03.png)
+When enabled, a button will appear on the Quantity form (next to the Back button) leading to the Cost Dimensions form.
 
-        3. **Inventory Quantity** - The difference is recorded in the Qty(Inventory UoM) field.
+### Keep selected Bin Location after adding an item {#GRPOKeepSelectedBinLocation}
 
-            ![Inventory Quantity](./media/grpo/inventory-quantity.png)
-    </div>
-    </details>
+This option ensures the Bin Location field is not cleared after selecting an item, keeping the same Bin Location.
 
-26. **Do not set default Bin Code**: The Location field is left blank. The user must select it manually or scan the barcode.
+### Hide Supplier Ref. No. for GRPO from the base document {#GRPOHideSupplierRefNo}
 
-27. **Force updating batch udfs**: This option enables you to update and overwrite the UDF values for batches that already exist.
+This option hides the Supplier Ref. No. field in the Remarks form for GRPO transactions created from a base document (such as Purchase Order or A/P Reserve Invoice). (On GRPO transactions, when a user creates a document from a base document, a Supplier Ref. No. on the document is filled in from the base documents. If more than one base document is used for a transaction, then the first non-empty Supplier Ref. No. is used).
+
+![Supplier Reference No.](./media/grpo/supplier-ref-no.png)
+
+### Use Purchase UoM from Base Document {#GRPOUsePurchaseUoMFromBaseDocument}
+
+When checked, quantities will be displayed in the Unit of Measure from the Base Document, while still using the actual quantities. Drafts cannot be saved if this option is enabled. Click [here](../../../user-guide/managing-uom-in-computec-wms.md) to find out more.
+
+### Skip Storage unit details {#GRPOSkipStorageUnitDetails}
+
+The Storage Unit details screen will not appear if a warehouse has been selected.
+
+### Hide SU {#GRPOHideSU}
+
+This option hides the options related to creating a Storage Unit (SU).
+
+### Do not clear batch {#GRPODoNotClearBatch}
+
+When enabled, the application stays on the Quantity screen after adding a Batch.
+
+### Automatically populate the Quantity field with the value from the base document {#GRPOAutoPopulateQtyFromBaseDoc}
+
+When saving the batch, the system will automatically populate the Quantity field with the value from the base document and stay on the Quantity screen.
+
+![Auto Quantity](./media/grpo/grpo-quantity.png)
+
+### PopUp Date from Base Doc with today's date {#GRPOShowPopUpDateFromBaseDocWithDateToday}
+
+A warning message appears if the receive date of the document is older than today's date.
+
+### PopUp adding new Item when using base document {#GRPOShowPopUpAddingNewItemWhenUseBaseDocument}
+
+A warning message appears if you try to add a new item to a base document.
+
+### Item Quantity PopUp from Base Document {#GRPOValidationUpQtyItemWhenUseBaseDocument}
+
+A warning appears if the item quantity exceeds the ordered quantity in the related Purchase Order. You can either continue or block the action (for A/P Reserve Invoice, the action can only be blocked).
+
+### PopUp validation Expiry Date Item {#GRPOValidationExpiryDateItem}
+
+A warning will appear if the item has an expiration date that needs validation. This is based on CompuTec ProcessForce Item Details or an MS SQL query.
+
+### Move CatchWeight quantity difference to {#GRPOCatchWeightQuantityDifferenceCorrection}
+
+This option saves any quantity differences in the specified field in SAP Business One.
+
+<details>
+<summary>Click here to expand</summary>
+<div>
+![CatchWeight Quantity](./media/grpo/catchweight-quantity-difference.png)
+    1. **No action** - No action is performed.
+    2. **Quantity** - The difference is recorded in the quantity field.
+    (In No. of Packages, the number of packages is an integer)
+
+        ![Quantity](./media/grpo/quantity-03.png)
+
+    3. **Inventory Quantity** - The difference is recorded in the Qty(Inventory UoM) field.
+
+        ![Inventory Quantity](./media/grpo/inventory-quantity.png)
+</div>
+</details>
+
+### Do not set default Bin Code {#GRPODoNotSetDefaultBinCode}
+
+The Location field is left blank. The user must select it manually or scan the barcode.
+
+### Force updating batch udfs {#GRPOForceUpdateBatchUDFs}
+
+This option enables you to update and overwrite the UDF values for batches that already exist.
 
 ## Changes
 

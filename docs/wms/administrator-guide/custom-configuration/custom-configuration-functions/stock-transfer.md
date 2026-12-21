@@ -21,97 +21,140 @@ To configure Stock Transfer:
 
 The following options are available:
 
-1. **Show Project selection**: Displays the Project Selection form before the Remarks form, ensuring the correct project is linked during document creation.  
+### Show Project selection {#StockTransferShowProjectSelection}
 
-    ![Document Details](./media/stock-transfer/show-project-selection.png)
+Displays the Project Selection form before the Remarks form, ensuring the correct project is linked during document creation.
 
-2. **Default Project**: If a default project is set, it can be automatically applied by clicking the right arrow in the Project Selection form, speeding up document processing.  
+![Document Details](./media/stock-transfer/show-project-selection.png)
 
-    ![Default Project](./media/stock-transfer/default-project-stock-transfer.png)
+### Default Project {#StockTransferDefaultProject}
 
-3. **Move only indexes by default**: This option allows you to move indexes from Storage Unit to another location.
+If a default project is set, it can be automatically applied by clicking the right arrow in the Project Selection form, speeding up document processing.
 
-    - Move only indexes by default
+![Default Project](./media/stock-transfer/default-project-stock-transfer.png)
 
-        ![Move only indexes by default](./media/stock-transfer/screenshot-3.png)
+### Move only indexes by default {#StockTransferMoveOnlyIndex}
 
-    - Move only indexes by default X
+This option allows you to move indexes from Storage Unit to another location.
 
-        ![Move only indexes by default](./media/stock-transfer/screenshot-4.png)
+- Move only indexes by default
 
-4. **Scan DocNum on the Base Document selection window**: Enables scanning by **document number (DocNum)** instead of **entry number (DocEntry)**, simplifying document retrieval.
+    ![Move only indexes by default](./media/stock-transfer/screenshot-3.png)
 
-5. **Enable dismiss Inventory Transfer Request before closing document**: Provides an option to dismiss an active document, accessible from the Remarks window.
+- Move only indexes by default X
 
-    ![Remarks Window](./media/stock-transfer/gr-remarks.png) ![Remarks Window](./media/stock-transfer/gr-remarks-01.png)
+    ![Move only indexes by default](./media/stock-transfer/screenshot-4.png)
 
-6. **Canceling document releases Transfer Request document**: When cancellation occurs, the related Inventory Transfer Request document is also closed (if *Dismiss* is set to **Yes**). This prevents further processing in CompuTec WMS and updates the status to **Closed** in SAP Business One.
+### Scan DocNum on the Base Document selection window {#StockTransferScanDocNumBaseDocument}
 
-7. **Block adding Items to base documents**:  Prevents adding items not listed in the base document, ensuring transfers remain aligned with original requests.
+Enables scanning by **document number (DocNum)** instead of **entry number (DocEntry)**, simplifying document retrieval.
 
-    ![Base Document](./media/stock-transfer/doc-details.png) ![Base Document](./media/stock-transfer/doc-details-01.png)
+### Enable dismiss Inventory Transfer Request before closing document {#DismissInventoryTransferRequestBeforeCloseDocument}
 
-8. **Skip destination Warehouse and Bin Location selection**: Automatically uses the destination warehouse/bin defined in the base document, bypassing manual entry.  
-    <details>
-    <summary>Click here to expand</summary>
-    <div>
-    **Before marked**
+Provides an option to dismiss an active document, accessible from the Remarks window.
 
-    ![Before Marked](./media/stock-transfer/before-marked.png) ![Before Marked](./media/stock-transfer/before-marked-01.png) ![Before Marked](./media/stock-transfer/before-marked-02.png) ![Before Marked](./media/stock-transfer/before-marked-03.png)
+![Remarks Window](./media/stock-transfer/gr-remarks.png) ![Remarks Window](./media/stock-transfer/gr-remarks-01.png)
 
-    **After marked**
+### Canceling document releases Transfer Request document {#STCloseDismissInventoryTransferRequestDocument}
 
-    ![After Marked](./media/stock-transfer/stock-transfer-quantity.png) ![After Marked](./media/stock-transfer/before-marked-01.png) ![After Marked](./media/stock-transfer/before-marked-03.png)
-    </div>
-    </details>
+When cancellation occurs, the related Inventory Transfer Request document is also closed (if *Dismiss* is set to **Yes**). This prevents further processing in CompuTec WMS and updates the status to **Closed** in SAP Business One.
 
-9. **Force manual quantity confirmation**: Requires users to confirm quantities manually instead of relying only on barcode scans, reducing errors in allocation.
+### Block adding Items to base documents {#StockTransferBlockedAddingNewItemWhenUseBaseDocument}
 
-10. **Forbid picking more than is on Transfer Request**: Prevents assigning a higher quantity than what is specified in the base Transfer Request.
+Prevents adding items not listed in the base document, ensuring transfers remain aligned with original requests.
 
-11. **Show Cost Dimensions**: Adds a **Cost Dimensions** button to the Quantity form for users who need to assign extra cost dimensions.
+![Base Document](./media/stock-transfer/doc-details.png) ![Base Document](./media/stock-transfer/doc-details-01.png)
 
-12. **Skip SAP Allocation Quantity, Skip CompuTec ProcessForce Allocation Quantity**: Disables batch and serial allocations in SAP Business One and CompuTec ProcessForce if custom allocations are required.
+### Skip destination Warehouse and Bin Location selection {#StockTransferSkipDestinationWhsAndBinSelection}
 
-13. **Use Sales UoM**: For details, see [Manging UoM in CompuTec WMS](../../../user-guide/managing-uom-in-computec-wms.md).
+Automatically uses the destination warehouse/bin defined in the base document, bypassing manual entry.
 
-14. **Ask to continue scanning when multiple items are over-picked**: If an item’s picked quantity exceeds requirements across multiple lines, the system prompts users to confirm whether to continue scanning.
+<details>
+<summary>Click here to expand</summary>
+<div>
+**Before marked**
 
-15. **Disable auto "From Bin" assignment (when inventory exists in single bin) while adding item by scanning**: Stops automatic bin assignment when stock exists in a single bin, allowing users to choose manually.
+![Before Marked](./media/stock-transfer/before-marked.png) ![Before Marked](./media/stock-transfer/before-marked-01.png) ![Before Marked](./media/stock-transfer/before-marked-02.png) ![Before Marked](./media/stock-transfer/before-marked-03.png)
 
-16. **Automatically populate the Quantity field with the value from the base document**: When opening the Quantity screen, the value from the base document is prefilled automatically.
+**After marked**
 
-17. **Quick SU Transfer - Select SU only by scanning**: Allows SU transfer only by scanning.
+![After Marked](./media/stock-transfer/stock-transfer-quantity.png) ![After Marked](./media/stock-transfer/before-marked-01.png) ![After Marked](./media/stock-transfer/before-marked-03.png)
+</div>
+</details>
 
-    ![SU Trasnfer](./media/stock-transfer/screenshot-5.png)
+### Force manual quantity confirmation {#StockTransferForceManualQty}
 
-18. **Quick SU Transfer - Skip remarks**: Skips the **Remarks** window during Storage Unit transfer and automatically returns to the first **Stock Transfer** > **List of SUs** screen after saving. This allows users to immediately scan and transfer another SU without additional confirmation steps.
+Requires users to confirm quantities manually instead of relying only on barcode scans, reducing errors in allocation.
 
-    ![SU Trasnfer- Skip remarks- before and after screen](./media/stock-transfer/screenshot-7a.png)
+### Forbid picking more than is on Transfer Request {#StockTransferBlockTransferMoreThanOnRequest}
 
-19. **Move fully picked lines to the bottom of the list**:  Lines that have been fully picked are automatically moved to the bottom of the list, keeping focus on pending lines.  
+Prevents assigning a higher quantity than what is specified in the base Transfer Request.
 
-    - Move fully picked lines to the bottom of the list:
+### Show Cost Dimensions {#StockTransferShowCostDimensions}
 
-        ![Move fully picked lines to the bottom of the list](./media/stock-transfer/screenshot-6.png)
+Adds a **Cost Dimensions** button to the Quantity form for users who need to assign extra cost dimensions.
 
-    - Move fully picked lines to the bottom of the list X
+### Skip SAP Allocation Quantity, Skip CompuTec ProcessForce Allocation Quantity {#chbStockTransferSkipSAPAllocationQuantity}
 
-        ![Move fully picked lines to the bottom of the list X](./media/stock-transfer/screenshot-7.png)
+Disables batch and serial allocations in SAP Business One and CompuTec ProcessForce if custom allocations are required.
 
-20. **Quick SU Tool Tip Fill strategy (scanning)**: Defines how the system automatically fills the **Source** and **Destination** warehouse and bin fields when scanning a **Storage Unit (SU)** during **Stock Transfer**.
+### Use Sales UoM {#StockTransferUseSalesUoM}
 
-    ![Quick SU Tool Tip Fill strategy (scanning) options](./media/stock-transfer/screenshot-21.png)
+For details, see [Manging UoM in CompuTec WMS](../../../user-guide/managing-uom-in-computec-wms.md).
 
-    Available values:
-    - **Set to Source**: Always updates the **Source** warehouse and bin fields.
-    - **Set to Destination**: Always updates the **Destination** warehouse and bin fields.
-    - **Set to First Empty then Source**: If either **Source** or **Destination** is empty, the system fills the empty one. If both are filled, the system updates the **Source** fields.
-    - **Set to First Empty then Destination**: If either **Source** or **Destination** is empty, the system fills the empty one. If both are filled, the system updates the **Destination** fields.  
+### Ask to continue scanning when multiple items are over-picked {#StockTransferAskWhenMulitipleItem}
 
-    ![Quick SU Tool Tip Fill strategy (scanning) options](./media/stock-transfer/screenshot-323.png)
+If an item’s picked quantity exceeds requirements across multiple lines, the system prompts users to confirm whether to continue scanning.
 
-21. **Quick SU Transfer - Show message after document creation**: Displays a confirmation message after an Inventory Transfer document is successfully created using Quick SU Transfer. By default, this option is disabled.
+### Disable auto "From Bin" assignment (when inventory exists in single bin) while adding item by scanning {#StockTransferDisableAutoFromBinWhenScanning}
+
+Stops automatic bin assignment when stock exists in a single bin, allowing users to choose manually.
+
+### Automatically populate the Quantity field with the value from the base document {#StockTransferAutoPopulateQtyFromBaseDoc}
+
+When opening the Quantity screen, the value from the base document is prefilled automatically.
+
+### Quick SU Transfer - Select SU only by scanning {#QuickSuTransferSUOnlyByScanning}
+
+Allows SU transfer only by scanning.
+
+![SU Trasnfer](./media/stock-transfer/screenshot-5.png)
+
+### Quick SU Transfer - Skip remarks {#QuickSuTransferSkipRemarks}
+
+Skips the **Remarks** window during Storage Unit transfer and automatically returns to the first **Stock Transfer** > **List of SUs** screen after saving. This allows users to immediately scan and transfer another SU without additional confirmation steps.
+
+![SU Trasnfer- Skip remarks- before and after screen](./media/stock-transfer/screenshot-7a.png)
+
+### Move fully picked lines to the bottom of the list {#StockTransferMoveFullyPickedLinesToTheBottomOfTheList}
+
+Lines that have been fully picked are automatically moved to the bottom of the list, keeping focus on pending lines.
+
+- Move fully picked lines to the bottom of the list:
+
+    ![Move fully picked lines to the bottom of the list](./media/stock-transfer/screenshot-6.png)
+
+- Move fully picked lines to the bottom of the list X
+
+    ![Move fully picked lines to the bottom of the list X](./media/stock-transfer/screenshot-7.png)
+
+### Quick SU Tool Tip Fill strategy (scanning) {#QuickSUTransferToolTipStrategy}
+
+Defines how the system automatically fills the **Source** and **Destination** warehouse and bin fields when scanning a **Storage Unit (SU)** during **Stock Transfer**.
+
+![Quick SU Tool Tip Fill strategy (scanning) options](./media/stock-transfer/screenshot-21.png)
+
+Available values:
+- **Set to Source**: Always updates the **Source** warehouse and bin fields.
+- **Set to Destination**: Always updates the **Destination** warehouse and bin fields.
+- **Set to First Empty then Source**: If either **Source** or **Destination** is empty, the system fills the empty one. If both are filled, the system updates the **Source** fields.
+- **Set to First Empty then Destination**: If either **Source** or **Destination** is empty, the system fills the empty one. If both are filled, the system updates the **Destination** fields.  
+
+![Quick SU Tool Tip Fill strategy (scanning) options](./media/stock-transfer/screenshot-323.png)
+
+### Quick SU Transfer - Show message after document creation {#QuickSuTransferShowSuccessMessage}
+
+Displays a confirmation message after an Inventory Transfer document is successfully created using Quick SU Transfer. By default, this option is disabled.
 
 <details>
 <summary>**Legacy configuration reference**</summary>

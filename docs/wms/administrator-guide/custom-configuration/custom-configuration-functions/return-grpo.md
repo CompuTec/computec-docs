@@ -8,7 +8,12 @@ The options provided in the Return GRPO (Goods Receipt Purchase Order) setup enh
 
 ![Return GRPO](./media/return-grpo/return-grpo.png)
 
-**After picking, auto return to:** – Defines to which form the application navigates to once the picking quantity for a document line is confirmed.
+## Options
+
+### After picking, auto return to {#ReturnPOSelectWorkflowItemDetailsReturn}
+
+Defines to which form the application navigates to once the picking quantity for a document line is confirmed.
+
     <details>
     <summary>Click here to expand</summary>
     <div>
@@ -22,11 +27,16 @@ The options provided in the Return GRPO (Goods Receipt Purchase Order) setup enh
     </div>
     </details>
 
-**Display Delivered Batches** –  Shows all batches or only the batches associated with the relevant Business Partner, based on the corresponding SAP Business One setting.
+### Display Delivered Batches {#ReturnPODisplayBatches}
+
+Shows all batches or only the batches associated with the relevant Business Partner, based on the corresponding SAP Business One setting.
 
     ![Display Delivered Batches](./media/return-grpo/return-batches.png)
 
-**Enable saving to drafts** – Allows saving documents as document drafts.
+### Enable saving to drafts {#ReturnPOEnableSaveToDraft}
+
+Allows saving documents as document drafts.
+
     <details>
     <summary>Click here to expand</summary>
     <div>
@@ -40,23 +50,39 @@ The options provided in the Return GRPO (Goods Receipt Purchase Order) setup enh
     </div>
     </details>
 
-**Enable saving documents when drafts ON** – Provides the option to choose whether to save a transaction as a document or as a draft on the Remarks form. When this option is checked, two options are made available in the Remarks field:
+### Enable saving documents when drafts ON {#ReturnPOEnableSaveDocWhenDraft}
+
+Provides the option to choose whether to save a transaction as a document or as a draft on the Remarks form. When this option is checked, two options are made available in the Remarks field:
 
         ![Save Documents](./media/return-grpo/remarks-02.png)
 
-**Scan DocNum on Goods Receipt PO select window** – Checking this option enables scanning a document using its DocNum instead of DocEntry.
+### Scan DocNum on Goods Receipt PO select window {#ReturnPOScanDocNumGoodsReceiptPO}
 
-**Force manual quantity confirmation** – When this option is checked, it requires manual confirmation of the previously entered quantity. Scanning a barcode alone will not confirm it automatically.
+Checking this option enables scanning a document using its DocNum instead of DocEntry.
 
-**Enable adding Items from different Warehouses** – Allows adding items from multiple warehouses.
+### Force manual quantity confirmation {#ReturnPOForceManualQty}
 
-**Return Items only from the base document** – When checked, the return document's item list is restricted to items from the base document. Unchecking this option allows creating a return document with any items added to the list.
+When this option is checked, it requires manual confirmation of the previously entered quantity. Scanning a barcode alone will not confirm it automatically.
 
-**Return Items only from the base document for drafts** – Functions the same as the above option but applies specifically to draft documents.
+### Enable adding Items from different Warehouses {#ReturnPOEnableAddingItemDifferentWarehouse}
 
-**New Return PO: Supplier-Warehouse workflow** – Checking this option affects the workflow in how the Supplier form is displayed first. When this option is active, scanning a serial or batch number on the Warehouse selection window triggers the "Fast Scan," automatically selecting the warehouse, item, serial/batch, and quantity from the barcode and adding it to the document.
+Allows adding items from multiple warehouses.
 
-**Show Cost Dimensions** – Checking this checkbox Adds a button on the Quantity form (located next to the Back button) that opens the Cost Dimensions form.
+### Return Items only from the base document {#ReturnPOItemOnlyFromBaseDocument}
+
+When checked, the return document's item list is restricted to items from the base document. Unchecking this option allows creating a return document with any items added to the list.
+
+### Return Items only from the base document for drafts {#ReturnPOItemOnlyFromBaseDocumentOnDrafts}
+
+Functions the same as the above option but applies specifically to draft documents.
+
+### New Return PO: Supplier-Warehouse workflow {#ReturnPONewReturnSupplierWarehouse}
+
+Checking this option affects the workflow in how the Supplier form is displayed first. When this option is active, scanning a serial or batch number on the Warehouse selection window triggers the "Fast Scan," automatically selecting the warehouse, item, serial/batch, and quantity from the barcode and adding it to the document.
+
+### Show Cost Dimensions {#ReturnPOShowCostDimensions}
+
+Checking this checkbox Adds a button on the Quantity form (located next to the Back button) that opens the Cost Dimensions form.
 
 ---
 By configuring these options, businesses can tailor the return process to their preferences, ensuring that inventory management is more efficient and that all relevant document information is accurately reflected. 

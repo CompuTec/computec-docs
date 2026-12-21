@@ -107,7 +107,11 @@ export default async function createBaseConfigAsync(
 
     clientModules: ["./src/modules/gtag.ts"],
 
-    plugins: [...docsPlugins, path.resolve(__dirname, "../plugins/zoom/index.ts")],
+    plugins: [
+      ...docsPlugins,
+      path.resolve(__dirname, "../plugins/zoom/index.ts"),
+      path.resolve(__dirname, "../plugins/anchor-scroll/index.ts"),
+    ],
 
     themes: ["docusaurus-theme-search-typesense"],
 
