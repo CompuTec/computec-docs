@@ -14,7 +14,10 @@ For version **2.10.21.4**, the custom configuration for Pick and Pack would appe
 
 ![Pick and Pack](./media/cc-pick-and-pack.webp)
 
-**Pick and Pack Workflow** - You can select the sequence in which data is entered. Available options include: Default Workflow, Customer-Date Workflow, and Date-Customer Workflow.
+### Pick and Pack Workflow
+
+You can select the sequence in which data is entered. Available options include: Default Workflow, Customer-Date Workflow, and Date-Customer Workflow.
+
     <details>
     <summary>Click here to expand</summary>
     <div>
@@ -32,7 +35,10 @@ For version **2.10.21.4**, the custom configuration for Pick and Pack would appe
     </div>
     </details>
 
-**Update all picked content on transaction completion** – All selections made during the transaction are saved when the transaction is saved; the data selected during the transaction is not retained until the save button is clicked at the end.
+### Update all picked content on transaction completion
+
+All selections made during the transaction are saved when the transaction is saved; the data selected during the transaction is not retained until the save button is clicked at the end.
+
     <details>
     <summary>Click here to expand</summary>
     <div>
@@ -46,13 +52,21 @@ For version **2.10.21.4**, the custom configuration for Pick and Pack would appe
     </div>
     </details>
 
-**Enable adding Item Details when Warehouse has Bin Locations** – This option enables the addition of item details during a warehouse receipt when bin locations are defined, and quantities have not been allocated.
+### Enable adding Item Details when Warehouse has Bin Locations
 
-**Pick Items only with scanning** – This setting restricts item picking to barcode scanning only, preventing manual item selection.
+This option enables the addition of item details during a warehouse receipt when bin locations are defined, and quantities have not been allocated.
 
-**Force Manual quantity confirmation** – When enabled, this option requires manual confirmation of the quantity, even when a barcode is scanned (automated confirmation is disabled).
+### Pick Items only with scanning
 
-**Enable over-picking to base open document quantity** – By enabling this option, you can set a picking quantity higher than that specified in the related base document. If unchecked, it prevents over-picking.
+This setting restricts item picking to barcode scanning only, preventing manual item selection.
+
+### Force Manual quantity confirmation
+
+When enabled, this option requires manual confirmation of the quantity, even when a barcode is scanned (automated confirmation is disabled).
+
+### Enable over-picking to base open document quantity
+
+By enabling this option, you can set a picking quantity higher than that specified in the related base document. If unchecked, it prevents over-picking.
 
 ## New Pick and Pack
 
@@ -60,7 +74,10 @@ Starting from version **2.10.22.1**, the custom configuration for Pick and Pack 
 
     ![Pick and Pack](./media/pick-and-pack/cc-pick-and-pack.png)
 
-**Pick and Pack Workflow** - You can select the sequence in which data is entered. Available options include: Default Workflow, Customer-Date Workflow, and Date-Customer Workflow.
+### Pick and Pack Workflow {#PickAndPackWorkflowType}
+
+You can select the sequence in which data is entered. Available options include: Default Workflow, Customer-Date Workflow, and Date-Customer Workflow.
+
     <details>
     <summary>Click here to expand</summary>
     <div>
@@ -78,7 +95,9 @@ Starting from version **2.10.22.1**, the custom configuration for Pick and Pack 
     </div>
     </details>
 
-**After scanning item, auto return to: Storage Info, Quantity and Document Details** - This option allows you to change the window to which the application will return to after setting and confirming the quantity for an Item.
+### After scanning item, auto return to: Storage Info, Quantity and Document Details {#PickAndPackAfterScanningReturn}
+
+This option allows you to change the window to which the application will return to after setting and confirming the quantity for an Item.
 
     <details>
     <summary>Click here to expand</summary>
@@ -97,11 +116,17 @@ Starting from version **2.10.22.1**, the custom configuration for Pick and Pack 
     </div>
     </details>
 
-**Hide SU** - This option hides all settings related to creating or adding a Storage Unit (SU).
+### Hide SU {#PickAndPackHideSU}
 
-**Pick Items only with scanning** – This option restricts item picking to barcode scanning, preventing manual item selection.
+This option hides all settings related to creating or adding a Storage Unit (SU).
 
-**Force Manual quantity confirmation** – When enabled, this option requires manual confirmation of the quantity set, even if a barcode is scanned (automatic confirmation is disabled).
+### Pick Items only with scanning {#PickAndPackPickItemOnlyUseScanner}
+
+This option restricts item picking to barcode scanning, preventing manual item selection.
+
+### Force Manual quantity confirmation {#PickAndPackForceManualQty}
+
+When enabled, this option requires manual confirmation of the quantity set, even if a barcode is scanned (automatic confirmation is disabled).
 
 ## Changes
 

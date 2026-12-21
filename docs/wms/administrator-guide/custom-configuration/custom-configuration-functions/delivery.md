@@ -12,108 +12,162 @@ The **Delivery** settings allow you to configure how the **Delivery** transactio
 
 The following sections describe each available setting and its effect on the **Delivery** process.
 
-1. **Delivery workflow**: Select the workflow used when creating **Delivery** documents from **Pick Lists**.
+### Delivery workflow {#DeliveryWorkflowType}
 
-    <details>
-    <summary> Available options</summary>
-    <div>
-    - **Default Workflow**
+Select the workflow used when creating **Delivery** documents from **Pick Lists**.
 
-        ![Screenshot showing default workflow selection option in delivery workflow settings](./media/delivery/default-workflow.png)
+<details>
+<summary> Available options</summary>
+<div>
+- **Default Workflow**
 
-    - **Customer-Date Workflow**
+    ![Screenshot showing default workflow selection option in delivery workflow settings](./media/delivery/default-workflow.png)
 
-        ![Delivery workflow customer date option showing customer selection screen](./media/delivery/customer-selection.png) ![Delivery workflow customer date option showing date picker screen](./media/delivery/pick-date.png)
+- **Customer-Date Workflow**
 
-    - **Date-Customer Workflow**
+    ![Delivery workflow customer date option showing customer selection screen](./media/delivery/customer-selection.png) ![Delivery workflow customer date option showing date picker screen](./media/delivery/pick-date.png)
 
-        ![Delivery workflow date customer option showing date picker screen](./media/delivery/pick-date.png) ![Delivery workflow date customer option showing customer selection screen](./media/delivery/customer-selection.png)
-    </div>
-    </details>
+- **Date-Customer Workflow**
 
-2. **Scanned SU validation**: Controls how scanned **Storage Units** (**SUs**) are validated.
+    ![Delivery workflow date customer option showing date picker screen](./media/delivery/pick-date.png) ![Delivery workflow date customer option showing customer selection screen](./media/delivery/customer-selection.png)
+</div>
+</details>
 
-     <details>
-    <summary> Available options</summary>
-    <div>
-    - **Match selected Warehouse** – Only Storage Units from the selected warehouse can be scanned.
-    - **Match any base document Line** – Allows scanning only Storage Units that belong to the base document.
-    - **No validation** – No validation is performed.
+### Scanned SU validation {#DeliverySUValidationRule}
 
-    :::info[Note]
-    When creating a **Delivery** from a base document (for example, a **Sales Order**), the warehouse is inherited from the base document. In this case, the **Match** selected **Warehouse** option has no effect.
-    :::
-     </div>
-    </details>
+Controls how scanned **Storage Units** (**SUs**) are validated.
 
-3. **Display SU Only With Item From Base Document**: Displays only **Storage Units** that contain items included in the selected base document.
+ <details>
+<summary> Available options</summary>
+<div>
+- **Match selected Warehouse** – Only Storage Units from the selected warehouse can be scanned.
+- **Match any base document Line** – Allows scanning only Storage Units that belong to the base document.
+- **No validation** – No validation is performed.
 
-4. **Skip Storage unit details**: Skips the **Storage Unit Details** screen after scanning a **Storage Unit** and proceeds directly to the next step.
+:::info[Note]
+When creating a **Delivery** from a base document (for example, a **Sales Order**), the warehouse is inherited from the base document. In this case, the **Match** selected **Warehouse** option has no effect.
+:::
+ </div>
+</details>
 
-5. **Hide scanned SU on Item list**: By default, scanning a **Storage Unit** adds both the item quantity and a separate **Storage Unit** line to the item list. When enabled, only the item quantity is updated and the **Storage Unit** line is hidden.
+### Display SU Only With Item From Base Document {#DisplaySUOnlyWithItemFromBaseDocument}
 
-6. **Hide SU**: Hides **Storage Unit** information in the **Delivery** transaction.
+Displays only **Storage Units** that contain items included in the selected base document.
 
-7. **Show Project selection**: Displays the **Project Selection** window before the **Remarks** window.
+### Skip Storage unit details {#DeliverySkipStorageUnitDetails}
 
-8. **Default Project**: Selects the project automatically assigned to newly created **Delivery** documents.
+Skips the **Storage Unit Details** screen after scanning a **Storage Unit** and proceeds directly to the next step.
 
-9. **Enable saving to drafts**: Allows users to save **Delivery** transactions as draft documents.
+### Hide scanned SU on Item list {#DeliverySUHideScannedOnItemList}
 
-    ![Delivery remarks screen with save draft button visible on a mobile style interface](media/1.png)
+By default, scanning a **Storage Unit** adds both the item quantity and a separate **Storage Unit** line to the item list. When enabled, only the item quantity is updated and the **Storage Unit** line is hidden.
 
-10. **Enable saving documents when drafts ON**: When drafts are enabled, allows users to choose whether to save the transaction as a draft or as a final document.
+### Hide SU {#DeliveryHideSU}
 
-    ![Delivery save options screen with choice to save as draft or final document](media/2.png)
+Hides **Storage Unit** information in the **Delivery** transaction.
 
-11. **Scan DocNum on Base Document selection window**: Allows scanning the document number (**DocNum**) on the **Base Document** selection window instead of scanning the internal document entry (**DocEntry**).
+### Show Project selection {#ShowDeliveryProjectSelection}
 
-12. **Pick only preselected Batches and Serials**: Restricts batch and serial number selection to values already assigned in the source document. This option applies only when creating a **Delivery from a Pick List** or from a **Sales Order** with preassigned batches or serial numbers.
+Displays the **Project Selection** window before the **Remarks** window.
 
-13. **Pick only preselected Batches when using Pick List**: Displays only batches preselected in the **Pick List**.
+### Default Project {#DeliveryDefaultProject}
 
-14. **Forbid ordering greater quantities than on Order**: Prevents issuing a quantity greater than the quantity defined in the base document.
+Selects the project automatically assigned to newly created **Delivery** documents.
 
-    ![Delivery settings screenshot showing restriction on issuing larger quantities than ordered](media/3.png)
+### Enable saving to drafts {#TmpDelivery}
 
-15. **Enable adding attachments**: Allows users to attach files to **Delivery** documents.
+Allows users to save **Delivery** transactions as draft documents.
 
-16. **Block item adding by scanning**: Prevents adding new item lines by scanning item barcodes. Items must be selected manually.
+![Delivery remarks screen with save draft button visible on a mobile style interface](media/1.png)
 
-17. **Force manual quantity confirmation**: Requires users to manually confirm the entered quantity. Scanning a barcode does not automatically confirm the quantity.
+### Enable saving documents when drafts ON {#AllowNoDeliveryDraft}
 
-18. **Enable Packing Slip**: Enables **Packing Slip** support for **Delivery** documents.
+When drafts are enabled, allows users to choose whether to save the transaction as a draft or as a final document.
 
-19. **Disable Auto Allocation Batch/Serial Items When Source Document is Pick List and Item Issue Primarily by = "Bin Location"**: Disables automatic batch and serial number allocation when the source document is a **Pick List**, and the item is configured with ``Issue Primarily By = Bin Location``. Users must manually select the required batches or serial numbers during Delivery creation.
+![Delivery save options screen with choice to save as draft or final document](media/2.png)
 
-20. **Allow to change Document date**: Allows users to modify the **Document Date** before saving the Delivery document. When disabled, the **Document Date** cannot be changed in the **Delivery** transaction.
+### Scan DocNum on Base Document selection window {#DeliveryScanDocNumBaseDocument}
 
-21. **Allow to change Delivery date**: Allows users to modify the **Delivery Date** before saving the **Delivery** document. When disabled, the **Delivery Dat**e cannot be changed in the **Delivery** transaction.
+Allows scanning the document number (**DocNum**) on the **Base Document** selection window instead of scanning the internal document entry (**DocEntry**).
 
-22. **Show Cost Dimensions**: Displays a **Cost Dimensions** button on the **Quantity** screen, allowing users to assign cost dimensions during the transaction.
+### Pick only preselected Batches and Serials {#DeliveryPickOnlyPreSelectedBatchesAndSerials}
 
-23. **Hide Customer Ref. No. for Delivery from base document**: Hides the **Customer Ref. No. field** on the **Remarks** screen when creating a **Delivery** from a base document. If multiple base documents are used, the first available **Customer Reference Number** is still copied to the document.
+Restricts batch and serial number selection to values already assigned in the source document. This option applies only when creating a **Delivery from a Pick List** or from a **Sales Order** with preassigned batches or serial numbers.
 
-24. **Use Sales UoM from Base Document**: Displays quantities using the **Sales Unit of Measure** defined in the base document while processing actual inventory quantities.
+### Pick only preselected Batches when using Pick List {#DeliverycWhenUsingPickListPickOnlyPreSelectedBatches}
 
-    :::info[Note]
-    Saving **Delivery** drafts is not supported when this option is enabled.
-    :::
+Displays only batches preselected in the **Pick List**.
 
-25. **Skip SAP Allocation Quantity**: Disables **SAP Business One** automatic **Batch and Serial Number** allocation. This option is intended for custom allocation scenarios.
+### Forbid ordering greater quantities than on Order {#DeliveryBlockIssueMoreThanOnOrder}
 
-26. **Disable transaction during save**: Locks the transaction while it is being saved to prevent additional user actions until the save process is complete.
+Prevents issuing a quantity greater than the quantity defined in the base document.
 
-27. **Freight cost handling**: Defines how freight costs are copied from the base document.
+![Delivery settings screenshot showing restriction on issuing larger quantities than ordered](media/3.png)
 
-    <details>
-    <summary> Available options</summary>
-    <div>
-    - **Partial Freight** – Copies freight proportionally. This is the default behavior.
-    - **Full freight for first Delivery only** – Applies the full freight amount only to the first Delivery.
-    - **Always charge full freight** – Applies the full freight amount to every Delivery created from the base document.
-    </div>
-    </details>
+### Enable adding attachments {#DeliveryEnableAddAttachment}
+
+Allows users to attach files to **Delivery** documents.
+
+### Block item adding by scanning {#DeliveryPreventAddItemOnScan}
+
+Prevents adding new item lines by scanning item barcodes. Items must be selected manually.
+
+### Force manual quantity confirmation {#chbDeliveryPartScanBlockCode}
+
+Requires users to manually confirm the entered quantity. Scanning a barcode does not automatically confirm the quantity.
+
+### Enable Packing Slip {#DeliveryEnablePackingSlip}
+
+Enables **Packing Slip** support for **Delivery** documents.
+
+### Disable Auto Allocation Batch/Serial Items When Source Document is Pick List and Item Issue Primarily by = "Bin Location" {#DeliveryDisableAutoAllocationForPrimarilyByBin}
+
+Disables automatic batch and serial number allocation when the source document is a **Pick List**, and the item is configured with ``Issue Primarily By = Bin Location``. Users must manually select the required batches or serial numbers during Delivery creation.
+
+### Allow to change Document date {#DeliveryEditDocumentDate}
+
+Allows users to modify the **Document Date** before saving the Delivery document. When disabled, the **Document Date** cannot be changed in the **Delivery** transaction.
+
+### Allow to change Delivery date {#DeliveryEditDeliveryDate}
+
+Allows users to modify the **Delivery Date** before saving the **Delivery** document. When disabled, the **Delivery Dat**e cannot be changed in the **Delivery** transaction.
+
+### Show Cost Dimensions {#DeliveryShowCostDimensions}
+
+Displays a **Cost Dimensions** button on the **Quantity** screen, allowing users to assign cost dimensions during the transaction.
+
+### Hide Customer Ref. No. for Delivery from base document {#DeliveryHideCustomerRefNo}
+
+Hides the **Customer Ref. No. field** on the **Remarks** screen when creating a **Delivery** from a base document. If multiple base documents are used, the first available **Customer Reference Number** is still copied to the document.
+
+### Use Sales UoM from Base Document {#DeliveryUseSalesUoMFromBaseDocument}
+
+Displays quantities using the **Sales Unit of Measure** defined in the base document while processing actual inventory quantities.
+
+:::info[Note]
+Saving **Delivery** drafts is not supported when this option is enabled.
+:::
+
+### Skip SAP Allocation Quantity {#DeliverySkipSAPAllocationQuantity}
+
+Disables **SAP Business One** automatic **Batch and Serial Number** allocation. This option is intended for custom allocation scenarios.
+
+### Disable transaction during save {#DeliveryDisableTransaction}
+
+Locks the transaction while it is being saved to prevent additional user actions until the save process is complete.
+
+### Freight cost handling {#DeliveryFreightType}
+
+Defines how freight costs are copied from the base document.
+
+<details>
+<summary> Available options</summary>
+<div>
+- **Partial Freight** – Copies freight proportionally. This is the default behavior.
+- **Full freight for first Delivery only** – Applies the full freight amount only to the first Delivery.
+- **Always charge full freight** – Applies the full freight amount to every Delivery created from the base document.
+</div>
+</details>
 
 ## Legacy configuration (version 1.00)
 

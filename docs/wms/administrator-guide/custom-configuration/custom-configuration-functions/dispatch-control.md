@@ -10,23 +10,44 @@ The Dispatch Control feature enables enhanced management of the dispatch process
 
 ![Dispatch Control](./media/cc-dispatch-control.webp)
 
-**No. of Catalog numbers scans** – Defines the number of catalog number scans after which the application moves to the next step.
+## Options
 
-**Extra field for scanning VDA on confirmation window** – Allows the definition of a user-defined field for VDA scanning during the confirmation process.
+### No. of Catalog numbers scans {#DispatchControlVDANumberOfScan}
 
-**Extra Field for barcode prefix** – This option allows defining a prefix. Scanning a barcode with this prefix enables the user to proceed to the next step in the transaction.
+Defines the number of catalog number scans after which the application moves to the next step.
 
-**Enable Dispatch Control for Selected BPs only** – This option allows the definition of Dispatch Control exclusively for the selected Business Partners.
+### Extra field for scanning VDA on confirmation window {#DispatchControlExtraVieldOfScan}
 
-**Enable Dispatch Control for all Business Partners** – Activates Dispatch Control for every Business Partner.
+Allows the definition of a user-defined field for VDA scanning during the confirmation process.
 
-**Enable DocNum scanning on the Delivery selection window** – Allows scanning by document number (when unchecked, scanning is based on content).
+### Extra Field for barcode prefix {#DispatchControlExtraFieldScanPrefix}
 
-**Check Items by quantity per package** – Allows checking items by quantity per package. For example, if there are four packages of 25 pieces each, the user will be required to scan 25 pieces four times, not 100 pieces in one scan.
+This option allows defining a prefix. Scanning a barcode with this prefix enables the user to proceed to the next step in the transaction.
 
-**Don't check Item when Package Number Not Filled Up** – When checked, a row is not validated if the package number is incomplete.
+### Enable Dispatch Control for Selected BPs only {#DispatchControlCustomerVerifyPartNumbers}
 
-**Check Quantity** – Validates the quantity by scanning a barcode. Moving to the next step is not allowed unless the correct quantity is scanned. If an error occurs, the user must click the "x" button and restart the process. Manual entry of quantity is disabled; it works only through scanning.
+This option allows the definition of Dispatch Control exclusively for the selected Business Partners.
+
+### Enable Dispatch Control for all Business Partners {#DispatchControlVerificationAllBusinessPartners}
+
+Activates Dispatch Control for every Business Partner.
+
+### Enable DocNum scanning on the Delivery selection window {#chbCommonDispatchControlScanDocNumDelivery}
+
+Allows scanning by document number (when unchecked, scanning is based on content).
+
+### Check Items by quantity per package {#DispatchControlCheckItemViaQuantityPerPackage}
+
+Allows checking items by quantity per package. For example, if there are four packages of 25 pieces each, the user will be required to scan 25 pieces four times, not 100 pieces in one scan.
+
+### Don't check Item when Package Number Not Filled Up {#DispatchControlDontCheckItemWhenPackageNumberNotFilledUp}
+
+When checked, a row is not validated if the package number is incomplete.
+
+### Check Quantity {#DispatchControlCheckQuantity}
+
+Validates the quantity by scanning a barcode. Moving to the next step is not allowed unless the correct quantity is scanned. If an error occurs, the user must click the "x" button and restart the process. Manual entry of quantity is disabled; it works only through scanning.
+
     <details>
     <summary> to expand</summary>
     <div>
@@ -34,11 +55,18 @@ The Dispatch Control feature enables enhanced management of the dispatch process
     </div>
     </details>
 
-**Enable scanning by Item** – Allows scanning by item (applies when batches do not manage an item).
+### Enable scanning by Item {#DispatchControlCheckOnlyForItem}
 
-**Use Oddete Scanner BarCode when scanning Business PartNumber** – Enables adjusting batch number scanning according to the Odette standard for Business Partner part numbers.
+Allows scanning by item (applies when batches do not manage an item).
 
-**No. of Package numbers scans** – Defines the number of package number scans after which the application moves to the next step
+### Use Oddete Scanner BarCode when scanning Business PartNumber {#DispatchControlUsedOddeteScannerBarCodeWhenScanBussinesPartNumber}
+
+Enables adjusting batch number scanning according to the Odette standard for Business Partner part numbers.
+
+### No. of Package numbers scans {#DispatchControlPackageCodeNumberOfScan}
+
+Defines the number of package number scans after which the application moves to the next step
+
     <details>
     <summary>Click here to expand</summary>
     <div>
@@ -46,13 +74,21 @@ The Dispatch Control feature enables enhanced management of the dispatch process
     </div>
     </details>
 
-**Extra field for scanning Package Number on confirmation window** – Allows defining a user-defined field for scanning the package number during the final form of the transaction.
+### Extra field for scanning Package Number on confirmation window {#tbxDispatchControlPackageNumberExtraVieldOfScan}
 
-**Extra field for Package Number barcode prefix** – This option allows defining a prefix for the package number barcode.
+Allows defining a user-defined field for scanning the package number during the final form of the transaction.
 
-**Enable checking Package Number for selected BP's only** – This option Allows checking the package number only for the selected Business Partners.
+### Extra field for Package Number barcode prefix {#DispatchControlPackageNumberExtraVieldScanPrefix}
 
-**Verify Business Partner part numbers for the first Item in SU** – This option checks the U_PackageNumber and Business Partner part number only for the first item in the Stock Unit (SU).
+This option allows defining a prefix for the package number barcode.
+
+### Enable checking Package Number for selected BP's only {#DispatchControlBPVerifyPackageNumber}
+
+This option Allows checking the package number only for the selected Business Partners.
+
+### Verify Business Partner part numbers for the first Item in SU {#DispatchControlVerifyBPPartNumberForFirstItemInSU}
+
+This option checks the U_PackageNumber and Business Partner part number only for the first item in the Stock Unit (SU).
 
 ## Changes
 

@@ -10,55 +10,107 @@ This guide provides an overview of the available settings in the Common tab, exp
 
 ![Common](./media/common/cc-common.png)
 
-**CompuTec Weight Service web address** – This option enables CompuTec Weight integration. After enabling the checkbox, enter the CompuTec Weight web address (found in General options in CompuTec Weight). Test the connection using the "Test" button.
+## Options
 
-**CompuTec Labels web address** – This option activates CompuTec Labels integration. Use the "Test" button to verify the connection. After enabling the checkbox, enter the CompuTec Labels web address (found in the CompuTec WMS Client options).
+### CompuTec Weight Service web address {#CommonCheckWebAdressCTWeightService}
 
-**Mandatory printer selection** – Checking this option prevents opening any CompuTec WMS transaction without previously choosing a printer in the client settings.
+This option enables CompuTec Weight integration. After enabling the checkbox, enter the CompuTec Weight web address (found in General options in CompuTec Weight). Test the connection using the "Test" button.
 
-**Select printer on CompuTec WMS client each time a new user logs in** – Each user is required to select a printer in the CompuTec WMS options upon logging into the WMS client.
+### CompuTec Labels web address {#CommonCheckWebAdressCTLabel}
 
-**Retrieve printer data for each user from SAP settings** – This option is related to CompuTec Labels and is available only when the 'CT Labels web address' option is enabled. By default, printers can be selected from the options provided in the CompuTec WMS client. However, if this checkbox is selected, printer information will be retrieved from SAP Business One settings.
+This option activates CompuTec Labels integration. Use the "Test" button to verify the connection. After enabling the checkbox, enter the CompuTec Labels web address (found in the CompuTec WMS Client options).
 
-**Retrieve printer name from SQL Query in CompuTec Labels** – the name of a printer is taken from SQL query set up in CompuTec Labels settings instead of taking it from SAP Business One or CompuTec WMS
+### Mandatory printer selection {#CommonRequiredChoiceOfThePrinter}
 
-**Display printing buttons** – Shows label printing buttons for specific functions.
+Checking this option prevents opening any CompuTec WMS transaction without previously choosing a printer in the client settings.
 
-**Number of part number scan** – Defines the number of times a Business Partner part number must be verified during a transaction.
+### Select printer on CompuTec WMS client each time a new user logs in {#CommonChoosePrinterOnClientWMSEachTimeNewUserLogin}
 
-**Verify uniqueness SU Labels** – Verifies whether an SU number already exists in the system, ensuring that each SU number for a specific delivery is unique.
+Each user is required to select a printer in the CompuTec WMS options upon logging into the WMS client.
 
-**Verify Business Partner part numbers** – Verifies Business Partner delivery documents by comparing the base document’s Business Partner to the one scanned or added during the delivery transaction. Clicking a button next to this option leads to a list of Business Partners that can be selected.
+### Retrieve printer data for each user from SAP settings {#CommonPrinterNameForUserSettingsInSAP}
 
-**Verify Business Partner part numbers for the first Item in SU when CardCode is empty on Delivery** – this option is related to the one above. It defines an additional Business Partner part number verification for the first position in an SU.
+This option is related to CompuTec Labels and is available only when the 'CT Labels web address' option is enabled. By default, printers can be selected from the options provided in the CompuTec WMS client. However, if this checkbox is selected, printer information will be retrieved from SAP Business One settings.
 
-**Always verify Business Partner part numbers for the first Item in SU on Delivery** – It defines an additional Business Partner part number verification for the first position in an SU.
+### Retrieve printer name from SQL Query in CompuTec Labels {#CommonGetPrinterNameFromSQLQueryInCTLabelTransaction}
 
-**Define available quantity for Item/Batch in Quantity field** – Automatically populates the Quantity field with the available quantity of a specific item or batch when checked.
+the name of a printer is taken from SQL query set up in CompuTec Labels settings instead of taking it from SAP Business One or CompuTec WMS
 
-**Only picked quantity to be saved to Draft Documents** – Ensures only the picked quantity is saved in document draft.
+### Display printing buttons {#CommonShowPrintngButtons}
 
-**Document Numbering Series selection on the first window** – Allows document series selection on the first screen of a transaction.
+Shows label printing buttons for specific functions.
 
-**Display switch to PDC button** – Displays a button to switch to the PDC module.
+### Number of part number scan {#CommonVDANumberOfScan}
 
-**Delete draft document after document save (default document will be closed)** – This options causes deleting the draft document once the final document is saved.
+Defines the number of times a Business Partner part number must be verified during a transaction.
 
-**TimeLog: Collect data about action arguments** – Logs detailed information by saving the full object sent to the server. It is an extension of the TimeLog option: Increases log file size with this option turned on, but it provides richer data for analysis.
+### Verify uniqueness SU Labels {#CommonSUVerifySULabels}
 
-**Enable negative quantity on UDF fields** –  Allows users to enter negative quantities in the UDF fields
+Verifies whether an SU number already exists in the system, ensuring that each SU number for a specific delivery is unique.
 
-**Weight Scale auto-complete quantity** – Automatically fills quantity fields with weight scale measurements upon saving.
+### Verify Business Partner part numbers {#CommonCustomerVerifyPartNumbers}
 
-**Block change manual quantity** – Defines the inactivity period (in seconds) after which users are logged out.
+Verifies Business Partner delivery documents by comparing the base document’s Business Partner to the one scanned or added during the delivery transaction. Clicking a button next to this option leads to a list of Business Partners that can be selected.
 
-**Client connection time out (second)** – time of inactivity after which a user is logged off
+### Verify Business Partner part numbers for the first Item in SU when CardCode is empty on Delivery {#CommonVerifyBPPartNumberForFirstItemInSUWhenCardCodeEmpty}
 
-**Skip none item allocation quantity** – when the checkbox is checked, quantity of Items managed by neither Batch nor Serial Numbers is not detracted by the already allocated (e.g., on Pick Lists) quantity. To work correctly on, the option required related options to be checked for needed transactions (Delivery – skip SAP Allocation Quantity, Stock Transfer – skip SAP Allocation Quantity).
+this option is related to the one above. It defines an additional Business Partner part number verification for the first position in an SU.
 
-**Open Telemetry Endpoint URL** – Specifies an address for sending diagnostic data from the Android application.
+### Always verify Business Partner part numbers for the first Item in SU on Delivery {#CommonVerifyBPPartNumberForFirstItemInSUOnDelivery}
 
-**SAP Batch/Serial generators SP** - Enables administrators to define templates for batches or serials directly in the database without using CompuTec ProcessForce.
+It defines an additional Business Partner part number verification for the first position in an SU.
+
+### Define available quantity for Item/Batch in Quantity field {#CommonSetAvailableQuantityInWorkflowQuantity}
+
+Automatically populates the Quantity field with the available quantity of a specific item or batch when checked.
+
+### Only picked quantity to be saved to Draft Documents {#CommonDraftSaveQtyOnlyPickedItems}
+
+Ensures only the picked quantity is saved in document draft.
+
+### Document Numbering Series selection on the first window {#CommonSetDocumentSeriesOnFirstScreen}
+
+Allows document series selection on the first screen of a transaction.
+
+### Display switch to PDC button {#PDCSwitch}
+
+Displays a button to switch to the PDC module.
+
+### Delete draft document after document save (default document will be closed) {#CommonDeleteDraftAfterSaveAsDocument}
+
+This options causes deleting the draft document once the final document is saved.
+
+### TimeLog: Collect data about action arguments {#CommonLogTimeContent}
+
+Logs detailed information by saving the full object sent to the server. It is an extension of the TimeLog option: Increases log file size with this option turned on, but it provides richer data for analysis.
+
+### Enable negative quantity on UDF fields {#CommonEnableNegativeQtyOnUDF}
+
+Allows users to enter negative quantities in the UDF fields
+
+### Weight Scale auto-complete quantity {#CommonWeightScaleAutoCompleteQty}
+
+Automatically fills quantity fields with weight scale measurements upon saving.
+
+### Block change manual quantity {#CommonBlockManualChangeQuantity}
+
+Defines the inactivity period (in seconds) after which users are logged out.
+
+### Client connection time out (second) {#CommonClientConncetionTimeOut}
+
+time of inactivity after which a user is logged off
+
+### Skip none item allocation quantity {#CommonSkipNoneItemAllocationQuantity}
+
+when the checkbox is checked, quantity of Items managed by neither Batch nor Serial Numbers is not detracted by the already allocated (e.g., on Pick Lists) quantity. To work correctly on, the option required related options to be checked for needed transactions (Delivery – skip SAP Allocation Quantity, Stock Transfer – skip SAP Allocation Quantity).
+
+### Open Telemetry Endpoint URL {#CommonOpenTelemetryEndpointUrl}
+
+Specifies an address for sending diagnostic data from the Android application.
+
+### SAP Batch/Serial generators SP {#BatchGeneratorSP}
+
+Enables administrators to define templates for batches or serials directly in the database without using CompuTec ProcessForce.
 
     ![SAP Batch](./media/common/sap-batch.png)
 
