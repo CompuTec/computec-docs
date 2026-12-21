@@ -80,7 +80,7 @@ To fix this problem, follow these steps:
     - **CompuTec AppEngine**: `appengine.company.com`
     - **SAP Business One services**: `b1server.company.com`
 
-2. Add the new host name to the CompuTec AppEngine certificate. You can add it when you click **Generate self-signed certificate** on the **Certificates** tab of the instance. If you use your own certificate, make sure that it includes the new host name.
+2. Add the new host name to the CompuTec AppEngine certificate. You can add it when you click **Generate self-signed certificate** in the **CompuTec AppEngine Administration Panel** > **AppEngine Servers** > **Certificates**. If you use your own certificate, make sure that it includes the new host name.
 
     ![CompuTec AppEngine Administration Panel screenshot showing the Certificates configuration section with options to generate a self-signed certificate or upload a certificate.](media/cert-ae-troubleshooting.png)
 
