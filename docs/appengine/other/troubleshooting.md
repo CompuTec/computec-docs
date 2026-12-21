@@ -49,30 +49,56 @@ By default, CompuTec AppEngine uses the following values:
 Increase `MaxConnectLockTime` only when legitimate operations require more time to complete. The value should be greater than the expected duration of the longest operation performed in your environment.
 :::
 
-## Problem: CompuTec WebClient Start can't be opened when CompuTec AppEngine and SAP Business One Web Client use the same host name
+## Problem: SAP Business One services can't be opened when they use the same host name as CompuTec AppEngine
 
-In some environments, **CompuTec AppEngine** and the **SAP Business One Web Client** may be configured to use the same host name.
+CompuTec AppEngine and SAP Business One services use the same host name, for example `b1server.company.com`. After users open CompuTec AppEngine in the browser, they can't open **CompuTec WebClient Start** or other SAP Business One services on that host name. A different port isn't enough: the problem also occurs when each application uses its own port.
 
-After logging in to CompuTec AppEngine, users may be unable to open **CompuTec WebClient Start** or other applications within the **SAP Business One Web Client**.
+The browser shows one of these errors:
 
-This happens because SAP Business One limits the size of HTTP request headers. When both applications use the same host name, authentication cookies created by CompuTec AppEngine are also included in requests sent to the SAP Business One Web Client. In some cases, this causes the request size to exceed SAP's limit and the request is rejected.
+| SAP Business One service | Error |
+| --- | --- |
+| SAP Business One Web Client | `HTTP 431` |
+| System Landscape Directory (SLD) | `HTTP 400` |
+| Keycloak (SAP Business One authentication) | `HTTP 431` or a certificate error |
+| Service Layer | `The request is rejected.` |
+
+This happens because browsers keep cookies and security policies for each host name, not for each port:
+
+- **Cookies**: the browser sends CompuTec AppEngine authentication cookies with every request to the host name, also with requests to SAP Business One services. SAP Business One limits the size of HTTP request headers and rejects requests that are too large.
+- **HSTS**: CompuTec AppEngine sends an HTTP Strict Transport Security (HSTS) header, which is valid for 30 days. After the browser trusts the CompuTec AppEngine certificate, it applies this policy to the whole host name. When an SAP Business One service on the same host name uses a certificate that the browser doesn't trust, the browser shows a certificate error without the option to proceed to the page.
+
+:::warning
+CompuTec AppEngine must not use the same host name as SAP Business One services. This is a requirement of a supported configuration. CompuTec AppEngine doesn't change this behavior.
+:::
 
 ### Solution
 
-Configure **CompuTec AppEngine** and the **SAP Business One Web Client** to use different host names.
+To fix this problem, follow these steps:
 
-Using separate host names prevents **CompuTec AppEngine** authentication cookies from being sent with **SAP Business One Web Client** requests and helps avoid HTTP header size limitations enforced by SAP.
+1. Configure CompuTec AppEngine to use a host name that no SAP Business One service uses. For example:
 
-For example:
+    - **CompuTec AppEngine**: `appengine.company.com`
+    - **SAP Business One services**: `b1server.company.com`
 
-- **CompuTec AppEngine**: `appengine.company.com`
-- **SAP Business One Web Client**: `webclient.company.com`
+2. Add the new host name to the CompuTec AppEngine certificate. You can add it when you click **Generate self-signed certificate** on the **Certificates** tab of the instance. If you use your own certificate, make sure that it includes the new host name.
 
-After updating the configuration:
+    ![CompuTec AppEngine Administration Panel screenshot showing the Certificates configuration section with options to generate a self-signed certificate or upload a certificate.](media/cert-ae-troubleshooting.png)
 
-1. Clear the browser cache and cookies.
-2. Log in to both applications again.
-3. Verify that **CompuTec WebClient Start** opens correctly.
+3. On every computer that opened CompuTec AppEngine on the shared host name, remove the browser data for that host name:
+
+    - Delete the HSTS policy of the host name. In Google Chrome or Microsoft Edge, open `chrome://net-internals/#hsts` (in Microsoft Edge, `edge://net-internals/#hsts`), enter the host name in **Delete domain security policies**, and click **Delete**. If you don't delete the policy, it expires after 30 days.
+    - Delete the cookies of the host name. You don't need to delete all cookies, only the cookies of this host name.
+
+        :::info[note]
+        Clearing the browser cache and cookies doesn't remove the HSTS policy.
+        :::
+
+4. Log in to **CompuTec AppEngine** with the new host name, and log in to **SAP Business One** again.
+5. Done! **CompuTec WebClient Start** and the other SAP Business One services open correctly.
+
+:::tip
+Until you change the host name, you can use a temporary workaround on the CompuTec AppEngine server: open CompuTec AppEngine at `https://localhost:<CompuTec AppEngine port>`. The browser keeps cookies and the HSTS policy for `localhost` apart from the shared host name, so SAP Business One services on that host name stay available.
+:::
 
 ## Problem: CompuTec WebClient Start can't be opened after the CompuTec AppEngine update
 
