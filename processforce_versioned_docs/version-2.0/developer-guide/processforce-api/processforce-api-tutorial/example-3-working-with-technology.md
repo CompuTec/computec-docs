@@ -77,7 +77,7 @@ When adding Operations to a Resource, follow these steps:
     - **Updating BillOfMaterial Setting**
         - Create `BillOfMaterialObject`
         - Load data from the database using the `GetByItemCodeAndRevision` method
-        - Add new Routing (note that setting `bom.Routing.U_RtgCode` will cause loading of all data to Bill of Material object)
+        - Add new Routing (note that setting `bom.Routing.U_RtgCode` will cause loading of all data to Bill of Materials object)
         - Update Object
 
             ```csharp
@@ -92,7 +92,7 @@ When adding Operations to a Resource, follow these steps:
                     bom.Update();
                 }
             else
-                Console.WriteLine("Bill of material was not found.");
+                Console.WriteLine("Bill of materials was not found.");
             ```
 
 ---

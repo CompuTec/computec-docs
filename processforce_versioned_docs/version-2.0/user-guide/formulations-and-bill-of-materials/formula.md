@@ -92,7 +92,7 @@ It is possible to incorporate [User-Defined Fields (UDFs)](/docs/processforce/ad
 
 ## Yield Formulas
 
-To be able to calculate Yield in the Bill Of Material and Manufacturing Order, you have to replace Default formulas in General Settings:
+To be able to calculate Yield in the Bill Of Materials and Manufacturing Order, you have to replace Default formulas in General Settings:
 
 - Items
 

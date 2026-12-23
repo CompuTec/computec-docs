@@ -52,7 +52,7 @@ Set the correct Warehouse code in the BOM_Items.csv file for itemCode LM4029MC o
 
 **Resolution**
 
-None of the Items in Bill of Material of type external is marked as Subcontracting Item
+None of the Items in Bill of Materials of type external is marked as Subcontracting Item
 
 ## Exception: At Least one Non-stock item must be set as Subcontracting Item {#exception-2}
 

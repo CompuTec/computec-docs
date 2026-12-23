@@ -17,7 +17,7 @@ This guide displays options relevant to SAP Business One's MRP functionality.
 
 To ensure accurate MRP execution in SAP Business One, consider the following configuration steps:
 
-- Verify that synchronization between the CompuTec ProcessForce Bill of Material (BOM) and Manufacturing Orders with SAP Business One is enabled.
+- Verify that synchronization between the CompuTec ProcessForce Bill of Materials (BOM) and Manufacturing Orders with SAP Business One is enabled.
 - If the synchronization checkbox is left unchecked, BOMs created in CompuTec ProcessForce will not sync with SAP Business One.
 
     ![General BOM settings](./media/mrp-related-configuration/general-bom.webp)
@@ -85,7 +85,7 @@ For instructions on creating a document series, click [here](../../document-numb
 
 For businesses that manufacture Coproducts, completing this configuration is essential for CompuTec ProcessForce to integrate with SAP Business One MRP functions.
 
-SAP Business One does not inherently support Coproducts within its Bill of Material (BOM) functionality. To address this, during the synchronization of the Bill of Manufacturing and Manufacturing Order, a dummy BOM is created. In this setup:
+SAP Business One does not inherently support Coproducts within its Bill of Materials (BOM) functionality. To address this, during the synchronization of the Bill of Manufacturing and Manufacturing Order, a dummy BOM is created. In this setup:
 
 - The Coproduct serves as the parent item.
 - The Default Component, as defined in this configuration, is set as the component item.

@@ -27,7 +27,7 @@ An example of how to use the Bulk functionality is below. Please note that setti
 
 The following example creates a list of ManufacturingOrderItems objects that have a BillOfMaterial object from the IManufacturingOrder collection and then takes the whole list of such BOM objects at once.
 
-Object Items in the first line contain Items object from ManufacturingOrder UDO object and function GetBomCode at the end of the second line is returning Code of Bill of Material object for the specified U_ItemCode and U_Revision.
+Object Items in the first line contain Items object from ManufacturingOrder UDO object and function GetBomCode at the end of the second line is returning Code of Bill of Materials object for the specified U_ItemCode and U_Revision.
 
 ```csharp
 var list = Items.Where(p => (p as ManufacturingOrderItems).IsRowFilled() && ItemUtils.Technology.BillOfMaterialExists(Token, p.U_ItemCode, p.U_Revision));
@@ -38,7 +38,7 @@ var boms = BulkUdoConverter.GetBulkObjects<string, IBillOfMaterial>(Token, Objec
 
 Better performance could be obtained by changing the implementation filling of U_ItemCode and U_Revision into filling U_BOMCode and U_ReferenceDicitionary properties of Manufacturing Order UDO.
 
-Function GetBomCode at the end of the second line returns the Code of Bill of Material object for the specified U_ItemCode and U_Revision.
+Function GetBomCode at the end of the second line returns the Code of Bill of Materials object for the specified U_ItemCode and U_Revision.
 
 Example:
 

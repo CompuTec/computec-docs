@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Bill of Materials form Header
 
-The Bill of Materials (BOM) Header form enables users to define the structure of a Bill of Material for a final product or a component used in another Bill of Material. This feature ensures precise material management and production planning.
+The Bill of Materials (BOM) Header form enables users to define the structure of a Bill of Materials for a final product or a component used in another Bill of Materials. This feature ensures precise material management and production planning.
 
 To access Bill of Materials form Header, navigate to:
 

@@ -6,7 +6,7 @@ sidebar_position: 4
 
 In the Bill of Materials (BoM) module, the CoProducts tab plays a crucial role in managing the additional components produced alongside the parent product. This tab allows users to accurately define, track, and allocate CoProducts within the production process.
 
-To access CoProducts tab, navigate to: **Production** > **Bill of Materials** > **Bill of Material** > **Co-Products**
+To access CoProducts tab, navigate to: **Production** > **Bill of Materials** > **Bill of Materials** > **Co-Products**
 
 ![CoProducts tab](media/bom-coproducts/bill-of-materials.png)
 

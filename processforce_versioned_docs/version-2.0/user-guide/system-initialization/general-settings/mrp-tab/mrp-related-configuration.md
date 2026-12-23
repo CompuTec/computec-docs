@@ -17,9 +17,9 @@ This page displays options relevant to SAP Business One's MRP functionality.
 
 **When running SAP Business One MRP please ensure the following**
 
-- Ensure synchronization between the CompuTec ProcessForce Bill of Material (BOM) and Manufacturing Order with SAP Business One.
+- Ensure synchronization between the CompuTec ProcessForce Bill of Materials (BOM) and Manufacturing Order with SAP Business One.
 - If the sync box is left unchecked, Bill of Materials created in CompuTec ProcessForce will not synchronize with SAP Business One.
-- To synchronize a Bill of Material from CompuTec ProcessForce to SAP Business One, simply modify any data element within the CompuTec ProcessForce BOM and click update. This action triggers the synchronization.
+- To synchronize a Bill of Materials from CompuTec ProcessForce to SAP Business One, simply modify any data element within the CompuTec ProcessForce BOM and click update. This action triggers the synchronization.
 - Even if Coproducts are not being used, reviewing the Coproducts section below is still recommended.
 - Synchronization enables supply and demand details from CompuTec ProcessForce Manufacturing Orders to update and integrate with SAP Business One features, including::
   - Item Master Data -> Inventory Tab -> Committed and Ordered fields
@@ -81,7 +81,7 @@ For instructions on creating a document series, click [here](../../document-numb
 
 For businesses that manufacture Coproducts, completing this configuration is essential for CompuTec ProcessForce to integrate with SAP Business One MRP functions.
 
-SAP Business One does not inherently support Coproducts within its Bill of Material (BOM) functionality. To address this, during the synchronization of the Bill of Manufacturing and Manufacturing Order, a dummy BOM is created. In this setup:
+SAP Business One does not inherently support Coproducts within its Bill of Materials (BOM) functionality. To address this, during the synchronization of the Bill of Manufacturing and Manufacturing Order, a dummy BOM is created. In this setup:
 
 - The Coproduct serves as the parent item.
 - The Default Component, as defined in this configuration, is set as the component item.

@@ -29,9 +29,9 @@ To successfully manage subcontracting procedures, accurate master data settings 
 
   ![Service to be Purchased](./media/master-data-settings/sub-contract-service-item-01.png)
 
-## Bill of Material
+## Bill of Materials
 
-- Create a Bill of Material for the Sub-Assembly to define which items are needed.
+- Create a Bill of Materials for the Sub-Assembly to define which items are needed.
 - Items can be configured as either "Manual" or "Backflush".
   - Set to "Backflush" if you don’t want to track the confirmed consumption of inventory from the subcontractor.
   - Set to "Manual" if you prefer to confirm consumption either by the production planner or the subcontractor themselves.
@@ -39,10 +39,10 @@ To successfully manage subcontracting procedures, accurate master data settings 
 - Within the Items Tab, add the Item for the Service to be Purchased.
 - The Warehouse for the Item represents the subcontractor warehouse where the inventory is moved to and related inventory transactions performed.
 
-  ![Bill of Material](./media/master-data-settings/bill-of-material.png)
+  ![Bill of Materials](./media/master-data-settings/bill-of-material.png)
 - For this Item, check the column "Subcontracting Item".
 
-  ![Bill of Material](./media/master-data-settings/bill-of-material-01.png)
+  ![Bill of Materials](./media/master-data-settings/bill-of-material-01.png)
 
 ## Item Costing
 

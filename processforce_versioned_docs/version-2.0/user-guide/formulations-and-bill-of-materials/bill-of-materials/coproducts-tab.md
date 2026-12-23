@@ -10,7 +10,7 @@ In the Bill of Materials (BoM) module, the CoProducts tab plays a crucial role i
 To access CoProducts tab, navigate to:
 
 :::note
-    Production → Bill of Materials → Bill of Material → CoProducts Tab
+    Production → Bill of Materials → Bill of Materials → CoProducts Tab
 :::
 
 ![CoProducts tab](./media/bom-coproducts/bill-of-materials-coproducts.webp)

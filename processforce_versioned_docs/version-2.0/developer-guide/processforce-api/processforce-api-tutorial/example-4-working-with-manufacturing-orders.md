@@ -16,7 +16,7 @@ CompuTec ProcessForce API allows you to efficiently create and update manufactur
     IManufacturingOrder mor = company.CreatePFObject(CompuTec.ProcessForce.API.Core.ObjectTypes.ManufacturingOrder);
     ```
 
-2. Set which Bill of Material object you want to copy from:
+2. Set which Bill of Materials object you want to copy from:
 
     ```csharp
     //Set ItemCode if BillOfmaterial does not have a Revision 

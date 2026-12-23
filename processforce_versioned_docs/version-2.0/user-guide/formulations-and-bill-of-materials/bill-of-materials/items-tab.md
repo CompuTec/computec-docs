@@ -9,7 +9,7 @@ In the Bill of Materials (BOM) module, the Items tab plays a crucial role in def
 To access Items tab, navigate to:
 
 :::note Path
-    Production → Bill of Materials → Bill of Material → Items Tab
+    Production → Bill of Materials → Bill of Materials → Items Tab
 :::
 
 ---

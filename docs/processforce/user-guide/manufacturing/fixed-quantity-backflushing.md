@@ -8,7 +8,7 @@ Fixed Quantity Backflushing automates the consumption of materials in production
 
 ---
 
-## Bill of Material and Manufacturing Order
+## Bill of Materials and Manufacturing Order
 
 To backflush the total quantity of an Item based on a partial or a full quantity production receipt, select the "Fixed Backflush" option:
 

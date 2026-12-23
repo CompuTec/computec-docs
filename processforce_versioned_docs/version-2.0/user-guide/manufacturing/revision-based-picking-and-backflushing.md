@@ -28,7 +28,7 @@ The Revision Code is recorded in the batch master data, allowing precise selecti
 
     ![Batch Master Data](./media/revision-based-picking/batch-master-data-revision.webp)
 
-## Bill of Material
+## Bill of Materials
 
 The Revision Code is displayed in the Bill of Materials form, ensuring consistency in production planning:
 

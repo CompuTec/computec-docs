@@ -6,7 +6,7 @@ sidebar_position: 3
 
 In the Bill of Materials (BOM) module, the Items tab plays a crucial role in defining the components required to produce a parent product. This section allows users to manage and configure the materials, quantities, and related settings essential for the manufacturing process.
 
-To access Items tab, navigate to: **Production** > **Bill of Materials** > **Bill of Material** > **Items**
+To access Items tab, navigate to: **Production** > **Bill of Materials** > **Bill of Materials** > **Items**
 
 ![alt text](media/bom-items/bill-of-materials-items.png)
 

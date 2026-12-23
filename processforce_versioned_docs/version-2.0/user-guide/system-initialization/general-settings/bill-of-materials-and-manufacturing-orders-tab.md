@@ -24,7 +24,7 @@ Administration → System Initialization → General Settings → ProcessForce t
 
 CompuTec ProcessForce offers a versatile approach for defining the relationships between parent items, coproducts, scrap, phantoms, scrap percentages, and factors.
 
-When a Bill of Material is created, these default formats are automatically assigned to each item. The formula, as shown, is included in this tab during the installation of CompuTec ProcessForce.
+When a Bill of Materials is created, these default formats are automatically assigned to each item. The formula, as shown, is included in this tab during the installation of CompuTec ProcessForce.
 
 ![Formulas](./media/bom-mor/general-settings-bill-of-materials-and-manufacturing-orders-formulas.webp)
 

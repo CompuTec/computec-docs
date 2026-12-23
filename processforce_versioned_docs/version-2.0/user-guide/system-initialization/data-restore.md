@@ -46,13 +46,13 @@ When changes are made to Item Descriptions—for example, through DTW or PowerSh
 
 **Key Considerations for BOM Synchronization**:
 
-- Synchronization always flows from CompuTec ProcessForce to SAP Business One. Creating or updating a CompuTec ProcessForce BOM will overwrite the corresponding SAP Business One Bill of Material.
+- Synchronization always flows from CompuTec ProcessForce to SAP Business One. Creating or updating a CompuTec ProcessForce BOM will overwrite the corresponding SAP Business One Bill of Materials.
 - The "Enable Bill of Materials synchronization between CompuTec ProcessForce and SAP Business One" option must be enabled in General Settings (under ProcessForce → Bill of Materials and Manufacturing Orders section).
-- Only Bill of Material variants with the "Is MRP Default" checkbox selected will be used for synchronization:
+- Only Bill of Materials variants with the "Is MRP Default" checkbox selected will be used for synchronization:
 
 Click [here](../system-initialization/general-settings/overview.md) to find out more about General Settings.
 
-Only a Bill of Material variant with Is MRP Default check box checked on the Item Details form will be used for synchronization:
+Only a Bill of Materials variant with Is MRP Default check box checked on the Item Details form will be used for synchronization:
 
 ![MRP Default](./media/data-restore/item-details-mrp-default.webp)
 

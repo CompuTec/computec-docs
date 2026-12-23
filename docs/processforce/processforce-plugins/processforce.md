@@ -271,8 +271,8 @@ If you enable **Additional Batch Details Creator**, CompuTec AppEngine handles B
 | Item Master Data Consolidator | `ItemMasterDataSynchJob` | Event | Performs a series of actions on item master data. |
 | (no job name) | `ItemMasterDataSynchronizationAllJob` | Time | Synchronizes item master data. |
 | (no job name) | `ItemMasterDataSynchronizationAllJobManual` | Manual | Synchronizes item master data when you run it. |
-| Bill of Material Syncer | `SynchronizeBillOfMaterialsJob` | Event | Synchronizes updates in CompuTec ProcessForce Bills of Materials with the matching data in SAP Business One. |
-| Bill of Material Time Based Syncer | `SynchronizeBillOfMaterialsRecurringJob` | Time | Synchronizes Bills of Materials on a schedule. |
+| Bill of Materials Syncer | `SynchronizeBillOfMaterialsJob` | Event | Synchronizes updates in CompuTec ProcessForce Bills of Materials with the matching data in SAP Business One. |
+| Bill of Materials Time Based Syncer | `SynchronizeBillOfMaterialsRecurringJob` | Time | Synchronizes Bills of Materials on a schedule. |
 | Manufacturing Order Syncer | `SynchronizeManufacturingOrderJob` | Event | Synchronizes updates in Manufacturing Orders with the matching Production Orders. |
 | Manufacturing Order Syncer | `SynchronizeManufacturingOrdersRecursiveJob` | Time | Synchronizes all Manufacturing Orders with Production Orders. Runs every 12 hours by default. |
 | Manufacturing Order Status Update | `ManufacturingOrderChangeStatusByQuantityRecurringJob` | Time | Updates the Manufacturing Order status. |

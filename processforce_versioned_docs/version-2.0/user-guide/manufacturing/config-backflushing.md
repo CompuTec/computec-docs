@@ -52,7 +52,7 @@ CompuTec ProcessForce supports the following backflushing methods:
 | --- | --- |
 | **Coproduct** | Issues components based on the parent Receipt transaction. |
 | **Byproduct and Scrap** | Issues components based on the parent Receipt transaction. |
-| **Bill of Material / Item / Warehouse** | Backflushes components defined for a specific Bill of Materials, Item, and Warehouse combination. |
+| **Bill of Materials / Item / Warehouse** | Backflushes components defined for a specific Bill of Materials, Item, and Warehouse combination. |
 | **Manufacturing Order / Item / Warehouse** | Backflushes components defined for a specific Manufacturing Order, Item, and Warehouse combination. |
 | **Batch Trace** | Issues batch-managed components using the FIFO (First In, First Out) method. |
 | **Time** | Reserved for future support of Production Time and Labor backflushing. |

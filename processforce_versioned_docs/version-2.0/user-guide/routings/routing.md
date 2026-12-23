@@ -6,7 +6,7 @@ sidebar_position: 4
 
 Routing is a crucial aspect of production management, consisting of operations and resources that define the manufacturing process. It helps in structuring workflows, scheduling tasks, and allocating resources effectively. By configuring routing correctly, businesses can optimize production efficiency and ensure seamless execution of manufacturing orders.
 
-You can define multiple routings for a product, but one must be set as the default within the corresponding Bill of Material (BOM). Additionally, routings can be activated or deactivated by checking the active checkbox in the form header. While optional, routings are highly beneficial when used alongside Bills of Materials and Manufacturing Orders.
+You can define multiple routings for a product, but one must be set as the default within the corresponding Bill of Materials (BOM). Additionally, routings can be activated or deactivated by checking the active checkbox in the form header. While optional, routings are highly beneficial when used alongside Bills of Materials and Manufacturing Orders.
 
 ---
 

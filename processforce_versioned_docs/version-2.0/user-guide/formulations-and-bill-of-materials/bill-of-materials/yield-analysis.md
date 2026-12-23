@@ -54,7 +54,7 @@ To view, create, or modify a Yield Formula, click the yellow button in the BOM f
 
 ![Yield Formula](./media/yield-analysis/bill-of-materials-yield-formula.webp)
 
-The Yield Formulas defined within the Bill of Material form are also copied to the Manufacturing Order form and displayed by clicking on the yellow button.If required, the Yield Formulas can be edited.
+The Yield Formulas defined within the Bill of Materials form are also copied to the Manufacturing Order form and displayed by clicking on the yellow button.If required, the Yield Formulas can be edited.
 
 ![Manufacturing Order](./media/yield-analysis/manufacturing-order-yield-formula.webp)
 

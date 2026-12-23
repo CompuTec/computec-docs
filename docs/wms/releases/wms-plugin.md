@@ -394,7 +394,7 @@ Below are the release notes for CompuTec WMS Plugin, highlighting new features, 
 | Fixed | Server | Returns from GRPO with empty serial numbers now work correctly, allowing serial selection and saving without errors. |
 | Improved | Server | Added query logging for **WMS 3.0**, making troubleshooting and performance analysis easier for administrators. |  
 | Improved | Server | **Delivery Line UDFs** can now be shown directly in the main screen, improving data visibility for users. |
-| Improved | Client | **Sales BOM (Bill of Material)** headers are now greyed out, so warehouse users can easily see which items should be picked and which are informational only. |
+| Improved | Client | **Sales BOM (Bill of Materials)** headers are now greyed out, so warehouse users can easily see which items should be picked and which are informational only. |
 | Fixed | Android Client | Improved stability when using WMS over VPN, reducing unexpected disconnects. |
 | New | Client | Added an option to skip the final confirmation screen in **Quick SU Transfer**, speeding up repetitive transfers. |
 | New | Client | **Quick SU Transfer** now supports fixed destination selection and configurable scanning behavior, giving users more control and fewer mistakes. |

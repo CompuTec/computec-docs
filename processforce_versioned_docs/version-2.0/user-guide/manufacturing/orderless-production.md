@@ -18,9 +18,9 @@ To use Orderless Production, define the document series for the Orderless Produc
 
 For detailed instructions on setting up a document series, check [here](../system-initialization/document-numbering.md).
 
-### Bill of Material
+### Bill of Materials
 
-All items and resources within the Bill of Material and Production Process must be set as "Backflushed" to ensure smooth orderless production.
+All items and resources within the Bill of Materials and Production Process must be set as "Backflushed" to ensure smooth orderless production.
 
 ### Orderless Production Template
 

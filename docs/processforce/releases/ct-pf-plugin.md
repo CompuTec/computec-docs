@@ -933,7 +933,7 @@ Use the same version of the **CompuTec ProcessForce AppEngine** plugin and the *
 | Improvement | Manufacturing Order, Scheduling | Add Type: Internal or External MOR as a filter option in the Selection Criteria |
 | Bug | Production Costing | Routing line is not displayed in the Static Costed BOM when Cost Category CC000 has a different routing recorded in the ITC7 table |
 | Bug | Pick and Pack | Incorrect Quantity on Second Line: After changing the quantity, the second line always displays -1 <br/>Error message should be displayed on object reference error |
-| Story | Bill of Materials | Implement a time-based service in CompuTec AppEngine Background Service for the Bill of Material Syncer |
+| Story | Bill of Materials | Implement a time-based service in CompuTec AppEngine Background Service for the Bill of Materials Syncer |
 | Improvement | Bill of Materials | Display 'U_Price' field from '@CT_PF_BOM1' table under form settings in BOM form |
 | Bug | Scheduling | The Manufacturing Order status is changed back to "Scheduled" ignoring the changes done in Manufacturing Order form earlier |
 | Bug | Bill of Materials | Automatically unbind operation bindings when deleting an operation or routing to prevent ratio mismatch errors such as: "The ratio in all rows corresponding to component with name Bottle-01 (type: Item and line: 1) is not equal to 1. Please correct this." |

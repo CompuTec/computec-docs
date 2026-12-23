@@ -21,7 +21,7 @@ Within the Item Details form, the Yield % field specifies the planned yield for 
 
 ## Bill of Materials
 
-The default planned yield is copied to the Bill of Material header and applied to each item added to the BOM.
+The default planned yield is copied to the Bill of Materials header and applied to each item added to the BOM.
 
 - If using planned yield, it is recommended to modify the default Item, CoProduct, and Scrap formulas to factor in yield percentage.
 - This results in increased material consumption to meet production requirements.
@@ -39,7 +39,7 @@ To prevent yield-based adjustments from affecting production time, select the Ig
 
 ![Production Process Yield](./media/bom-planned-yield/production-process-yield.webp)
 
-## Changing the Bill of Material Planned Yield
+## Changing the Bill of Materials Planned Yield
 
 If the Yield % value is changed,  a window appears with the following options:
 

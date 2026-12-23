@@ -12,7 +12,7 @@ Batch Size Costing is a key component in the production order process that enabl
 
 The production order process includes activities with fixed times, such as Setup, Queue, and Stock, as well as fixed periods for Run Time.
 
-The value within the batch size field on the Bill of Material form is divided into all the costs associated with Setup, Stock Time, and Queue Time, and when Run Time is configured as Fixed seconds/minutes/hours.
+The value within the batch size field on the Bill of Materials form is divided into all the costs associated with Setup, Stock Time, and Queue Time, and when Run Time is configured as Fixed seconds/minutes/hours.
 
 Below is a working example:
 
@@ -28,7 +28,7 @@ Below is a working example:
 
 ## Run Time
 
-When Run Time is set as fixed seconds, minutes, or hours, the resource's Hourly Rate, Fixed Overhead, and Variable Overhead values are divided by the Batch Size specified in the Bill of Material.
+When Run Time is set as fixed seconds, minutes, or hours, the resource's Hourly Rate, Fixed Overhead, and Variable Overhead values are divided by the Batch Size specified in the Bill of Materials.
 
 ## Cycles and Run Time
 

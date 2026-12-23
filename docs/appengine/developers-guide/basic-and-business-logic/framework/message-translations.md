@@ -14,8 +14,8 @@ To enable multilingual support, define your messages in a structured XML file, a
 
 ```xml
 <Message id="CT_PF_CannotUpdateBOM" param="2">
-    <translation lang="Default">Cannot update Bill of Material. Code: {0}. Error: {1}.</translation>
-    <translation lang="ln_English">Cannot update Bill of Material. Code: {0}. Error: {1}.</translation>
+    <translation lang="Default">Cannot update Bill of Materials. Code: {0}. Error: {1}.</translation>
+    <translation lang="ln_English">Cannot update Bill of Materials. Code: {0}. Error: {1}.</translation>
     <translation lang="ln_Polish">Nie można zaktualizować Receptury. Kod: {0}. Błąd: {1}.</translation>
 </Message>
 ```

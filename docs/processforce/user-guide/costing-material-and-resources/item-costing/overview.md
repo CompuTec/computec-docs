@@ -72,11 +72,11 @@ For each Make item, an item cost record will be created. This form allows you to
 - **Select Item Details**: select the Item Code, Revision, and Cost Category.
 - **Define Cost Source**: Choose from the following options:
         - **Automatic**: the system will calculate the cost.
-        - **Automatic (no roll-up**): includes the item’s inventory value in the higher-level Bill of Material but excludes it from cost calculations.
+        - **Automatic (no roll-up**): includes the item’s inventory value in the higher-level Bill of Materials but excludes it from cost calculations.
         - **Price List**: select a Price List to provide the cost, which will auto-populate the Item Cost field (read-only).
         - **Price List (no roll-up)**: similar to "Price List," but excludes the cost from the calculation of semi-finished and finished products.
         - **Manual**: enter a value into the Item Cost field.
-        - **Manual (no roll-up)**: includes the item's inventory value in the Bill of Material but excludes it from semi-finished and finished product cost calculations.
+        - **Manual (no roll-up)**: includes the item's inventory value in the Bill of Materials but excludes it from semi-finished and finished product cost calculations.
 
     ![Item Costing Automatic Recipe](./media/overview/Item_Costing_Automatic_Recipe.png)
 
