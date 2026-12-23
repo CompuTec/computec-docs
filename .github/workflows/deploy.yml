@@ -136,7 +136,14 @@ jobs:
               throw new Error('Invalid event');
             })();
 
-            await exec.exec(`npx wrangler pages deploy "build" --project-name="${process.env.CLOUDFLARE_PROJECT_NAME}" --branch="${branch}" --commit-hash="${commitHash}" --commit-message="${commitMessage}"`);
+            // Separate arguments, so quotes in a commit message or PR title cannot split the command.
+            await exec.exec('npx', [
+              'wrangler', 'pages', 'deploy', 'build',
+              `--project-name=${process.env.CLOUDFLARE_PROJECT_NAME}`,
+              `--branch=${branch}`,
+              `--commit-hash=${commitHash}`,
+              `--commit-message=${commitMessage}`,
+            ]);
 
             const requestUrl = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/pages/projects/${process.env.CLOUDFLARE_PROJECT_NAME}`;
             const response = await fetch(requestUrl, {
